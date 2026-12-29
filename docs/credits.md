@@ -7,10 +7,14 @@
 ## 素材来源
 
 - **村民、桌面与书房**　人物和道具使用程序生成的几何体。墙面和部分纹理由 Canvas 绘制。主要代码见 [人物](../src/study/villagers.js)、[摆件](../src/study/keepsakes.js) 与 [书房](../src/study/room.js)。
-- **三块木片**　[wood.mjs](../tools/wood.mjs) 用圆角长方体和 Three.js 的 GLTFExporter 生成 `public/assets/offcuts.glb`。该文件在安装时生成，不需要额外下载。
+- **三块木片**　[wood.mjs](../tools/wood.mjs) 用圆角长方体和 Three.js 的 GLTFExporter 生成 `public/assets/offcuts.glb`。安装时会自动生成，亦可[单独查看木片模型](../models/03-procedural/offcuts.glb)。
 - **托起村民的手**　[hand.py](../tools/hand.py) 以胶囊形体构成掌心和手指，提取曲面并平滑，写入 [hand.b64](../src/study/hand.b64)。该文件只含顶点和四边形索引数据。运行游戏无需 Python。修改造型时可在项目根目录用 Python 3 执行 `python tools/hand.py`，然后重新构建并检查长按动作。
 - **截图**　[首页图片](images/) 均由开源版渲染。用 [书房测试](../tests/tour.mjs) 复现。
-- **制作版差异**　另行制作的 Tripo 模型、原始参考图、配乐与录音未随仓库分发。本版运行时没有声音，也不会请求这些资源。
+- **制作版模型**　[模型索引](../models/)列出了 47 件 Tripo 资产的原始导出与游戏版。公开副本已移除任务编号。开源版运行时不加载这两组文件。原始参考图、配乐与录音未随仓库分发。
+
+## 模型许可
+
+[`models/01-runtime/`](../models/01-runtime/) 和 [`models/02-original/`](../models/02-original/) 下的 Tripo 模型及其派生文件不在仓库根目录的 MIT 许可范围内。项目未另行为这些文件授予使用或再分发许可。复用前请确认相应权利。
 
 ## 依赖
 

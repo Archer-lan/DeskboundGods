@@ -1,6 +1,6 @@
 # 神明的桌面 · 空碟
 
-**Deskbound Gods — The Empty Dish**　[English](README.en.md) · [玩法与操作](#怎么玩) · [开发指南](docs/development.md) · [参与贡献](CONTRIBUTING.md)
+**Deskbound Gods — The Empty Dish**　[English](README.en.md) · [玩法与操作](#怎么玩) · [3D 模型索引](models/) · [开发指南](docs/development.md) · [参与贡献](CONTRIBUTING.md)
 
 ![开源版实机画面，黄帽子把空碟举到桌边](docs/images/title.jpg)
 
@@ -69,8 +69,12 @@ npm run preview
 
 `check` 会执行类型检查、构建和七组模拟测试。生产文件在 `dist/`。浏览器回归另有 `npm run test:tour` 和 `npm run test:routes`，需要本机 Chrome 或 Chromium。
 
+## 3D 模型
+
+[模型索引](models/)收录了制作版的 95 个 GLB 文件。可以按中文名称找模型，也可以直接浏览 [47 份游戏版](models/01-runtime/)、[47 份 Tripo 原始导出](models/02-original/)和[三块木片](models/03-procedural/offcuts.glb)。下载源码 ZIP 即可一并获得。
+
 ## 关于这个版本
 
 项目起于 Tripo Game Jam 的创作。这个仓库从本地 RC60 整理出一条可以独立构建的开源分支，保留书房、昼夜和村庄玩法，使用程序化人物和道具。开源版没有音轨。无需 Tripo 账号、API 密钥或私有素材包。
 
-代码、文档和本仓库的原创内容使用 [MIT 许可](LICENSE)。Three.js 的[许可声明](public/licenses/three.txt)随构建结果保留。有关图像、手部网格生成方式和素材边界，见[来源说明](docs/credits.md)。
+原创代码、文档和程序化内容使用 [MIT 许可](LICENSE)。Tripo 原始导出和对应的游戏版模型单独提供，均不在 MIT 许可范围内。Three.js 的[许可声明](public/licenses/three.txt)随构建结果保留。详见[素材与许可](docs/credits.md)。

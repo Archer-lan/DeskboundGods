@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#453127">
+<title>神明的桌面 · 第一只空碟</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='16' fill='%23af532f'/%3E%3Ccircle cx='24' cy='24' r='16' fill='%23ffe6ab'/%3E%3Ccircle cx='31' cy='18' r='13' fill='%23af532f'/%3E%3C/svg%3E">
+</head>
+<body>
+<canvas id="desk" aria-label="神明的桌面，可用鼠标转动观察的微缩村庄"></canvas>
+<div class="shade"></div>
+<button id="rescue" hidden aria-label="看向呼救的村民"><svg viewBox="0 0 62 62" width="54" height="54" aria-hidden="true">
+<g id="scarf"><path fill="#d94324" d="M13 34Q11 14 28 14Q48 13 49 32L43 36Q30 27 13 34"/><path fill="#a12c1a" d="M17 25L4 20L6 33L20 30M12 35Q28 29 49 36L49 29Q26 23 12 29Z"/></g>
+<g id="bun"><circle fill="#5d301f" cx="32" cy="15" r="10"/><path stroke="#66a8aa" stroke-width="4" d="M24 21H40"/><path fill="#5d301f" d="M14 36Q14 21 31 21Q48 21 49 36Z"/></g>
+<g fill="none" stroke="#1a8187" stroke-width="4" stroke-linecap="round"><path d="M9 39q6 6 13 0t13 0t13 0"/><path d="M14 48q6 6 13 0t13 0t13 0"/></g></svg></button>
+<div id="status" hidden role="status"></div>
+<button id="pause" aria-label="暂停与操作说明" title="暂停 (Esc)"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M7 5v12M15 5v12" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="4"/></svg></button>
+<div id="hint" hidden></div><div id="hold" hidden></div>
+<pre id="debug" hidden></pre>
+<div id="boot" role="status">正在摆好小村庄…</div>
+<dialog id="note" aria-label="暂停">
+  <div class="sheet">
+    <div class="tag"><span>神明的桌面</span><span id="build"></span></div>
+    <section id="menu">
+      <h1 id="pausedTitle">稍歇片刻</h1>
+      <p id="pausedCopy">村庄停在你离开的那一刻。</p>
+      <button id="resume" class="main">继续游戏</button>
+      <button id="guide">看看怎么操作</button>
+      <button id="find">找回物件</button>
+      <p id="storageHint" hidden>请保留此页，刷新或关闭后进度可能丢失。</p>
+      <button id="restart" class="quiet">重新开局</button>
+    </section>
+    <section id="manual" hidden>
+      <h1>手边的操作</h1>
+      <dl>
+        <dt>左键轻点</dt><dd>跟随小人、重看祭坛上的祈祷或拉灯绳</dd>
+        <dt>长按小人</dt><dd>提起看看，松手放回</dd>
+        <dt>左键拖动</dt><dd>拿起物件、掰下饼干或转动灯罩</dd>
+        <dt>按住空格</dt><dd>拖起水杯后倾倒，松开空格扶正</dd>
+        <dt>滚动滚轮</dt><dd>空手时缩放，拿笔、尺、纸巾、橡皮或整座房屋时旋转</dd>
+        <dt>右键 / 中键</dt><dd>拖动转动视角 / 平移，双击空白看全桌</dd>
+        <dt>Esc</dt><dd>收手、撤销等待中的挪动、退出跟随或暂停</dd>
+      </dl>
+      <p id="sunGuide" hidden>拖动发光的太阳纹可以放下一束光。</p>
+      <p>切出会暂停。误刷新时尝试找回本页的临时进度，关闭后重新开局。</p>
+      <button data-return class="main">返回</button>
+    </section>
+    <section id="lost" hidden>
+      <h1>找回物件</h1>
+      <p id="findText"></p>
+      <div id="options"></div>
+      <button data-return class="main">返回</button>
+    </section>
+    <section id="confirm" hidden>
+      <h1>重新开局？</h1><p>这座村庄的进度将被清除。</p>
+      <button data-return class="main">保留这局</button>
+      <button id="reset" class="quiet">确认重新开始</button>
+    </section>
+  </div>
+</dialog>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

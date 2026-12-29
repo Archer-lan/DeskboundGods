@@ -1,0 +1,16 @@
+node_modules/
+dist/
+public/assets/offcuts.glb
+test-output/
+coverage/
+.env
+.env.*
+*.log
+*.tsbuildinfo
+*.local
+.venv/
+__pycache__/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

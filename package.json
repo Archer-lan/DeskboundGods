@@ -1,0 +1,39 @@
+{
+  "name": "deskbound-gods",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "prepare": "node tools/wood.mjs",
+    "dev": "vite --host 127.0.0.1",
+    "test": "tsx tests/sim.ts && tsx tests/ritual.ts && tsx tests/hydro.ts && tsx tests/simFarm.ts && tsx tests/simNight.ts && tsx tests/simBasket.ts && tsx tests/simRescue.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "test:routes": "node tests/routes.mjs",
+    "test:tour": "node tests/tour.mjs",
+    "check": "npm run build && npm test",
+    "format": "prettier --write \"src/**/*.{ts,css,js}\" \"tests/**/*.{ts,mjs}\" tools/wood.mjs vite.config.ts"
+  },
+  "dependencies": {
+    "three": "0.184.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/three": "0.184.1",
+    "playwright-core": "1.57.0",
+    "prettier": "3.6.2",
+    "tsx": "4.22.4",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  },
+  "license": "MIT",
+  "description": "A miniature 3D village puzzler built with TypeScript and Three.js",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Archer-lan/DeskboundGods.git"
+  }
+}

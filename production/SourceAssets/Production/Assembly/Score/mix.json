@@ -1,0 +1,84 @@
+{
+  "clips": [
+    {
+      "file": "day.mp3",
+      "originalSeconds": 32,
+      "fromSecond": 0,
+      "duration": 31.5,
+      "gain": -1,
+      "peak": -4.8,
+      "bytes": 315603,
+      "sha256": "c48cf7a9b3505b8c84fe5aa2bdae757e1d6ce0bdab7f43dccf5ed9551bd79444"
+    },
+    {
+      "file": "gift.mp3",
+      "originalSeconds": 26,
+      "fromSecond": 0,
+      "duration": 25,
+      "gain": 6,
+      "peak": -5.4,
+      "bytes": 250820,
+      "sha256": "dc40cbc4a625c6b01e629d50b061b5c3903d9aa0e7dcc2772305c7cd450ce989"
+    },
+    {
+      "file": "snap.mp3",
+      "originalSeconds": 24,
+      "fromSecond": 1.196,
+      "duration": 0.68,
+      "gain": 10.6,
+      "peak": -8.5,
+      "bytes": 6092,
+      "sha256": "548b699ce0d49bb7b30618d69b989270b7f2d7908f9a16599a14db2c5e9d93f0"
+    },
+    {
+      "file": "fold.mp3",
+      "originalSeconds": 24,
+      "fromSecond": 5.24,
+      "duration": 0.76,
+      "gain": 1.1,
+      "peak": -7.8,
+      "bytes": 6956,
+      "sha256": "6ddfbe802d5427ce4742aee0e36061ea80e96b384966735c2b1b25097c94e7e7"
+    },
+    {
+      "file": "seed.mp3",
+      "originalSeconds": 24,
+      "fromSecond": 9.61,
+      "duration": 0.82,
+      "gain": -0.2,
+      "peak": -6.9,
+      "bytes": 7244,
+      "sha256": "acc1f006447b64200e299af79ec9e9c3c60b6a9593cc5a5652350b3a28135c6b"
+    },
+    {
+      "file": "splash.mp3",
+      "originalSeconds": 24,
+      "fromSecond": 13.47,
+      "duration": 1.06,
+      "gain": 29.6,
+      "peak": -5.5,
+      "bytes": 9260,
+      "sha256": "0d6e92150eb17e92e588e3230b86702b32ae763b6ceb639aff8fe41db7521f8d"
+    },
+    {
+      "file": "axle.mp3",
+      "originalSeconds": 24,
+      "fromSecond": 17.06,
+      "duration": 1.35,
+      "gain": 4.3,
+      "peak": -8.4,
+      "bytes": 11564,
+      "sha256": "9289f364c09e7f20776db01011f3031eed58532d2cba10ce9c19a8891e3438d1"
+    },
+    {
+      "file": "clip.mp3",
+      "originalSeconds": 24,
+      "fromSecond": 21.19,
+      "duration": 0.83,
+      "gain": 10.8,
+      "peak": -6.5,
+      "bytes": 7532,
+      "sha256": "643961bc98ee87f2ec19ba62fe593752c578a24603c0dc39fae3a222dd3db9b6"
+    }
+  ]
+}

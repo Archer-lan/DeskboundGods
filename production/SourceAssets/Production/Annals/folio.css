@@ -1,0 +1,64 @@
+#note #menu #turnPages{display:flex;align-items:center;gap:10px;border-top:1px dashed #bc8f60;border-radius:0;padding:14px 2px 6px;margin:12px 0 0;color:#235a54;background:transparent;box-shadow:none;line-height:1.5}
+#turnPages strong{font:700 17px/1.4 var(--book);letter-spacing:.04em;flex:none}
+#turnTitle{font:500 13px/1.55 system-ui;color:#7d5031;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#turnCount{margin-left:auto;color:#8f4b28;font-size:13px;flex:none}
+#turnCount:after{content:"  ›";font-size:17px}
+#turnPages:hover strong,#fromHistory:hover{text-decoration:underline}
+#note:has(#memories:not([hidden])){width:min(825px,94vw)}
+#note:has(#memories:not([hidden])) .binding{display:block}
+#note:has(#memories:not([hidden])) :is(#leaf,.tag){display:none}
+#note:has(#memories:not([hidden])) .sheet{padding:0}
+#note #memories{display:grid;grid-template-columns:1.12fr 1fr;height:min(470px,85dvh);min-height:270px;background:linear-gradient(90deg,#fff6dc,#f9eace 46%,#ebcf9f 52.5%,#d1ac78 52.8%,#ebd3ae 53.2%,#fff5de 59%,#fcecd1);color:var(--chestnut)}
+#note #memories[hidden]{display:none}
+#memories h2,#note #memories p,#note #memories .quiet{margin:0}
+#memories h2{font:700 24px/1.4 var(--book);letter-spacing:.06em}
+#historyScene,#historyIndex{display:flex;flex-direction:column;padding:26px 8%;min-width:0;min-height:0}
+#historyScene{align-items:center;text-align:center;justify-content:center;gap:15px}
+#historyNo{letter-spacing:.18em;font:700 15px/1.6 var(--book);color:#875432}
+#historyPicture{width:100%;min-height:0;flex:0 1 166px}
+#historyPicture svg{width:100%;height:100%}
+#note #memories #historyText{font:500 16px/1.65 var(--book);color:#643d26;max-width:20em;min-height:4.95em;margin:6px auto 0;text-wrap:pretty}
+#note #memories .quiet{border:0;background:transparent;box-shadow:none;font:700 15px/1.45 var(--book);letter-spacing:.04em;color:#275952;width:auto;min-height:0}
+#note #memories #historyLive{background:linear-gradient(#2a807a,#195e59);color:#fff4d4;border-radius:23px;box-shadow:0 3px #154444,0 6px 8px #84492721;padding:9px 24px;min-width:146px;letter-spacing:.08em}
+#note #memories #historyLive:disabled{color:#785335;background:#ebd8b5;box-shadow:none;opacity:1}
+#historyIndex>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:4px;border-bottom:1px solid #c58c4f;padding-bottom:12px}
+#note #memories #fromHistory{padding:8px 0 8px 8px;font:700 13px/1.3 system-ui}
+#historyList{position:relative;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c99c67 transparent;flex:1;margin:8px -5px}
+#note #memories #historyList .quiet{width:100%;display:flex;align-items:center;gap:14px;padding:12px 13px;border-radius:8px;color:#663e24;font-size:16px;text-align:left;border-bottom:1px dashed #d6b788b5}
+#historyList i{font:italic 17px/1.4 Georgia,serif;color:#9c5936}
+#historyList b{margin-left:auto;color:transparent;font-size:11px}
+#note #memories #historyList .quiet:hover{background:#f4d9a9}
+#note #memories #historyList [aria-pressed=true].quiet{color:#17554e;background:#dfe5c7}
+#historyList [aria-pressed=true] b{color:#a94223}
+#note #memories button:focus-visible{outline-offset:-3px;outline:2px solid #a9471a}
+#legend{font-size:13px;text-align:center;color:#845136;letter-spacing:.08em;border-top:1px dashed #d4b283;padding-top:10px}
+@media(max-height:560px),(max-width:760px){
+ #historyIndex,#historyScene{padding:12px 6%}
+ #historyScene{gap:7px}
+ #note #memories #historyText{font-size:14px;line-height:1.47;min-height:4.41em}
+ #memories h2{font-size:20px}
+ #note #memories #historyLive{padding:7px 14px;font-size:14px}
+ #note #memories #historyList .quiet{padding:8px;gap:8px;font-size:14px}
+ #historyIndex>div:first-child{padding-bottom:5px}
+ #legend{padding-top:6px;font-size:12px}
+ #historyScene .booktitle{display:none}
+}
+@media(max-width:575px) and (min-height:500px){
+ #note #memories{display:flex;flex-direction:column;height:min(680px,84dvh);background:linear-gradient(#fff6dc,#f9eace)}
+ #historyScene{flex:0 0 55%;padding-bottom:16px}
+ #historyIndex{flex:1;padding-top:4px}
+ #legend{display:none}
+}
+@media(max-height:480px){
+ #historyScene{gap:4px}
+ #note #memories #historyText{font-size:13px}
+ #legend{display:none}
+ #historyList{margin-bottom:0}
+}
+@media(max-width:490px) and (max-height:499px){
+ #note #memories{grid-template-columns:1fr 1fr}
+ #note #memories h2{font-size:16px}
+ #historyIndex>div:first-child{flex-direction:column;gap:0}
+ #note #memories #historyList .quiet{font-size:13px;padding:7px 3px}
+ #historyList b{display:none}
+}

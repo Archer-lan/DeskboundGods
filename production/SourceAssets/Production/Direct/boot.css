@@ -1,0 +1,9 @@
+#boot{background:radial-gradient(ellipse at center,#664230 0,#33211c 90%);isolation:isolate}
+#boot section{display:grid;justify-items:center;align-content:center;max-width:min(86vw,420px);color:#543323;background:linear-gradient(140deg,#fff8e4,#f2daba);box-shadow:inset 0 0 0 7px #f8ebd6,inset 0 0 0 8px #c99d62,0 7px #ad774b,0 22px 40px #180d0966;padding:clamp(18px,5vh,48px) min(12vw,72px);border-radius:14px}
+#boot h1{font:600 clamp(26px,4.3vw,39px)/1.45 STSong,SimSun,serif;letter-spacing:.16em;margin:5px -.16em 4px 0;color:#453126}
+#boot .sub{color:#995526;font-size:16px;letter-spacing:.23em}
+#boot.set{background:#30201280}
+#boot p{font-size:14px;margin:24px 0 0;line-height:1.8;color:#655447;letter-spacing:.06em}
+#boot button{background:#3a584e;color:#fff5db;padding:10px 24px;border-radius:30px;margin-top:18px}
+@media(max-height:420px){#boot svg{height:54px}#boot p{margin-top:9px}}
+@media(prefers-reduced-motion:no-preference){#boot svg path:last-child{animation:chime 1.2s ease-in-out infinite alternate}@keyframes chime{from{opacity:.1;transform:translateY(4px)}to{opacity:1;transform:none}}}

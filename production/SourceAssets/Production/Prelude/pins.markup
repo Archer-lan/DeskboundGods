@@ -1,0 +1,8 @@
+<button id="pinKey" hidden title="标出桌边八景 · M" type="button" aria-controls="postmarks" aria-pressed="false">
+<svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+ <path fill="#edb55d" d="M2 6 8 3l8 3 6-3v15l-6 3-8-3-6 3Z"/>
+ <path fill="#ffefb6" d="M8 3v15l8 3V6Z"/>
+ <path d="M5 13q2-6 8-1l6-3" stroke-dasharray="2 2"/>
+ <path d="m18 7 2 3m0-3-2 3" stroke-width="2"/>
+</svg>寻景</button>
+<div id="postmarks" role="group" aria-label="桌边八景，按数字 1 至 8 走近，Esc 收起" hidden></div>

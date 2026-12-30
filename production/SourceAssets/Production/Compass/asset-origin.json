@@ -1,0 +1,665 @@
+{
+  "stage": "赛前本地构建 · RC12",
+  "layoutOnly": [
+    "EN02a"
+  ],
+  "chapterArt": {
+    "SourceAssets/Production/Hearth/letter.js": "635d49d161ac9e98ed3109e09799b5019d2929d2a5a9b6237e6c5cf4fd0f0a21",
+    "SourceAssets/Production/Hearth/tokens.js": "ff0a2c512274d739f2c05a959de1daecd2c719620a0ce4ffafea8a324ba37f1e",
+    "SourceAssets/Production/Hearth/storyseed.css": "2582ffae1809a282c4902d04a81d1b15f8c0f71b439e89118a2739c8bc877f04",
+    "SourceAssets/Production/Hearth/finish.mjs": "0aebcdd042a6c95a10173b54d7daf29a0ec1f430fb410707cdeaa6aed9975236"
+  },
+  "extraSource": "Game/tools/wood.mjs",
+  "offcuts": "e7ac7c2545c4880d80fa788883325c93439cc2d9ee84835125388a31955810b5",
+  "sha256": "081c3cf4892bd804c5193cc625339324415731cb2924b79b48c2d08b8d18c570",
+  "scope": "Local records and file digests only. No publication, license or eligibility decision.",
+  "tripo": {
+    "PR03": {
+      "name": "黄铅笔",
+      "record": "SourceAssets/SampleA/Origins.json",
+      "raw": "SourceAssets/SampleA/PR03/PR03-raw.glb",
+      "sha256": "ce4604ff5eb8cc99ef06cda97b95650dd19052d15b289eada61e420862a96bdf",
+      "process": "fit",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/SampleA/PR03/PR03-fit.glb",
+      "fitSHA256": "87a2ec795aeae8aa818ef4a5eba9af909e94fea3cc3047fb8e2cc2a9a2108e8a",
+      "runtime": "SourceAssets/SampleA/PR03/PR03-fit.glb",
+      "runtimeSHA256": "87a2ec795aeae8aa818ef4a5eba9af909e94fea3cc3047fb8e2cc2a9a2108e8a"
+    },
+    "CH05": {
+      "name": "双辫子",
+      "record": "SourceAssets/SampleA/Origins.json",
+      "raw": "SourceAssets/SampleA/CH05/CH05-raw.glb",
+      "sha256": "a9a99e3198fdf0074daa2b15c01b6117f2be15747a05fab7a63837f5cf7d9358",
+      "process": "vertex colours",
+      "processRecord": "SourceAssets/SampleA/Lean/CH05-lean.json",
+      "fit": "SourceAssets/SampleA/CH05/CH05-fit.glb",
+      "fitSHA256": "3eda1c530efe2aa787a6335d442507df825012c06d05b57fa5f0badc3b389db6",
+      "runtime": "SourceAssets/SampleA/Lean/CH05-lean.glb",
+      "runtimeSHA256": "73fbce277ba0d04de2aa820d8c68fb89c110482028e493beefa90ec848b23ce4"
+    },
+    "CH01": {
+      "name": "黄帽子",
+      "record": "SourceAssets/Production/B/CH01/origin.json",
+      "raw": "SourceAssets/Production/B/CH01/CH01-raw.glb",
+      "sha256": "0716d9cdc3a73dafbca131676f7bd46448ca0047d8e981d7c50b770e4d238e62",
+      "process": "fit",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/B/CH01/CH01-fit.glb",
+      "fitSHA256": "932c5e3f274828c0d38cfeb49c435b28ff58422ab14f8bbf0d3ba8a73f9ce30d",
+      "runtime": "SourceAssets/Production/B/CH01/CH01-fit.glb",
+      "runtimeSHA256": "932c5e3f274828c0d38cfeb49c435b28ff58422ab14f8bbf0d3ba8a73f9ce30d"
+    },
+    "CH02": {
+      "name": "宽檐帽",
+      "record": "SourceAssets/Production/B/CH02/origin.json",
+      "raw": "SourceAssets/Production/B/CH02/CH02-raw.glb",
+      "sha256": "cc6b91ad105c2fecb6b6c6ddb551c1c09690c66ca266bd6137a9b6d6fe07a362",
+      "process": "fit",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/B/CH02/CH02-fit.glb",
+      "fitSHA256": "47d4b9f38196320d4127910ae2e4f8bf4a8967c1428bcb96461bbc4a4a55fcf3",
+      "runtime": "SourceAssets/Production/B/CH02/CH02-fit.glb",
+      "runtimeSHA256": "47d4b9f38196320d4127910ae2e4f8bf4a8967c1428bcb96461bbc4a4a55fcf3"
+    },
+    "CH03": {
+      "name": "红头巾",
+      "record": "SourceAssets/Production/B/CH03/origin.json",
+      "raw": "SourceAssets/Production/B/CH03/CH03-raw.glb",
+      "sha256": "05aa617d9f83e2ea3b3ec820b0cb53f57451d3e3f736dba7fedad44b6bfd3d1a",
+      "process": "fit",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/B/CH03/CH03-fit.glb",
+      "fitSHA256": "8904d10425b880442116acba4a9301707a94928239798c7db62d2e41f3bd4518",
+      "runtime": "SourceAssets/Production/B/CH03/CH03-fit.glb",
+      "runtimeSHA256": "8904d10425b880442116acba4a9301707a94928239798c7db62d2e41f3bd4518"
+    },
+    "CH04": {
+      "name": "大胡子",
+      "record": "SourceAssets/Production/B/CH04/origin.json",
+      "raw": "SourceAssets/Production/B/CH04/CH04-raw.glb",
+      "sha256": "f17f27a9d7c1a446473c26e114ff9739b1f797ee165a8fedc1bdd934f285d6a9",
+      "process": "fit",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/B/CH04/CH04-fit.glb",
+      "fitSHA256": "e6e3573e06a1056a73a1ffe4624d13a07479639a59aa70a8ddeda5e911b78c75",
+      "runtime": "SourceAssets/Production/B/CH04/CH04-fit.glb",
+      "runtimeSHA256": "e6e3573e06a1056a73a1ffe4624d13a07479639a59aa70a8ddeda5e911b78c75"
+    },
+    "CH06": {
+      "name": "高发髻",
+      "record": "SourceAssets/Production/B/CH06/origin.json",
+      "raw": "SourceAssets/Production/B/CH06/CH06-raw.glb",
+      "sha256": "e690bbae1a792fa503b2216643e86c627099b3dc5d161077e9da5ec3fcef81fe",
+      "process": "fit",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/B/CH06/CH06-fit.glb",
+      "fitSHA256": "c02b0444cad12a5a0d891e6c4d14fed7b7ea6b29e587af293cca9b479f5d1f3e",
+      "runtime": "SourceAssets/Production/B/CH06/CH06-fit.glb",
+      "runtimeSHA256": "c02b0444cad12a5a0d891e6c4d14fed7b7ea6b29e587af293cca9b479f5d1f3e"
+    },
+    "FE01": {
+      "name": "月牙邀请函",
+      "record": "SourceAssets/Production/B/FE01/origin.json",
+      "raw": "SourceAssets/Production/B/FE01/FE01-raw.glb",
+      "sha256": "17d064ba036ab0cb3429f108b9d9b8f5eb895e410c4d5ad3858b9dba51954a1a",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/B/FE01/FE01-fit.glb",
+      "fitSHA256": "e02713df63372576a56bb2af5fac4623fb7321f5239eac46e97301522151b6c9",
+      "runtime": "SourceAssets/Production/B/FE01/FE01-play.glb",
+      "runtimeSHA256": "eb0bef9dbcfc7367933a7be2df1ca4c1f66c91f2e6dfe6c537195fe3602c4a50"
+    },
+    "FE03": {
+      "name": "月亮纹浅盘",
+      "record": "SourceAssets/Production/B/FE03/origin.json",
+      "raw": "SourceAssets/Production/B/FE03/FE03-raw.glb",
+      "sha256": "b08d818e2299d01a2ae9d569b5ca9574cf78648eb90337acf55e2cef3732a4b7",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/B/FE03/FE03-fit.glb",
+      "fitSHA256": "7da6b1fe4ff320901245066258b889c78a661abc4727fca2b0b1d92b12aa1bc9",
+      "runtime": "SourceAssets/Production/B/FE03/FE03-play.glb",
+      "runtimeSHA256": "1d81947ab6e42448780d4abea186a15cee538d5ade5507f0fda1d991b5357b61"
+    },
+    "PR01": {
+      "name": "条纹水杯",
+      "record": "SourceAssets/Production/B/PR01/origin.json",
+      "raw": "SourceAssets/Production/B/PR01/PR01-raw.glb",
+      "sha256": "fbcee73f99ba14bcf073539999334b9a03f73337ef7c387a7dbb738dc6fc3c72",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/B/PR01/PR01-fit.glb",
+      "fitSHA256": "31aa9d85657da0e529b92fae5c311d92289a7b4c61ad3be62080823ba0a2fcce",
+      "runtime": "SourceAssets/Production/B/PR01/PR01-play.glb",
+      "runtimeSHA256": "138b87f19223fd1358273603c61d1028b0c17d5e6da84606b8432bba6e156578"
+    },
+    "PR02": {
+      "name": "台灯",
+      "record": "SourceAssets/Production/B/PR02/origin.json",
+      "raw": "SourceAssets/Production/B/PR02/PR02-raw.glb",
+      "sha256": "4d2d0c33349cecc7eca1748381fd5660ac9ebf6510abf9d506bbb469e09b682a",
+      "process": "scene",
+      "processRecord": "SourceAssets/Production/Assembly/scene/process.json",
+      "fit": "SourceAssets/Production/B/PR02/PR02-fit.glb",
+      "fitSHA256": "8d320cc007e367cdc6ea52041b5d74fff7adcaa562dd365431125f840107cf86",
+      "runtime": "SourceAssets/Production/Assembly/scene/PR02.glb",
+      "runtimeSHA256": "b4084c6c142fd16fc550f74db23ce19670b074c64acf45da5cdcdc207b5ed146"
+    },
+    "PR04": {
+      "name": "开口饼干盒",
+      "record": "SourceAssets/Production/B/PR04/origin.json",
+      "raw": "SourceAssets/Production/B/PR04/PR04-raw.glb",
+      "sha256": "9ce6e0b2850f730d9e83ca065c4b90061ceb05d7eb013aae965c8e21d92af056",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/B/PR04/PR04-fit.glb",
+      "fitSHA256": "c7e5bcfc4a1912570fb7ef47ebdd4285b0e29d0e316c59d75a659398d0a24106",
+      "runtime": "SourceAssets/Production/B/PR04/PR04-service.glb",
+      "runtimeSHA256": "9944cef45f2387171849771706ccef7fe09283f9fc493447f079492140c7659a"
+    },
+    "PR04a": {
+      "name": "厚饼干",
+      "record": "SourceAssets/Production/B/PR04a/origin.json",
+      "raw": "SourceAssets/Production/B/PR04a/PR04a-raw.glb",
+      "sha256": "8dfe2a2c045be6146499e00f08f08b066a98dca4e29ad9fb9744b7e81ce47e6f",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/B/PR04a/PR04a-fit.glb",
+      "fitSHA256": "4e3b589666e0a9c9e3e33d652afe85ac741b2afd7730532a49e7cbf34b79a076",
+      "runtime": "SourceAssets/Production/B/PR04a/PR04a-service.glb",
+      "runtimeSHA256": "e32a8f3edc3546c1feda5875d3216168e12b291fa33b57c03e2d89e8f2663d6a"
+    },
+    "PR05": {
+      "name": "齿边瓶盖",
+      "record": "SourceAssets/Production/B/PR05/origin.json",
+      "raw": "SourceAssets/Production/B/PR05/PR05-raw.glb",
+      "sha256": "c849acb55b2f18b124dcd6c93cbcab03281bd960934ddc8ff3d84c70ae11fed1",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/B/PR05/PR05-fit.glb",
+      "fitSHA256": "5453aaa9361e5e5ed13979a037a5ce950b02830134e00b2edbb09beb49c904fb",
+      "runtime": "SourceAssets/Production/B/PR05/PR05-play.glb",
+      "runtimeSHA256": "ba1ad1e9a4d367dbeb8024d3263fb8f4e83cf37ded295c55815678b7f664efb6"
+    },
+    "PR06": {
+      "name": "折叠纸巾",
+      "record": "SourceAssets/Production/B/PR06/origin.json",
+      "raw": "SourceAssets/Production/B/PR06/PR06-raw.glb",
+      "sha256": "6a766fad9fea5a5d60bd75ab81b69bc1ac2d746cf9312da9472515cdb8ad3d18",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/B/PR06/PR06-fit.glb",
+      "fitSHA256": "6333a6e7f7fc66da40095eedf9278436f74243410ddca0c389d0e78f5bce1964",
+      "runtime": "SourceAssets/Production/B/PR06/PR06-play.glb",
+      "runtimeSHA256": "c00d1234350e173f17850370fe7a29689a7c9896d5d10e8e3a4fa3049c47651e"
+    },
+    "PR07": {
+      "name": "短木尺",
+      "record": "SourceAssets/Production/B/PR07/origin.json",
+      "raw": "SourceAssets/Production/B/PR07/PR07-raw.glb",
+      "sha256": "a7750ebcd37a8ad04ebc141174096b37852a8bb541a196d6b1dba3dbb4953fdf",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/B/PR07/PR07-fit.glb",
+      "fitSHA256": "8875aac4e06de1f75e0c3126c7b15df8c742f240e48cedaa09b411904ef50702",
+      "runtime": "SourceAssets/Production/B/PR07/PR07-play.glb",
+      "runtimeSHA256": "f104b25269a8371ac91337a8571aa5be8e39e3cfede9dd2964bf95d559aebd50"
+    },
+    "PR08": {
+      "name": "扁橡皮",
+      "record": "SourceAssets/Production/B/PR08/origin.json",
+      "raw": "SourceAssets/Production/B/PR08/PR08-raw.glb",
+      "sha256": "31269c8562be46658600e6ff25611138c2eb2544cda8d3fe41038fc71a1500f2",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/B/PR08/PR08-fit.glb",
+      "fitSHA256": "ec5b21003f67dd6fe8c54866d09bb6632c4b9ec772223a23626298b855173931",
+      "runtime": "SourceAssets/Production/B/PR08/PR08-play.glb",
+      "runtimeSHA256": "150324310202d563563d1e7ba0ac51c1b5cd0a0c169536c1ca901ddb05162de4"
+    },
+    "RT01": {
+      "name": "蓝线小碟",
+      "record": "SourceAssets/Production/B/RT01/origin.json",
+      "raw": "SourceAssets/Production/B/RT01/RT01-raw.glb",
+      "sha256": "5ff1fd09827be85aacca3b69c1363c75107a747fd2a854dbc4dd7c91d1739aab",
+      "process": "fit",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/B/RT01/RT01-fit.glb",
+      "fitSHA256": "644c3f589de827e3165aa2756e0c00a9442a6bbf69b981e667630158847f1bf9",
+      "runtime": "SourceAssets/Production/B/RT01/RT01-fit.glb",
+      "runtimeSHA256": "644c3f589de827e3165aa2756e0c00a9442a6bbf69b981e667630158847f1bf9"
+    },
+    "RT06": {
+      "name": "神明之手",
+      "record": "SourceAssets/Production/B/RT06/origin.json",
+      "raw": "SourceAssets/Production/B/RT06/RT06-raw.glb",
+      "sha256": "c69d2d6bf71a1148db2ef48ae4323019d98ed9b3d58e1bbf334be239307a9812",
+      "process": "fit",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/B/RT06/RT06-fit.glb",
+      "fitSHA256": "872eef973f36040f0a5abecccb15521ec955a8e06216defca0dc246d4e130924",
+      "runtime": "SourceAssets/Production/B/RT06/RT06-fit.glb",
+      "runtimeSHA256": "872eef973f36040f0a5abecccb15521ec955a8e06216defca0dc246d4e130924"
+    },
+    "WK02a": {
+      "name": "取水碗",
+      "record": "SourceAssets/Production/B/WK02a/origin.json",
+      "raw": "SourceAssets/Production/B/WK02a/WK02a-raw.glb",
+      "sha256": "64b86eac37b0b3dab0b372f8344cd8196fc8ac267bcd6b23e345b56889a38d9e",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/B/WK02a/WK02a-fit.glb",
+      "fitSHA256": "01e68ea1c3aadedf0a0a0b3bd594491e6d07ecf747b95f724244e8ab9d0191d4",
+      "runtime": "SourceAssets/Production/B/WK02a/WK02a-play.glb",
+      "runtimeSHA256": "f8d78133b77a38d3d810183f503cd53a489df080889f33b9da24102842461e29"
+    },
+    "WK03": {
+      "name": "手掌纹救济篮",
+      "record": "SourceAssets/Production/B/WK03/origin.json",
+      "raw": "SourceAssets/Production/B/WK03/WK03-raw.glb",
+      "sha256": "993835d997ac226843f87653f2f0cbfc8eab14328404fe6f18bb0b8e6e0d731e",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/B/WK03/WK03-fit.glb",
+      "fitSHA256": "5a6b2593a2eb462ec79dad283ec3ddb40be103b8ff5aa3e608e1dfea85748696",
+      "runtime": "SourceAssets/Production/B/WK03/WK03-play.glb",
+      "runtimeSHA256": "edf8f319a28033505e4ce2641ace8d0702dc57d83f68184d1a6995ec1045b970"
+    },
+    "WK04": {
+      "name": "公共粮篮",
+      "record": "SourceAssets/Production/B/WK04/origin.json",
+      "raw": "SourceAssets/Production/B/WK04/WK04-raw.glb",
+      "sha256": "0df7016258d8f409364f4e41a582bca1feb3fff5f50d6f864ee0c56029a7171d",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/B/WK04/WK04-fit.glb",
+      "fitSHA256": "c8682485809b0b6bbe82c59fe206a652f47755b85140783543e628d0af5ef417",
+      "runtime": "SourceAssets/Production/B/WK04/WK04-play.glb",
+      "runtimeSHA256": "a56f84e90044450e25299f3d57ec32ca8c6f32f2f960a3fa238500310b3ea66a"
+    },
+    "WK05": {
+      "name": "收口粮袋",
+      "record": "SourceAssets/Production/B/WK05/origin.json",
+      "raw": "SourceAssets/Production/B/WK05/WK05-raw.glb",
+      "sha256": "ebd513df5845b4e2412ae010e65c231398ecaef18866694d04b4dbfb107855c8",
+      "process": "tool",
+      "processRecord": "SourceAssets/Production/Assembly/tools/profiles.json",
+      "fit": "SourceAssets/Production/B/WK05/WK05-fit.glb",
+      "fitSHA256": "fb2848f739a452c9f8cdf441f3f276354d0757b805fc574e2eb1f017844ccb11",
+      "runtime": "SourceAssets/Production/Assembly/tools/WK05.glb",
+      "runtimeSHA256": "79a3ccbc0aec268d610ad7a06adf21fb70d49d0c22d402a82ab3f1e1c045358d",
+      "blender": "SourceAssets/Production/B/WK05/WK05-fit.blend",
+      "blenderSHA256": "f9ed0eab197ddedfa69465453deb108101e3f260269e77bbde6ce5de3559887c"
+    },
+    "WK06": {
+      "name": "双轮推车",
+      "record": "SourceAssets/Production/B/WK06/origin.json",
+      "raw": "SourceAssets/Production/B/WK06/WK06-raw.glb",
+      "sha256": "cb9a4692e9b13fbbecc15322210ae040a8f4869700a34f88382df4ca71d91720",
+      "process": "tool",
+      "processRecord": "SourceAssets/Production/Assembly/tools/profiles.json",
+      "fit": "SourceAssets/Production/B/WK06/WK06-fit.glb",
+      "fitSHA256": "986db99749d33d77a386db535a98c69960b0fbc6c8e1bfabd1ad22b488f9bc51",
+      "runtime": "SourceAssets/Production/Assembly/tools/WK06.glb",
+      "runtimeSHA256": "ca8577216b93850e8218194bfe2fe45e1f96988aa2b9e1ed9fa32f47b06b37ec",
+      "blender": "SourceAssets/Production/B/WK06/WK06-fit.blend",
+      "blenderSHA256": "2cc39592ab45315dcabb1cfd570ae803641bcbd73eef9bc76f8d7c453d89a47b"
+    },
+    "WK09": {
+      "name": "村民提灯",
+      "record": "SourceAssets/Production/B/WK09/origin.json",
+      "raw": "SourceAssets/Production/B/WK09/WK09-raw.glb",
+      "sha256": "345900ee701a79fc0620e867f8a976a31db1563f29ea7e7e311b781e6750ffaa",
+      "process": "tool",
+      "processRecord": "SourceAssets/Production/Assembly/tools/profiles.json",
+      "fit": "SourceAssets/Production/B/WK09/WK09-fit.glb",
+      "fitSHA256": "21244f1f862dfba6b73bc00390bbbe2f9d11df3348e1ab18319a34641e4e03c9",
+      "runtime": "SourceAssets/Production/Assembly/tools/WK09.glb",
+      "runtimeSHA256": "8de28aa865ce4e6627f9e1eab5aca1d8d05ce13db0505f4747ef74911bc83532",
+      "blender": "SourceAssets/Production/B/WK09/WK09-fit.blend",
+      "blenderSHA256": "b5927586e353afb684dcfe25bdd644c2783ba44b3732b3693e258862b53a17a4"
+    },
+    "BD02": {
+      "name": "粮仓",
+      "record": "SourceAssets/Production/C/BD02/origin.json",
+      "raw": "SourceAssets/Production/C/BD02/BD02-raw.glb",
+      "sha256": "a7c76996c668d80b6513186c3735bf054aacfbc538e900871d7616a6c03b49b4",
+      "process": "scene",
+      "processRecord": "SourceAssets/Production/Assembly/scene/process.json",
+      "fit": "SourceAssets/Production/C/BD02/BD02-fit.glb",
+      "fitSHA256": "21f773b400acb1f4d89e3364c4f486a4ae6fb0a34138e306687fe8c65d51a338",
+      "runtime": "SourceAssets/Production/Assembly/scene/BD02.glb",
+      "runtimeSHA256": "93f741ccc4bfd10a5c0f32004cf0a7897039f596948c9b2d80ad4f8b1f5f6c3f"
+    },
+    "BD03": {
+      "name": "驿站",
+      "record": "SourceAssets/Production/C/BD03/origin.json",
+      "raw": "SourceAssets/Production/C/BD03/BD03-raw.glb",
+      "sha256": "1db084fac1bbe5bb9e53983ed57ad3b578769b2b3e2efb5323c3ada6f32b008f",
+      "process": "scene",
+      "processRecord": "SourceAssets/Production/Assembly/scene/process.json",
+      "fit": "SourceAssets/Production/C/BD03/BD03-fit.glb",
+      "fitSHA256": "6fac964a550957bd28d25d39b8f932fce6dca332616eacd9aa5d7b28ee6ae8a1",
+      "runtime": "SourceAssets/Production/Assembly/scene/BD03.glb",
+      "runtimeSHA256": "a21ece7f799bea1a8a85183f3c9c53a15361cac43c7652256ece4e611ebe23a5"
+    },
+    "EN03": {
+      "name": "精装书",
+      "record": "SourceAssets/Production/C/EN03/origin.json",
+      "raw": "SourceAssets/Production/C/EN03/EN03-raw.glb",
+      "sha256": "433ea4f62f2c6d4740a1214d47d11a38222c72e0e37220bbf088a8be901e705c",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/C/EN03/EN03-fit.glb",
+      "fitSHA256": "8785cc6e2a6b52859248cd1b995017d4107a84c406acd92ee4ea9cbc5dcac343",
+      "runtime": "SourceAssets/Production/C/EN03/EN03-play.glb",
+      "runtimeSHA256": "01b3e21fda9ef71ebb679cd8170a057af50617eaa09da06fd1e948eac5ba419a"
+    },
+    "EN04": {
+      "name": "红瓦小屋",
+      "record": "SourceAssets/Production/C/EN04/origin.json",
+      "raw": "SourceAssets/Production/C/EN04/EN04-raw.glb",
+      "sha256": "45f19da34cf1fb9da86f81e6b6eae7ee0eba165ed0c3a1b902e92ce9e3d0b0be",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/C/EN04/EN04-fit.glb",
+      "fitSHA256": "4879da24e367e142a28d207fff412e7d8619abc77ace57669b3f6f36ea608e19",
+      "runtime": "SourceAssets/Production/C/EN04/EN04-play.glb",
+      "runtimeSHA256": "9e7b58a2feec8b576344a03737f0c8e422e35e829c37c1a892d6b00717757cf4"
+    },
+    "EN06a": {
+      "name": "宽叶",
+      "record": "SourceAssets/Production/C/EN06a/origin.json",
+      "raw": "SourceAssets/Production/C/EN06a/EN06a-raw.glb",
+      "sha256": "ac38a27d109687732fe938dda9afb3202c742251a3ef5ee469d83c5ba2faaa13",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/C/EN06a/EN06a-fit.glb",
+      "fitSHA256": "96dbf038afc465697b362150d75fd8022861a9710bdfd7eb909dd5e4fd2c05ee",
+      "runtime": "SourceAssets/Production/C/EN06a/EN06a-play.glb",
+      "runtimeSHA256": "4af61cce70bb59bbda2e9475f52689296a0b66e6c52ff05ae42a49a272019d9b"
+    },
+    "EN06b": {
+      "name": "溪石",
+      "record": "SourceAssets/Production/C/EN06b/origin.json",
+      "raw": "SourceAssets/Production/C/EN06b/EN06b-raw.glb",
+      "sha256": "a216b00f23d64116b75c0ea93f51b7daf3bd2a4e03defdd6309ccbae4e7c7249",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/C/EN06b/EN06b-fit.glb",
+      "fitSHA256": "381f1036a1bc9185e15af4d2a64da34e821fbf06e971d42a775afea14f0f1f82",
+      "runtime": "SourceAssets/Production/C/EN06b/EN06b-play.glb",
+      "runtimeSHA256": "352e9ae1bc28206528ab79b6b009d8cd9538c78b5bd80454764aadcfec6ea7f4"
+    },
+    "EN06c": {
+      "name": "白花",
+      "record": "SourceAssets/Production/C/EN06c/origin.json",
+      "raw": "SourceAssets/Production/C/EN06c/EN06c-raw.glb",
+      "sha256": "1dd7effd7aaa2a36184a7da8d394ace2c01bac13a4dbd0246c4c767f9a93f897",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/C/EN06c/EN06c-fit.glb",
+      "fitSHA256": "b04ad8dbb2b0d7044379e98c68a144939e3f33f629661988a33bc2d5dcfe4f02",
+      "runtime": "SourceAssets/Production/C/EN06c/EN06c-play.glb",
+      "runtimeSHA256": "96db2a803ce259c975690a2a0f436a0da3e2876e4394f8f8c58b367b9d6329d0"
+    },
+    "EN06d": {
+      "name": "短篱",
+      "record": "SourceAssets/Production/C/EN06d/origin.json",
+      "raw": "SourceAssets/Production/C/EN06d/EN06d-raw.glb",
+      "sha256": "a89e326c3baac0f900b0b2b76e3eb7bc32b181ae1634ec6f2f8c0e9c923d23f3",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/C/EN06d/EN06d-fit.glb",
+      "fitSHA256": "b2447709d296e69b2267e31d908ed0ad267d42edfc4c5308bd384cd69887e977",
+      "runtime": "SourceAssets/Production/C/EN06d/EN06d-play.glb",
+      "runtimeSHA256": "b39332e472b1adb606f98bdd7e6e4df01ba3a94de9d669268581d255631684a1"
+    },
+    "FE02": {
+      "name": "夜宴长桌",
+      "record": "SourceAssets/Production/C/FE02/origin.json",
+      "raw": "SourceAssets/Production/C/FE02/FE02-raw.glb",
+      "sha256": "bf5cc48b35dac37ba996eb16b03e9b2665de8683540d4966f70a9c7f64eae612",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/C/FE02/FE02-fit.glb",
+      "fitSHA256": "69baa4eb886f17dfdcfcee60028c7dfaf4aedcdc1912b034f5ee81c19d7cbf6f",
+      "runtime": "SourceAssets/Production/C/FE02/FE02-play.glb",
+      "runtimeSHA256": "ec4f821dd7063f6105c65a9ac43298ff8f2a80f28c9f6d1a928314f2d3e2d5ff"
+    },
+    "FE04b": {
+      "name": "举杯小盏",
+      "record": "SourceAssets/Production/C/FE04b/origin.json",
+      "raw": "SourceAssets/Production/C/FE04b/FE04b-raw.glb",
+      "sha256": "b90535eebd553c175fcdf856622d0516455197d0bc8f9fb3c34686a19b8db180",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/C/FE04b/FE04b-fit.glb",
+      "fitSHA256": "ccf2c7a8aaacb891a5c56a5bd38376f4f71ccd39ccdb5ef44556cd7b4eff338e",
+      "runtime": "SourceAssets/Production/C/FE04b/FE04b-play.glb",
+      "runtimeSHA256": "0fc095f0503ac1b3af41fb383ba53ee80deeb0c70c7dfceb64de483f96582f14"
+    },
+    "RT02": {
+      "name": "低祭坛",
+      "record": "SourceAssets/Production/C/RT02/origin.json",
+      "raw": "SourceAssets/Production/C/RT02/RT02-raw.glb",
+      "sha256": "3b7c3a50dff1faf92f02b1e74064feecabdd050e76dc17223db2cd1b98378a21",
+      "process": "scene",
+      "processRecord": "SourceAssets/Production/Assembly/scene/process.json",
+      "fit": "SourceAssets/Production/C/RT02/RT02-fit.glb",
+      "fitSHA256": "0c72d7f0de269337c605e03ead9fbb2d8ef03816a6556a6ce9835c33d2b65adb",
+      "runtime": "SourceAssets/Production/Assembly/scene/RT02.glb",
+      "runtimeSHA256": "7bd77a8869971e6f1fdf801aba8555eea46760ab6f77df4c3ba675b21b2d6805"
+    },
+    "RT03b": {
+      "name": "裂泥块",
+      "record": "SourceAssets/Production/C/RT03b/origin.json",
+      "raw": "SourceAssets/Production/C/RT03b/RT03b-raw.glb",
+      "sha256": "726beca9b2b03b3c20c94784f5ef724ff6a3a45b4a1a7af4a82d908013add527",
+      "process": "scene",
+      "processRecord": "SourceAssets/Production/Assembly/scene/process.json",
+      "fit": "SourceAssets/Production/C/RT03b/RT03b-fit.glb",
+      "fitSHA256": "33780f2664e81c2afb0791837ef66ec420acecfb4b51f1cf45d17d2dd15494ab",
+      "runtime": "SourceAssets/Production/Assembly/scene/RT03b.glb",
+      "runtimeSHA256": "9546dc7b4457688e2bf438fb008ef70bc6dcfbc19b9645fc4e3e315cab948cc0"
+    },
+    "RT05": {
+      "name": "太阳纹",
+      "record": "SourceAssets/Production/C/RT05/origin.json",
+      "raw": "SourceAssets/Production/C/RT05/RT05-raw.glb",
+      "sha256": "2dfe5f9454db5a8d10006064cb1763fae56571181cf6cf3bf10af8559512a236",
+      "process": "scene",
+      "processRecord": "SourceAssets/Production/Assembly/scene/process.json",
+      "fit": "SourceAssets/Production/C/RT05/RT05-fit.glb",
+      "fitSHA256": "0a2f9a921bbf5e09f7286498aa89a10612fdf22c708fe186fb322a024c8c614f",
+      "runtime": "SourceAssets/Production/Assembly/scene/RT05.glb",
+      "runtimeSHA256": "8dc75f25a1f4b01687d07a6776704138070e1d1089069604ba67c1887afcdb2a"
+    },
+    "WK01a": {
+      "name": "种粒",
+      "record": "SourceAssets/Production/C/WK01a/origin.json",
+      "raw": "SourceAssets/Production/C/WK01a/WK01a-raw.glb",
+      "sha256": "2bfd9bdf964183f4b0df26a6c52255c7bf779f6ae68d21b489255b1353f1cc0f",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/C/WK01a/WK01a-fit.glb",
+      "fitSHA256": "77d26951a0e61ad00a52695a5043687c028b3704af855569b0be1000e37cf719",
+      "runtime": "SourceAssets/Production/C/WK01a/WK01a-play.glb",
+      "runtimeSHA256": "ab2e35823625dcdcd4e1e2d02b5beba747748824ffb0e1e513a5adaa0eb93613"
+    },
+    "WK01b": {
+      "name": "幼苗",
+      "record": "SourceAssets/Production/C/WK01b/origin.json",
+      "raw": "SourceAssets/Production/C/WK01b/WK01b-raw.glb",
+      "sha256": "3042532b8f34991ddd24f2ff16927f37457aa1bc7a8f53d48d2c97f8e926bb3f",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/C/WK01b/WK01b-fit.glb",
+      "fitSHA256": "ad022783c97bff9cae3fc81de293fd2af6e7ebe1890231f042cac5e06970dc16",
+      "runtime": "SourceAssets/Production/C/WK01b/WK01b-play.glb",
+      "runtimeSHA256": "703a7cfd91c872ca4195572dc430fd82d4f834f971fad641dbd070e51d1e398a"
+    },
+    "WK01c": {
+      "name": "谷穗",
+      "record": "SourceAssets/Production/C/WK01c/origin.json",
+      "raw": "SourceAssets/Production/C/WK01c/WK01c-raw.glb",
+      "sha256": "19764a7b71ede7e7d85fdb1dc0fd2e3c59c0b6cf86975861016246b663ba24df",
+      "process": "play",
+      "processRecord": "Builds/Production/production.json",
+      "fit": "SourceAssets/Production/C/WK01c/WK01c-fit.glb",
+      "fitSHA256": "364a6b78f548228727f760f70b1652096cf582fb4aef02670fa402c8010e68f9",
+      "runtime": "SourceAssets/Production/C/WK01c/WK01c-play.glb",
+      "runtimeSHA256": "4d2c1607fbacfcdae1f3e7c812232cef05c8eea1dc39611dbd39eccca2fff664"
+    },
+    "WK02b": {
+      "name": "镰刀",
+      "record": "SourceAssets/Production/C/WK02b/origin.json",
+      "raw": "SourceAssets/Production/C/WK02b/WK02b-raw.glb",
+      "sha256": "24856781fb3bbdb7aa9669a47b0a61525a7f9556cebd6592ce78b4e2be373c02",
+      "process": "tool",
+      "processRecord": "SourceAssets/Production/Assembly/tools/profiles.json",
+      "fit": "SourceAssets/Production/C/WK02b/WK02b-fit.glb",
+      "fitSHA256": "ead59dcec3080eeb967c6b0d27a045f30e2b0841198b43796ae89a435284637e",
+      "runtime": "SourceAssets/Production/Assembly/tools/WK02b.glb",
+      "runtimeSHA256": "87a28a4a2475fd12c9347eba93cd530eca2a810e26450fb989cbc420369c5417",
+      "blender": "SourceAssets/Production/C/WK02b/WK02b-fit.blend",
+      "blenderSHA256": "70bc1afcfabb2dccf26e89894d8859bca59ed1edf6d0a211378249f45c384914"
+    },
+    "WK07a": {
+      "name": "木槌",
+      "record": "SourceAssets/Production/C/WK07a/origin.json",
+      "raw": "SourceAssets/Production/C/WK07a/WK07a-raw.glb",
+      "sha256": "1baf83a41c269bbbf0d1d9bd649dc9daba36d45962d13ac68f0ca37ba40ebd82",
+      "process": "tool",
+      "processRecord": "SourceAssets/Production/Assembly/tools/profiles.json",
+      "fit": "SourceAssets/Production/C/WK07a/WK07a-fit.glb",
+      "fitSHA256": "fd82bed1f58c55695299f3a38fdfac43491c4a53c37cd2257dbb4345e23ccc55",
+      "runtime": "SourceAssets/Production/Assembly/tools/WK07a.glb",
+      "runtimeSHA256": "042a532f1d1ddd9ef0e4d95ae95d1eb42c66ed679eaa87c8bb87f49886c96cc9",
+      "blender": "SourceAssets/Production/C/WK07a/WK07a-play.blend",
+      "blenderSHA256": "996b991b45696421347ef722675e393bf983ec65744ecb26d853c2a415f5796a"
+    },
+    "WK07b": {
+      "name": "细枝",
+      "record": "SourceAssets/Production/C/WK07b/origin.json",
+      "raw": "SourceAssets/Production/C/WK07b/WK07b-raw.glb",
+      "sha256": "0195d3ae148398d75f9f0720a8b107105f1dda9367773494b885cf2a9110da0d",
+      "process": "tool",
+      "processRecord": "SourceAssets/Production/Assembly/tools/profiles.json",
+      "fit": "SourceAssets/Production/C/WK07b/WK07b-fit.glb",
+      "fitSHA256": "8b82ebb0fb13d6c1f3314eed57de51625ed98a1356f1a486630ee7ebde466529",
+      "runtime": "SourceAssets/Production/Assembly/tools/WK07b.glb",
+      "runtimeSHA256": "c4365ca906f3237ed90c0739b4d0fe1b9a92717f48804767348e824eb2809cb1",
+      "blender": "SourceAssets/Production/C/WK07b/WK07b-play.blend",
+      "blenderSHA256": "f0cc85153d217be6996f71ec9f2fa9a4eadf84309acf236b75916bd46ea73334"
+    },
+    "WK07c": {
+      "name": "短桩",
+      "record": "SourceAssets/Production/C/WK07c/origin.json",
+      "raw": "SourceAssets/Production/C/WK07c/WK07c-raw.glb",
+      "sha256": "a9374fd026b556e6971c57f84b737fe679a054038aca374df549461700a3d13a",
+      "process": "tool",
+      "processRecord": "SourceAssets/Production/Assembly/tools/profiles.json",
+      "fit": "SourceAssets/Production/C/WK07c/WK07c-fit.glb",
+      "fitSHA256": "453b9280ac38d3a5d4efdae715e740bcc9c99a77d55ffcab7b46a86e73aa7e43",
+      "runtime": "SourceAssets/Production/Assembly/tools/WK07c.glb",
+      "runtimeSHA256": "1b986792bda35b3fe7f5636aa980b70e957939c13ec27f7436df5a0107cfe772",
+      "blender": "SourceAssets/Production/C/WK07c/WK07c-play.blend",
+      "blenderSHA256": "a6a8ecb43fce3df6a3864c229247e7a47bf58d4d53eecf7c996ca44de6bbc188"
+    },
+    "WK07d": {
+      "name": "横木与长木条",
+      "record": "SourceAssets/Production/C/WK07d/origin.json",
+      "raw": "SourceAssets/Production/C/WK07d/WK07d-raw.glb",
+      "sha256": "aeebef7d491267174b3cd8b58c57d0c2465a947e4cc7bde30e73bd5853e4acf3",
+      "process": "tool",
+      "processRecord": "SourceAssets/Production/Assembly/tools/profiles.json",
+      "fit": "SourceAssets/Production/C/WK07d/WK07d-fit.glb",
+      "fitSHA256": "bb01fa953ebc9dd5f0b840eecc5a86c862b407eb607f4350096c058b5079670f",
+      "runtime": "SourceAssets/Production/Assembly/tools/WK07d.glb",
+      "runtimeSHA256": "b4a655b217357c2af59d9ed38b700b37fb1f5b529bb13ddc43db6820ac661c2b",
+      "blender": "SourceAssets/Production/C/WK07d/WK07d-play.blend",
+      "blenderSHA256": "fa8618855fd6859f5591a45bb7e664add9f31cfc4632c4c9cbe7b4d165c62970"
+    },
+    "WK07e": {
+      "name": "木板与浮木",
+      "record": "SourceAssets/Production/C/WK07e/origin.json",
+      "raw": "SourceAssets/Production/C/WK07e/WK07e-raw.glb",
+      "sha256": "9cad1d6f8224053d0bc135c25337bc049dc1d55d2b7a3746dc364ee289eaef20",
+      "process": "tool",
+      "processRecord": "SourceAssets/Production/Assembly/tools/profiles.json",
+      "fit": "SourceAssets/Production/C/WK07e/WK07e-fit.glb",
+      "fitSHA256": "7193d3f0bf0460d26796073114cb9f6ebae76c73eb129d570899ef02046f7df7",
+      "runtime": "SourceAssets/Production/Assembly/tools/WK07e.glb",
+      "runtimeSHA256": "f3ce8d8e6b74cde588094157069d78420c219c950ece0800364aa1b8256a6529",
+      "blender": "SourceAssets/Production/C/WK07e/WK07e-play.blend",
+      "blenderSHA256": "06298499e717a614b89fe80fccd2009fc865a2ac09f41b5baa8ea7ec2908bfa6"
+    }
+  },
+  "sound": {
+    "SourceAssets/Production/Audio/garden.mp3": {
+      "record": "SourceAssets/Production/Audio/mix.json",
+      "sha256": "60f45a15045e373ad52817eefc9e69cace0ace3cccc9f31873a57ef945c920f9"
+    },
+    "SourceAssets/Production/Audio/porcelain.mp3": {
+      "record": "SourceAssets/Production/Audio/mix.json",
+      "sha256": "ee1d5594343e1896fea3f986fccd005572ec9dbbda3d13ae57647e116e28e01e"
+    },
+    "SourceAssets/Production/Audio/knock.mp3": {
+      "record": "SourceAssets/Production/Audio/mix.json",
+      "sha256": "1ca765ad50e90b891af06e4b08688f491a43667083e829348b894e0c323ae6b1"
+    },
+    "SourceAssets/Production/Audio/place.mp3": {
+      "record": "SourceAssets/Production/Audio/mix.json",
+      "sha256": "6964be74bb35659630e9456e4ad59cfb02830097e7fe37d6f020ebe81f865db3"
+    },
+    "SourceAssets/Production/Audio/wood.mp3": {
+      "record": "SourceAssets/Production/Audio/mix.json",
+      "sha256": "71aeed2527909e8c1cd59b60c5e6488a277248189aea46f80931e83736230387"
+    },
+    "SourceAssets/Production/Audio/flow.mp3": {
+      "record": "SourceAssets/Production/Audio/mix.json",
+      "sha256": "aa1a893b4891af02b4f8afce88995ae6c98a42a1139fe6e10226bb1f5261ec6b"
+    },
+    "SourceAssets/Production/Audio/drop.mp3": {
+      "record": "SourceAssets/Production/Audio/mix.json",
+      "sha256": "6519c5423197bc06abcaad50fda60a901450c50ebde2a4f12745f59918480f91"
+    },
+    "SourceAssets/Production/Assembly/Score/day.mp3": {
+      "record": "SourceAssets/Production/Assembly/Score/mix.json",
+      "sha256": "c48cf7a9b3505b8c84fe5aa2bdae757e1d6ce0bdab7f43dccf5ed9551bd79444"
+    },
+    "SourceAssets/Production/Assembly/Score/gift.mp3": {
+      "record": "SourceAssets/Production/Assembly/Score/mix.json",
+      "sha256": "dc40cbc4a625c6b01e629d50b061b5c3903d9aa0e7dcc2772305c7cd450ce989"
+    },
+    "SourceAssets/Production/Assembly/Score/snap.mp3": {
+      "record": "SourceAssets/Production/Assembly/Score/mix.json",
+      "sha256": "548b699ce0d49bb7b30618d69b989270b7f2d7908f9a16599a14db2c5e9d93f0"
+    },
+    "SourceAssets/Production/Assembly/Score/fold.mp3": {
+      "record": "SourceAssets/Production/Assembly/Score/mix.json",
+      "sha256": "6ddfbe802d5427ce4742aee0e36061ea80e96b384966735c2b1b25097c94e7e7"
+    },
+    "SourceAssets/Production/Assembly/Score/seed.mp3": {
+      "record": "SourceAssets/Production/Assembly/Score/mix.json",
+      "sha256": "acc1f006447b64200e299af79ec9e9c3c60b6a9593cc5a5652350b3a28135c6b"
+    },
+    "SourceAssets/Production/Assembly/Score/splash.mp3": {
+      "record": "SourceAssets/Production/Assembly/Score/mix.json",
+      "sha256": "0d6e92150eb17e92e588e3230b86702b32ae763b6ceb639aff8fe41db7521f8d"
+    },
+    "SourceAssets/Production/Assembly/Score/axle.mp3": {
+      "record": "SourceAssets/Production/Assembly/Score/mix.json",
+      "sha256": "9289f364c09e7f20776db01011f3031eed58532d2cba10ce9c19a8891e3438d1"
+    },
+    "SourceAssets/Production/Assembly/Score/clip.mp3": {
+      "record": "SourceAssets/Production/Assembly/Score/mix.json",
+      "sha256": "643961bc98ee87f2ec19ba62fe593752c578a24603c0dc39fae3a222dd3db9b6"
+    }
+  },
+  "otherGLB": [
+    "Game/Prayer/public/assets/offcuts.glb"
+  ]
+}

@@ -1,0 +1,34 @@
+<svg class="logotype" viewBox="-22 -26 565 172" role="img" aria-label="神明的桌面" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="glaze" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffbe9"/><stop offset=".72" stop-color="#ffedc5"/><stop offset="1" stop-color="#ffd797"/></linearGradient>
+  <g id="glyphs" stroke-linecap="round" stroke-linejoin="round" stroke-width="10">
+    <g transform="translate(4 17) rotate(-4 40 59)">
+      <path d="M14 10l9 8M4 32Q21 29 33 30Q26 50 1 66M22 51L21 98M24 52l11 9M45 72Q45 54 44 28Q65 24 91 26L90 68Q64 67 45 70M47 47L89 46M66 7Q69 52 67 96"/>
+    </g>
+    <g transform="translate(111 11) rotate(3 48 48)">
+      <path d="M5 75Q5 56 4 19L34 18L33 70L6 71M6 45L33 44M42 93Q56 77 53 13Q73 10 88 12Q90 66 87 87Q86 99 70 89M55 36L85 35M54 60L85 59"/>
+    </g>
+    <g transform="translate(217 28) scale(.89) rotate(-7 45 49)">
+      <path d="M28 6L18 23M5 90L5 26L38 23L37 83L6 86M6 55L36 53M64 7Q58 27 45 39M58 25L93 24Q93 70 85 89Q82 96 67 89M56 49L69 62"/>
+    </g>
+    <g transform="translate(312 11) rotate(3 45 52)">
+      <path d="M46 3L46 22M50 10L77 9M17 55L16 24Q45 21 77 23L76 54Q44 52 17 54M19 39L75 38M3 70L92 67M47 56L47 98M39 71Q26 85 3 94M56 69Q69 83 92 90" stroke-width="9.2"/>
+    </g>
+    <g transform="translate(419 17) rotate(6 45 51)">
+      <path d="M1 12Q45 9 91 11M48 13L40 31M7 90L7 34Q47 30 86 33L85 90Q45 87 7 90M31 34L30 87M62 34L62 87M31 51L60 50M32 70L61 69"/>
+    </g>
+  </g>
+</defs>
+<g stroke="#78391f" transform="translate(0 7)"><use href="#glyphs"/></g>
+<use href="#glyphs" y="4" stroke="#c36c34"/>
+<use href="#glyphs" y="-1.75" stroke="#fffcef"/>
+<use href="#glyphs" stroke="url(#glaze)"/>
+<g transform="translate(258 29) rotate(-7)">
+ <path d="M-3 5Q-3 -17 -31 -17Q-30 6 -3 5Z" fill="#568849" stroke="#385033" stroke-width="2"/>
+ <path d="M-2 5Q-2 -23 27 -24Q29 3 -2 5Z" fill="#92b954" stroke="#496436" stroke-width="2"/>
+ <path d="M-3 3Q-5 -12 -29 -15Q-26 -8 -3 3M1 0Q1 -19 25 -22Q13 -15 1 0" fill="#cbdd77"/>
+ <path d="M-2 11Q-3 -1 13 -12M-2 7Q-9 -4 -17 -6" stroke="#436330" stroke-linecap="round" stroke-width="3.2"/>
+</g>
+<g fill="#ffcf60"><path d="M-4 11Q-3 24 7 24Q-4 25 -4 38Q-5 26 -15 25Q-4 24 -4 11M506 -6Q507 12 522 13Q507 14 506 31Q505 14 491 13Q505 12 506 -6"/>
+<circle cx="521" cy="38" r="3.2"/><circle cx="15" cy="6" r="3"/></g>
+</svg>

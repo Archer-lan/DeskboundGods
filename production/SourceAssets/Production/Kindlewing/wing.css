@@ -1,0 +1,22 @@
+#wishPath{position:fixed;inset:0;z-index:5;pointer-events:none;isolation:isolate}
+#wishPath>svg{position:absolute;inset:0;overflow:visible}
+#wishPath span{position:absolute;transform:translateX(-50%);white-space:nowrap;line-height:1.6;background:#134b47f5;color:#fff5ce;font:700 13px/1.66 "Microsoft YaHei UI",sans-serif;border-radius:38px;border:1px solid #ffe4a5;padding:2px 12px;box-shadow:0 2px 4px #481d15a8}
+#mealTrail .point{display:inline-flex;gap:4px;align-items:center;color:#155650;padding:2px 8px;margin:1px 0 1px 13px;font-size:13px;font-weight:bold;border-radius:15px;background:#fff8dd;border:1px solid #c28b46}
+#mealTrail .point:before{content:"✦";color:#b65116;font:18px/1 Georgia}
+#mealTrail .point:hover,#windShop button:hover{background-color:#ffdf91}
+#mealTrail #vaneButton{display:flex;position:absolute;left:calc(100% + 9px);bottom:0;align-items:center;gap:5px;font-size:13px;line-height:29px;white-space:nowrap;font-weight:bold;padding:3px 12px 3px 4px;border-radius:22px;background:linear-gradient(#fff8e4,#ffe8ba);border:1px solid #804825;box-shadow:inset 0 1px #fff,0 2px #703c26,0 4px 7px #4e311540}
+#mealTrail #vaneButton:hover{filter:brightness(1.08)}
+#windShop{position:fixed;left:50%;transform:translateX(-50%);bottom:clamp(21px,6.2vh,64px);z-index:9;max-width:calc(100vw - 18px);font:700 14px/1.4 "Microsoft YaHei UI",system-ui;color:#694122}
+#windShop .windPaper{position:relative;display:flex;align-items:center;width:max-content;padding:8px 11px;gap:8px;justify-content:center;border:1px solid #754027;border-radius:21px 12px;background:linear-gradient(#fff6db,#ffe5b5);box-shadow:inset 0 0 0 3px #fff8e0,inset 0 0 0 4px #e8c892,0 3px #8d4d2c,0 6px 17px #4823173d}
+#windShop strong{position:absolute;bottom:calc(100% - 1px);padding:5px 22px 4px;border-radius:15px 15px 0 0;color:#ffefc0;background:#155550;font:700 17px/1.4 "STKaiti","KaiTi",serif;box-shadow:inset 0 0 0 1px #e7c68a}
+#windShop .samples{display:flex;align-items:center;gap:1px;background:#ecd2a2;border-radius:16px;padding:2px}
+#windShop button{color:inherit;border:0;padding:7px 13px;background:none;min-height:0;min-width:0;border-radius:16px;box-shadow:none;font:inherit;white-space:nowrap;cursor:pointer;letter-spacing:0}
+#windShop button[aria-pressed=true]{background:#fff9e5;color:#10534e;box-shadow:0 2px 3px #a76e3d6e}
+#windShop button:focus-visible{outline:2px solid #d17530;outline-offset:2px}
+#windShop .finish{background:#135a54;color:#fff1c8;box-shadow:0 2px #492718}
+#windShop .finish:hover{background:#276f66}
+#windShop .dismiss{order:4;position:static;flex:none;border-radius:50%;background:#efd09c;font:21px/26px Georgia;padding:1px;width:28px}
+#windShop[hidden],#wishPath[hidden]{display:none!important}
+@media(max-width:740px),(max-height:465px){#windShop{font-size:13px;bottom:58px}#windShop .windPaper{gap:4px;padding:6px 7px}#windShop strong{font-size:14px;padding:3px 16px}#windShop button{padding:6px 9px}#mealTrail #vaneButton{line-height:25px;font-size:12px;padding:3px 9px 3px 4px}#mealTrail #vaneButton svg{width:23px;height:23px}#wishPath span{font-size:12px;padding:1px 9px}}
+@media(max-width:395px){#windShop .windPaper{gap:3px;padding:6px}#windShop button{padding:6px}#windShop .dismiss{width:24px}#windShop{font-size:12px}}
+body:has(#windShop:not([hidden])) #chapterNote{visibility:hidden}

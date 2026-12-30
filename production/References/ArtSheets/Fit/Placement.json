@@ -1,0 +1,156 @@
+{
+  "units": "H",
+  "coordinates": "Game X right, Z away from player. Positions relative to each support centre. For the drawing negate Z.",
+  "table": {
+    "width": 4.4,
+    "depth": 2.3,
+    "height": 0.48,
+    "legs": 4,
+    "legCentersX": [
+      -1.791,
+      1.791
+    ],
+    "legCentersZ": [
+      -0.876,
+      0.876
+    ],
+    "frontLegClear": 3.301,
+    "openSeat": {
+      "x": 0.29,
+      "z": -1.62,
+      "width": 0.875,
+      "depth": 0.533,
+      "tableGap": 0.2035,
+      "legGapX": 0.923
+    }
+  },
+  "plateRadius": 0.34,
+  "plates": [
+    {
+      "id": "farmer",
+      "x": -1.15,
+      "z": 0.71,
+      "side": 0.71,
+      "front": 1.52,
+      "back": 0.1,
+      "edge": 0.1
+    },
+    {
+      "id": "artisan",
+      "x": 0,
+      "z": 0.71,
+      "side": 1.86,
+      "front": 1.52,
+      "back": 0.1,
+      "edge": 0.1
+    },
+    {
+      "id": "bun",
+      "x": 1.15,
+      "z": 0.71,
+      "side": 0.71,
+      "front": 1.52,
+      "back": 0.1,
+      "edge": 0.1
+    },
+    {
+      "id": "braids",
+      "x": -1.8,
+      "z": 0,
+      "side": 0.06,
+      "front": 0.81,
+      "back": 0.81,
+      "edge": 0.06
+    },
+    {
+      "id": "driver",
+      "x": 1.8,
+      "z": 0,
+      "side": 0.06,
+      "front": 0.81,
+      "back": 0.81,
+      "edge": 0.06
+    },
+    {
+      "id": "child",
+      "x": -0.96,
+      "z": -0.73,
+      "side": 0.9,
+      "front": 0.08,
+      "back": 1.54,
+      "edge": 0.08
+    }
+  ],
+  "minPlateEdge": 0.06,
+  "minPlateGap": 0.282601,
+  "closestPlates": [
+    "braids",
+    "farmer"
+  ],
+  "gift": {
+    "radius": 0.425,
+    "start": {
+      "x": 0.29,
+      "z": -0.39,
+      "side": 1.485,
+      "front": 0.335,
+      "back": 1.115,
+      "edge": 0.335
+    },
+    "handover": {
+      "x": 0.29,
+      "z": -1.14,
+      "side": 1.485,
+      "front": -0.415,
+      "back": 1.865,
+      "edge": -0.415
+    },
+    "lastSupportedZ": -0.725,
+    "overhang": 0.415,
+    "frontRollStartsZ": -1.118,
+    "frontRollContactZ": -0.693,
+    "needHand": true,
+    "travel": 0.75,
+    "safeTravel": 0.335,
+    "minPlateGap": 0.372585
+  },
+  "altar": {
+    "width": 2.35,
+    "depth": 1.05,
+    "start": {
+      "x": -0.35,
+      "z": -0.25,
+      "side": 0.4,
+      "front": -0.15,
+      "back": 0.35,
+      "edge": -0.15
+    },
+    "handover": {
+      "x": 0,
+      "z": 0,
+      "side": 0.75,
+      "front": 0.1,
+      "back": 0.1,
+      "edge": 0.1
+    },
+    "startNeedsHand": true
+  },
+  "plots": {
+    "width": 2.21,
+    "depth": 2.32,
+    "height": 0.23,
+    "centersX": [
+      -6.5,
+      -4
+    ],
+    "pitch": 2.5,
+    "gap": 0.29,
+    "oldGap": -0.7,
+    "outlet": {
+      "side": "+X",
+      "centerZ": -0.7965,
+      "width": 0.333,
+      "floor": 0.083
+    }
+  }
+}

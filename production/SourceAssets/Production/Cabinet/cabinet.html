@@ -1,0 +1,45 @@
+<section id="keepsakes" aria-label="书房四角">
+ <div class="row"><h2>书房四角</h2><a href="glance/KEY/cabinet.mp4">看镜头走近　20 秒　↗</a></div>
+ <div class="window">
+  <a class="print" id="fullPortrait" href="focus/KEY/day-0-front.jpg" aria-label="打开当前实景大图"><img id="kept" src="focus/KEY/day-0-front.jpg" width="1664" height="936" alt="月相钟"><span>↗</span></a>
+  <div class="inscription">
+   <div class="row"><span id="owner">观星人的书架</span><button id="dusk" aria-pressed="false" aria-label="看夜景">看夜景 ☾</button></div>
+   <div aria-live="polite" aria-atomic="true"><h3 id="mount">月相钟</h3><p id="jot">钟摆轻轻一晃，秒针又走过了一颗星。</p></div>
+   <nav id="leaves" aria-label="选择柜上的藏品">ITEMS</nav>
+  </div>
+ </div>
+ <p>游戏里按 V 俯瞰，指向柜上物件。等名称出现后，按 C 看正面，再按一次回到原处。也可以用滚轮推近，按住右键转动。</p>
+ <details id="ride"><summary>看一段实机运镜　·　月相钟、山湖画架与玫瑰绣绷</summary>
+  <video controls playsinline muted preload="metadata" aria-label="三次走近与回望" poster="glance/KEY/study.jpg" src="glance/KEY/cabinet.mp4"></video>
+ </details>
+</section>
+<script>
+(()=>{
+ const by=id=>document.getElementById(id)
+ const tray=[...by('leaves').children]
+ const rooms=['观星人的书架','观星人的书架','观星人的书架','窗边的画室','窗边的画室','裁缝的针线柜','裁缝的针线柜','寄信的地方']
+ const lines=['钟摆轻轻一晃，秒针又走过了一颗星。','把勺子形的星星连起来。合上书之前，记得夹好红丝带。','最后几粒金砂还没落下，画里那条船已经快到家了。','太阳快贴上山脊。湖里的小白帆，像一角折起的信纸。','笔尖上还留着湖水的绿、朝霞的红，和山那边的蓝。','花心绕了三圈，旁边两片小叶子只用几针。','最红的那颗草莓，替裁缝收着五支长针。','小旗升起来了。今晚有谁会收到这封信呢？']
+ let page=0,night=false
+ function show(n){
+   page=n
+   tray.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))
+   by('owner').textContent=rooms[n]
+   by('kept').alt=by('mount').textContent=tray[n].textContent
+   by('jot').textContent=lines[n]
+   by('dusk').textContent=night?'看白天 ☀':'看夜景 ☾'
+   by('dusk').setAttribute('aria-pressed',String(night))
+   const src='focus/KEY/'+(night?'night':'day')+'-'+page+'-front.jpg'
+   by('fullPortrait').href=by('kept').src=src
+ }
+ tray.forEach((button,i)=>{
+   button.onclick=()=>show(i)
+   button.onkeydown=evt=>{
+     if(evt.altKey||evt.ctrlKey||evt.metaKey)return
+     const j=({ArrowLeft:(i+7)%8,ArrowRight:(i+1)%8,Home:0,End:7})[evt.key]
+     if(j===undefined)return
+     evt.preventDefault();tray[j].focus({preventScroll:true});show(j)
+   }
+ })
+ by('dusk').onclick=()=>{night=!night;show(page)}
+})()
+</script>

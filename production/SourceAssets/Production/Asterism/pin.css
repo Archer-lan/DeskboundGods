@@ -1,0 +1,11 @@
+/* Keep the map icon on a stable layer in both button states. Use a
+   solid enamel colour for the clipped button surface beneath it. */
+#wayside #pinKey{background:#1f4d4d}
+#wayside #pinKey[aria-pressed=true]{background:#ffe19e}
+#wayside #pinKey svg,#wayside #pinKey[aria-pressed=true] svg{transform:translateZ(0)}
+#pinTrail{position:absolute;pointer-events:none;display:flex;gap:2px;bottom:3px;left:calc(50% - 23px)}
+#pinTrail i{width:4px;height:2px;background:#83a69c}
+#pinTrail [data-seen]{background:#ffda73;height:3px;margin-top:-1px}
+#pinKey[aria-pressed=true] #pinTrail i{background:#c49a59}
+#pinKey[aria-pressed=true] #pinTrail [data-seen]{background:#9f3627}
+#wayside #pinKey:focus-visible{text-underline-offset:1px}

@@ -1,0 +1,12 @@
+/* Small paper frames with straight cuts. Keep the same center and shot area. */
+#sunWalk #sunLens{background:none}
+#sunWalk #sunLens i{border-radius:0;filter:none;border-color:#fff6dc}
+#sunWalk #sunShutter{background:#c44727}
+#sunWalk #sunShutter:hover{background:#d65129}
+#sunWalk[data-shot=yes] #sunShutter{background:#147269}
+#sunWalk #sunSlots button{border-style:solid;border-radius:0;background:#37231191}
+#sunWalk #sunSlots button:enabled{border:0;background:#fff5da}
+#sunWalk #sunSlots img{left:3px;top:3px;width:calc(100% - 6px);height:calc(100% - 10px)}
+#sunWalk[aria-busy=true] #sunShutter{box-shadow:0 0 0 3px #ffd883;cursor:progress}
+#sunWalk[aria-busy=true] #sunHint{background:#174841;color:#ffefb8}
+#sunWalk #sunSlots button[data-exposing]{opacity:.75;border-color:#ffcb55}

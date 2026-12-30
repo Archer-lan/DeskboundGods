@@ -1,0 +1,47 @@
+{
+  "source": "Sound \u00b7 original Foley and ambience for Deskbound Gods. No music.",
+  "clips": [
+    {
+      "file": "garden.mp3",
+      "duration": 25.5,
+      "input": "e95c464d7a80bd8ea193e500f5efa08d667add4f716be888b9833fe06195fa01",
+      "output": "60f45a15045e373ad52817eefc9e69cace0ace3cccc9f31873a57ef945c920f9"
+    },
+    {
+      "file": "porcelain.mp3",
+      "duration": 0.471,
+      "input": "ba4f6d559a484fae4df07c18f84564585436a1197f30b20ee418c6eb796c1604",
+      "output": "ee1d5594343e1896fea3f986fccd005572ec9dbbda3d13ae57647e116e28e01e"
+    },
+    {
+      "file": "knock.mp3",
+      "duration": 0.39,
+      "input": "ba4f6d559a484fae4df07c18f84564585436a1197f30b20ee418c6eb796c1604",
+      "output": "1ca765ad50e90b891af06e4b08688f491a43667083e829348b894e0c323ae6b1"
+    },
+    {
+      "file": "place.mp3",
+      "duration": 0.43,
+      "input": "ba4f6d559a484fae4df07c18f84564585436a1197f30b20ee418c6eb796c1604",
+      "output": "6964be74bb35659630e9456e4ad59cfb02830097e7fe37d6f020ebe81f865db3"
+    },
+    {
+      "file": "wood.mp3",
+      "duration": 0.48,
+      "input": "ba4f6d559a484fae4df07c18f84564585436a1197f30b20ee418c6eb796c1604",
+      "output": "71aeed2527909e8c1cd59b60c5e6488a277248189aea46f80931e83736230387"
+    },
+    {
+      "file": "flow.mp3",
+      "duration": 2.74,
+      "input": "bb97f6f76b154adcc729a85e344776ef9164eba747092efc0aaa0fd05165ba3f",
+      "output": "aa1a893b4891af02b4f8afce88995ae6c98a42a1139fe6e10226bb1f5261ec6b"
+    },
+    {
+      "file": "drop.mp3",
+      "duration": 0.62,
+      "input": "bb97f6f76b154adcc729a85e344776ef9164eba747092efc0aaa0fd05165ba3f",
+      "output": "6519c5423197bc06abcaad50fda60a901450c50ebde2a4f12745f59918480f91"
+    }
+  ]
+}

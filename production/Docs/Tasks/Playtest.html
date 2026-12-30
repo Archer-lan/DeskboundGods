@@ -1,0 +1,145 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>神明的桌面 · 静音试玩观察</title>
+<style>
+*{box-sizing:border-box}body{max-width:785px;margin:36px auto 75px;padding:0 18px;color:#332e28;background:#f5efdf;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}input,textarea,select,button,a{font:inherit;border:1px solid #c7b69e;border-radius:7px;padding:8px;color:#215349;background:#fffcf5}label{display:block;margin-top:16px}input,textarea{display:block;width:100%;margin:5px 0}textarea{resize:vertical;min-height:88px}h1,h2{font-family:STSong,SimSun,serif;margin-bottom:6px}h2{margin-top:32px;color:#895232}small{color:#6f614d}button,a{display:inline-block;text-decoration:none;color:white;background:#245e52;padding:9px 15px;cursor:pointer}button{margin-top:22px}section{padding:12px 18px;background:#fffaf0;margin:20px 0;border-left:3px solid #b57641}.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+[hidden]{display:none!important}
+</style><body>
+<small>阶段三　/　步骤 10　/　仅供观察者使用</small><h1>第一次来到桌面</h1>
+<p>每位玩家单独试玩，彼此看不到操作。短试玩约五分钟，完整试玩自然推进，五分钟只记一笔。请避开看过方案或录像的人员。已玩过的玩家另记复测。首次静音，全程保留游戏内的便签和提示。</p>
+<form id="notes">
+<div class="tools"><select aria-label="观察编号" name="slot" id="slot"><option>S1</option><option>S2</option><option>S3</option><option>F1</option><option>F2</option><option>复测</option></select>
+<select name="round" aria-label="轮次" id="round"><option value="R2">R2 · 两种生计</option><option value="R3">R3 · 一桌饭</option><option value="R4">R4 · 中断恢复</option><option value="R4a">R4a · 粮篮复核</option></select>
+<a id="launch" href="../../Builds/试玩-R2.html?observe=1" target="_blank" rel="noopener">单独打开试玩</a></div>
+<small>S1–S3 为短试玩，F1–F2 为完整试玩。只给玩家看新开的游戏窗口。每位结束后先另存，再换编号。各编号的草稿仅保留在当前页面，刷新或关闭观察表会丢失。</small>
+<p id="work" role="status"></p>
+<section>先经玩家同意再记录。试玩入口只在本机页面内暂存游戏内操作和事件。结束前先暂停，按 F8 下载本局 JSON。重开或刷新前先保存，避免覆盖。不会自动上传，也不录制语音或屏幕。</section>
+<label>日期、构建版本、设备、浏览器和窗口大小<input name="device" placeholder="匿名编号即可，无需姓名和联系方式"></label>
+<details><summary>观察前的开场白</summary><p>这张桌子交给你了。你可以用鼠标和键盘，想先看哪里、想试什么都可以。遇到不明白的地方，按自己的想法处理。想停的时候告诉我就好。</p></details>
+<h2>先观察</h2>
+<label>开局状态、第一次按下和松开的对象、想尝试的事和当时的变化<textarea name="attempt"></textarea></label>
+<label>约五分钟时所做的事，最早回应求助的时间和动作<textarea name="five"></textarea></label>
+<label>犹豫、回头看或反复尝试的时刻，记录动作与原话<textarea name="surprise"></textarea></label>
+<label>若曾求助，记录玩家原话、第一次得到帮助的时间和内容。之后单列<textarea name="help"></textarea></label>
+<label>村民什么时候有机会再试、什么时候办成、玩家何时注意到<textarea name="notice" placeholder="没有证据时写未观察到"></textarea></label>
+<label>若玩到夜宴，记下余粮够用、挂信、注意到信、关灯、六盘齐、递礼、接碟的时刻<textarea name="night"></textarea></label>
+<label>分别记下主动探索、补救、看懂后空等与暂停离开的用时<textarea name="timing"></textarea></label>
+<label>预期与实际第一次不同时，谁拿着什么、停在哪儿、能否接着玩<textarea name="problem"></textarea></label>
+<h2>结束后再问</h2>
+<label>「刚才你做了什么？后来他们自己做了什么？」<textarea name="who"></textarea></label>
+<label>「如果只讲一件事，你会挑哪件讲给朋友听？」<textarea name="story"></textarea></label>
+<label>只追问体验过的片段。「当时你以为会发生什么？后来呢？」<textarea name="change"></textarea></label>
+<label id="endQ" hidden>完整局见到递礼后才问「你觉得最后那只碟子是给谁的？你从哪里看出来的？」<textarea name="gift"></textarea></label>
+<label>自发说出、追问后才说出、获提示后理解分别记下。无法判断的地方留空<textarea name="evidence"></textarea></label>
+<label>对应的操作记录文件名<input name="trace"></label>
+<details><summary>试玩结束后核对本地操作记录</summary>
+<p>可选。选择游戏暂停时按 F8 下载的文件。下方按游戏内用时列出本局已记录的节点，每步 0.05 秒，暂停时间另记。公共余粮只统计篮内可备宴的食物，不含救济粮。若先摆盘后补粮，另列篮内与已端出食物凑齐七份的时刻。</p>
+<p>举灯和取水出发是准备动作。学会本领、整畦收完或整趟独立送达分别计时。玩家何时注意到变化、当时的意图和理解，请根据现场观察和原话填写。</p>
+<input type="file" id="facts" accept="application/json,.json">
+<pre style="white-space:pre-wrap" id="review"></pre>
+<input type="hidden" name="milestones">
+</details>
+<label>在哪一刻愿意离开，复核的问题、最短复现步骤、只改什么和下一次用哪条路线再试<textarea name="followup"></textarea></label>
+<button>另存这一位的观察记录</button>
+</form>
+<script>
+const notes=document.getElementById('notes'),round=document.getElementById('round'),slot=document.getElementById('slot')
+const work=document.getElementById('work'),facts=document.getElementById('facts'),summary=document.getElementById('review')
+const drafts=new Map(),fields=[...notes.querySelectorAll('input[name],textarea[name]')]
+let current='',readNumber=0
+function sync(){
+ const key=round.value+' · '+slot.value
+ if(current!==key){
+  if(current)drafts.set(current,fields.map(f=>f.value))
+  current=key
+  readNumber++
+  const saved=drafts.get(key)
+  fields.forEach((f,i)=>f.value=saved?.[i]??'')
+  facts.value=''
+  summary.textContent=notes.elements.milestones.value
+  work.textContent=key+(saved?'　已恢复本页草稿':'　新记录')
+ }
+ document.getElementById('launch').href='../../Builds/试玩-'+round.value+'.html?observe=1'
+ document.getElementById('endQ').hidden=slot.value.startsWith('S')
+}
+slot.onchange=round.onchange=()=>{if(slot.value.startsWith('F')&&round.value==='R2')round.value='R3';sync()}
+const initial=new URLSearchParams(location.search).get('round')
+if([...round.options].some(o=>o.value===initial))round.value=initial
+sync()
+notes.oninput=e=>{if(e.target!==slot&&e.target!==round)work.textContent=current+'　修改后请另存'}
+function observationTimes(events){
+ const labels=new Map(Object.entries({
+  eat:'首次分食',fullCap:'瓶盖首次装满',fetch:'首次出发取水',scoop:'首次舀到水',
+  waterLearned:'学会取水，首次独立把水送到田里',farmIndependent:'首次独立农耕供粮，整畦收完',
+  leave:'首次出发运粮',signal:'工匠首次举灯，准备接手',learned:'学会照路，首次靠村灯通过暗段',
+  independent:'首次独立运粮，整趟独立送达',invite:'挂信',evening:'关灯后开始布席',
+  giftReady:'第七份装入回礼碟',feast:'递礼',take:'接碟，回顾开始',
+  reviewEnd:'回顾结束，落座',reviewStop:'回顾中断'
+ }))
+ const lines=[],seen=new Set(),taken=new Set()
+ const time=t=>Math.floor(t/1200)+'分'+(t%1200/20).toFixed(2).padStart(5,'0')+'秒'
+ let learnedTrip=null,firstOff=true,switches=[]
+ function flushSwitches(){
+  if(switches.length>4)lines.push(...switches.slice(0,2),'　　中间另有 '+(switches.length-4)+' 次开关灯',...switches.slice(-2))
+  else lines.push(...switches)
+  switches=[]
+ }
+ for(const f of events){
+  if(!Number.isSafeInteger(f.step)||f.step<0||typeof f.kind!=='string')throw Error()
+  const stamp=time(f.step)+'　'
+  function once(key,label){
+   if(seen.has(key))return
+   flushSwitches()
+   seen.add(key)
+   lines.push(stamp+label)
+  }
+  if(f.kind==='switch'&&typeof f.on==='boolean'){
+   const label=f.on?'重新开灯':firstOff?'首次关灯':'再次关灯'
+   switches.push(stamp+label)
+   if(!f.on)firstOff=false
+  }
+  if(labels.has(f.kind)){
+   const transport=f.kind==='learned'||f.kind==='independent'
+   const trip=transport&&Number.isInteger(f.trip)?'（第 '+f.trip+' 趟）':''
+   if(f.kind==='learned'&&!seen.has('learned'))learnedTrip=f.trip
+   once(f.kind,labels.get(f.kind)+trip)
+  }
+  if(f.kind==='lamp'&&f.index===1)once('firstLamp','第一盏村灯架好')
+  if(f.kind==='deliver'&&Number.isInteger(learnedTrip)&&f.trip===learnedTrip&&f.borrowed===true)
+   once('assisted','第 '+f.trip+' 趟送达，途中曾获帮助，整趟仍属协作')
+  if(f.kind==='plate'&&f.plates===6)once('six','六盘齐')
+  if(f.kind==='tray'){
+   if(Number.isInteger(f.meal?.id))taken.add(f.meal.id)
+   if(f.target===6)once('seventh','端起第七份，尚未装碟')
+  }
+  if(Number.isInteger(f.stock)&&f.stock>=0){
+   if(f.stock>=7)once('stock','公共余粮首次够七份（篮内 '+f.stock+' 份）')
+   if(!seen.has('stock')&&f.stock+taken.size>=7)
+    once('combined','备宴粮首次凑齐七份（篮内 '+f.stock+' 份，已端出 '+taken.size+' 份）')
+  }
+ }
+ flushSwitches()
+ return lines.length?lines.join('\n'):'本局暂无上述事件记录。'
+}
+document.getElementById('facts').onchange=async e=>{
+ const file=e.target.files[0],review=document.getElementById('review')
+ const n=++readNumber
+ notes.elements.trace.value=notes.elements.milestones.value='';review.textContent=''
+ if(!file)return
+ try{
+  const text=await file.text()
+  if(n!==readNumber)return
+  const v=JSON.parse(text)
+  if(v.source!=='local observation'||!Array.isArray(v.events)||!v.build.startsWith(round.value+' '))throw Error()
+  review.textContent=v.build+'　'+v.viewport.join(' × ')+'　游戏内用时\n'+observationTimes(v.events)
+  notes.elements.milestones.value=review.textContent
+  notes.elements.trace.value=file.name
+ }catch{if(n===readNumber)review.textContent='请检查轮次，并选择观察模式下按 F8 导出的记录。'}
+}
+notes.onsubmit=e=>{
+ e.preventDefault()
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.fromEntries(new FormData(notes)),null,2)],{type:'application/json'}))
+ a.download='Playtest-'+round.value+'-'+slot.value+'.json'
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ work.textContent=current+'　已请求下载 '+a.download+'，请核对下载结果后再换编号。'
+}
+</script></body></html>

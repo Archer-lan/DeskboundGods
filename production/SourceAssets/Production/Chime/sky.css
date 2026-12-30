@@ -1,0 +1,21 @@
+#boot .post-sky{position:absolute;pointer-events:none;width:min(24vw,39vh);height:auto;opacity:.86;z-index:-1}
+#boot .west{left:5vw;top:17vh}
+#boot .east{right:5vw;top:10vh}
+@keyframes postSail{from{transform:translate(-5px,6px) rotate(-2deg)}to{transform:translate(6px,-7px) rotate(2deg)}}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still) #boot:not([hidden]) .post-sail{transform-origin:145px 100px;animation:postSail 4.8s ease-in-out infinite alternate}
+}
+@media(max-aspect-ratio:1/1){
+ #boot .post-sky{width:21vw}
+ #boot .west{left:1vw;top:7vh}
+ #boot .east{right:2vw;top:5vh}
+}
+@media(max-aspect-ratio:3/4){
+ #boot .post-sky{width:min(31vw,18vh)}
+ #boot .west{left:5vw;top:5vh}
+ #boot .east{right:3vw;top:6vh}
+}
+#boot #bellWait span{text-wrap:balance}
+@media(max-height:370px) and (max-width:410px){
+ #boot .daybreak #bellWait{gap:9px}
+}

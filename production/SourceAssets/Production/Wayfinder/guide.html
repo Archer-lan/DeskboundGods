@@ -1,0 +1,65 @@
+<section id="manual" hidden aria-labelledby="handTitle">
+<div id="tabLeaf">
+<h1 id="handTitle">手边的操作</h1>
+<svg id="mapArt" viewBox="0 0 300 116" fill="none" aria-hidden="true">
+ <path d="M18 96Q38-8 155 7T283 96Q148 124 18 96" fill="#74b5ab"/>
+ <circle cx="180" cy="39" r="22" fill="#ffe3a2"/>
+ <path d="M17 95Q88 41 160 69Q210 43 283 95Q160 123 17 95" fill="#4d7c56"/>
+ <path d="M86 100Q143 62 184 82L235 102Q140 115 86 100" fill="#eab166"/>
+ <path d="M36 84C69 88 56 45 86 39M197 45Q222 9 250 26" stroke="#fff5d3" stroke-width="2" stroke-dasharray="4 4"/>
+ <path d="M47 75V39m188 43V56" stroke="#623620" stroke-width="5"/>
+ <path d="M24 44Q47 1 69 44L47 56Z" fill="#bd5644"/>
+ <path d="M229 32Q259 41 260 56L237 61 208 57Q213 36 229 32" fill="#edbb56"/>
+ <path d="M88 89V45L107 25H145L163 45V90" fill="#ffdd97"/>
+ <path d="M107 25L127 45V89H87V45" fill="#fff4c9"/>
+ <path d="M78 46L104 18H148L171 46H127L107 26L88 46" fill="#b84d36"/>
+ <path d="M100 89V71a8 8 0 0 1 16 0v18" fill="#855032"/>
+ <path d="M136 59h14v13h-14z" fill="#fff6ca"/>
+ <path d="M243 11l5 12 12 4-12 5-5 12-4-12-12-5 12-4z" fill="#fff3b5"/>
+</svg>
+<div id="mapTabs" role="tablist" aria-label="操作分类">
+ <button id="tabProps" role="tab" aria-selected="true" aria-controls="useProps"><i>01</i>桌上物件</button>
+ <button id="tabPeople" role="tab" aria-selected="false" aria-controls="usePeople" tabindex="-1"><i>02</i>村里的人</button>
+ <button id="tabStudy" role="tab" aria-selected="false" aria-controls="useStudy" tabindex="-1"><i>03</i>书房八景</button>
+</div>
+<small>←　→　翻页</small>
+</div>
+<div id="mapLeaf">
+<div id="mapCopy" tabindex="-1">
+<div role="tabpanel" id="useProps" aria-labelledby="tabProps" tabindex="0">
+<h2>拿起，转一转，再放下</h2>
+<dl>
+<dt>点取点放</dt><dd>先点物件，再点落脚处。饼干、铅笔、橡皮、短尺、瓶盖、纸巾和杯身都能拿。</dd>
+<dt>左键拖动</dt><dd>搬动物件、掰饼干、转灯罩。也可以点灯罩，再点要照的地方。</dd>
+<dt>空格</dt><dd>端起杯子后，按住倒水，松开扶正。轻点杯沿看涟漪。</dd>
+<dt>滚轮</dt><dd>拿起后转动 5°，按住 Shift 微调 1°。用 Q 或 E 快转 45°。</dd>
+<dt>右键 / Esc</dt><dd>取消手中的操作。</dd>
+</dl>
+<p id="sunGuide" hidden>点取或拖动发光的太阳纹，放下一束光。</p>
+</div>
+<div role="tabpanel" id="usePeople" aria-labelledby="tabPeople" tabindex="0" hidden>
+<h2>听听他们的心愿</h2>
+<dl>
+<dt>轻点</dt><dd>点村民，跟他走一段。暂停时也能点手记里的头像。</dd>
+<dt>←　→</dt><dd>跟随时换一个人看看。滚轮向前，靠近一点。</dd>
+<dt>长按</dt><dd>等金弧合拢，轻轻托起他。松手放回。忙着干活时，他会回你一句。</dd>
+<dt>祭坛</dt><dd>点一下，重听祈愿。也可以点门，或拉一下灯绳。</dd>
+<dt>Esc</dt><dd>退出跟随。空手时再按可暂停。</dd>
+</dl>
+<small>切出会暂停。误刷新时会尝试恢复本页进度，关页后重新开局。</small>
+</div>
+<div role="tabpanel" id="useStudy" aria-labelledby="tabStudy" tabindex="0" hidden>
+<h2>从桌边看整间书房</h2>
+<dl>
+<dt>V</dt><dd>俯瞰书房。右键拖动绕桌，中键拖动平移。</dd>
+<dt>滚轮</dt><dd>空手指向喜欢的物件，向前推近。轻点橘猫，摸摸它。</dd>
+<dt>M</dt><dd>俯瞰停稳后展开寻景图。点图标或按 1 至 8 走近。</dd>
+<dt>←　→</dt><dd>换一处风景。停稳时留下一颗星。集齐八颗，收一封星笺。</dd>
+<dt>Esc</dt><dd>退回地图，再按收起。按 Home 或双击空白处回村。</dd>
+</dl>
+<div id="starThread"><div><strong></strong><span aria-hidden="true"></span></div><small></small></div>
+</div>
+</div>
+<div id="mapFoot"><button data-return id="mapBack">返回手记</button><button id="mapGo" class="main" hidden>继续并俯瞰</button></div>
+</div>
+</section>

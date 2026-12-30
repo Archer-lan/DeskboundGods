@@ -1,0 +1,67 @@
+#note #card #readCard{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:0;color:#15534f}
+#note #card:has(#print[hidden]):has(#reply[hidden]) #readCard{display:none}
+#card :is(#print,#reply){cursor:zoom-in}
+#note #cardMessage[data-ack]{color:#245552}
+@media(max-height:440px){
+ #note #card .mount{height:min(max(120px,calc(90dvh - 117px)),51vw)}
+ #note #card .paperHead{gap:0 10px}
+ #note #card #cardMessage{font-size:13px}
+}
+@media(max-width:570px){
+ #note #card .postActions{gap:6px}
+ #note #card .postActions button,#note #card .postActions .quiet{padding:8px 6px;min-width:0;font-size:13px}
+ #note #card #turnCard{gap:3px}
+ #note #card .postActions svg{display:none}
+}
+#folio{margin:0;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;padding:0;background:radial-gradient(ellipse at 45% 26%,#366663 2%,#163f40 62%,#102b2d);border:0;border-radius:0;transform:none;box-shadow:none;overflow:hidden;color:#ffedc7;touch-action:none}
+#folio[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
+#folio::backdrop{background:#122d30;backdrop-filter:none}
+#tray{position:relative;overflow:hidden;user-select:none;touch-action:none;background:repeating-linear-gradient(38deg,#e7c98806 0 1px,transparent 1px 5px)}
+#folioPage{position:absolute;top:0;left:0;transform-origin:0 0;max-width:none;max-height:none;box-shadow:0 2px 1px #d4ad74,0 4px 4px #051b2199,0 15px 45px #04161480;pointer-events:none}
+#tools,#tools .magnification{display:flex;align-items:center;justify-content:center;gap:9px}
+#tools{position:relative;padding:12px 10px;background:linear-gradient(#21494a,#123638);box-shadow:0 -4px 12px #0e26254d;border-top:1px solid #cd9f5d;font:14px system-ui,"Microsoft YaHei",sans-serif;white-space:nowrap}
+#tools .magnification{gap:0;background:#0b292b;border:1px solid #6f9184;border-radius:27px;padding:1px}
+#tools #inkSize{color:#ffedc7;font:600 14px system-ui;font-variant-numeric:tabular-nums;min-width:55px;text-align:center}
+#folioTitle{font:700 19px KaiTi,STKaiti,serif;letter-spacing:2px;color:#ffe1a2}
+#folioHint{color:#d4e9db;margin:0 clamp(12px,4vw,72px) 0 6px;font-size:13px}
+#tools button{display:grid;place-items:center;font:600 14px system-ui,"Microsoft YaHei",sans-serif;letter-spacing:.03em;background:#275655;box-shadow:0 2px #081e1f;width:auto;padding:0 15px;min-width:34px;height:36px;min-height:0;border:1px solid #7ca297;border-radius:22px;color:#fff1d0;margin:0;transform:none}
+#tools #putAway{color:#452c19;border-color:#ffdaa0;background:linear-gradient(#ffe9b5,#e8af5d)}
+#tools .magnification button{border:0;padding:0;font:22px Arial;width:36px;box-shadow:none}
+#tools button:hover,#tools button:focus-visible{outline:2px solid #f6cc86;outline-offset:2px;filter:brightness(1.14)}
+#tools button:active{filter:brightness(.88)}
+#tools button[aria-disabled=true]{opacity:.44;cursor:default}
+@media(max-height:500px),(max-width:800px){
+ #tools{padding:6px;gap:7px}
+ #tools button{height:32px;padding-inline:12px}
+ #tools .magnification button{width:32px}
+ #folioHint{display:none}
+ #folioTitle{margin-right:15px;font-size:16px}
+}
+@media(max-width:580px){
+ #folioTitle{display:none}
+ #tools{gap:5px;padding:6px 2px}
+ #tools button{padding-inline:8px;font-size:13px}
+ #tools #inkSize{min-width:46px;font-size:13px}
+}
+@media(max-width:355px){#tools #trueInk{display:none}}
+
+#typed{position:absolute;inset:0;cursor:text;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;user-select:text;display:flex;background:radial-gradient(ellipse at 50% 42%,#fff9e8 31%,#f7e2b9);color:#613b26;scrollbar-color:#b68653 #f7e2b9}
+#typed:focus-visible{outline:2px solid #b88444;outline-offset:-4px}
+#typed article{margin:auto;width:min(91%,30em);font:clamp(18px,min(3.3vw,4.1dvh),29px)/1.85 KaiTi,STKaiti,SimSun,serif;padding:1.3em 0;letter-spacing:.03em;text-align:left}
+#typed .headpiece{display:flex;align-items:center;gap:15px;margin-bottom:12px}
+#typed .headpiece::before,#typed .headpiece::after{content:"";height:3px;flex:1;border-block:1px solid #cda870}
+#typed #greeting{font:700 1.38em/1.55 KaiTi,STKaiti,SimSun,serif;color:#225752;letter-spacing:.05em;margin:0 0 .25em}
+#typed #words{background:repeating-linear-gradient(transparent 0 calc(1.85em - 1px),#bd823553 calc(1.85em - 1px) 1.85em);line-height:1.85;white-space:pre-line}
+#typed #signed{text-align:right;font-weight:bold;color:#215753;margin-top:.6em}
+#folio:has(#typed:not([hidden])) :is(.magnification,#fitInk,#trueInk,#folioHint){display:none}
+#folio:has(#typed:not([hidden])) #folioTitle{display:inline;margin-right:9px}
+#folio:has(#typed:not([hidden])) #tray,#folio:has(#typed:not([hidden])){touch-action:pan-y}
+@media(max-height:490px){
+ #typed article{padding:.5em 0;font-size:18px;line-height:1.6;max-width:24em}
+ #typed .headpiece{float:right;margin:0}
+ #typed .headpiece:before,#typed .headpiece:after{display:none}
+ #typed #signed{margin-top:.3em}
+ #typed #greeting{font-size:22px;margin-bottom:4px}
+}
+@media(max-width:370px){#tools button{padding-inline:6px}#tools{gap:4px}}
+@media(max-width:278px){#tools #fitInk{display:none}}

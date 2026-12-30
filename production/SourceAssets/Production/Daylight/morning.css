@@ -1,0 +1,32 @@
+/* The two controls share a baseline and remain independent of the title. */
+#cover #titleAudio{position:absolute;top:22px;right:78px;border-radius:50%;width:42px;height:42px;padding:0;z-index:2;border:1px solid #fff2c46b;background:#38231252;color:#fffbea}
+#cover #titleAudio:hover,#cover #titleAudio:focus-visible{background:#382312a3}
+#cover #titleAudio[aria-pressed=false]{color:#ffe1a0;background:#41251382}
+#cover #titleAudio[aria-pressed=true] .mute,#cover #titleAudio[aria-pressed=false] .echo{display:none}
+#cover #expand[hidden]~#titleAudio{right:24px}
+#cover #titleAudio:active,#cover #expand:active{transform:translateY(1px)}
+#cover #titleAudio:focus-visible,#cover #expand:focus-visible{outline:2px solid #ffdfa1;outline-offset:3px}
+@media(max-height:500px){#cover #titleAudio{top:12px;right:63px}#cover #expand[hidden]~#titleAudio{right:14px}}
+@media(max-aspect-ratio:1/1){#cover #storymark{top:max(68px,7.5vh)}}
+#cover{contain:layout paint;isolation:isolate}
+#cover.leaving{pointer-events:none;animation:morningClear .44s cubic-bezier(.36,.03,.22,1) both}
+#cover.leaving *{pointer-events:none}
+#cover.leaving #storymark :is(h1,.chapter){animation:morningLift .43s cubic-bezier(.25,.04,.24,1) both}
+#cover.leaving button{animation:morningInk .16s ease-out both}
+#cover.leaving #storymark .seal{animation:morningSun .42s ease-out both}
+@keyframes morningClear{from{opacity:1}to{opacity:0}}
+@keyframes morningInk{to{opacity:0}}
+@keyframes morningLift{to{transform:translate3d(0,-1.55vh,0)}}
+@keyframes morningSun{to{transform:translateY(-12%)}}
+.still #cover.leaving{display:none}
+
+
+#titleAudio[hidden]{display:none!important}
+#cover:before{background:linear-gradient(90deg,#3922190a,transparent 55%)}
+/* Composite the actual title while the last warm-up frames are drawn. */
+@media (prefers-reduced-motion:no-preference){
+  body:not(.still) #boot.dawn:has(.daybreak){animation:unveil .21s cubic-bezier(.32,0,.31,1) both}
+  body:not(.still) #boot.dawn .daybreak{animation:liftDish .19s ease-out both}
+}
+@keyframes unveil{from{opacity:1}to{opacity:0}}
+@keyframes liftDish{to{opacity:0;transform:scale(1.025) translateY(-4px)}}

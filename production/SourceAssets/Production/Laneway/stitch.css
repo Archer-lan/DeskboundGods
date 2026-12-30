@@ -1,0 +1,30 @@
+/* A solid ochre edge instead of the large blurred shadow at the end of the zoom. */
+#wayside #edgeWalk{box-shadow:0 2px 0 #95542e;filter:none;transition:none}
+#wayside #edgeWalk:is(:hover,:focus-visible){outline:2px solid #ffcc74;outline-offset:2px;background:#fff5ce;color:#51331f}
+#wayside #edgeWalk:active{background:#ffc87b;box-shadow:none}
+#wayside #pinKey svg{transform:none}
+#wayside #pinKey[aria-pressed=true] svg{transform:none}
+#wayside #postmarks button.stitched:not(:hover,:focus-visible):before,#wayside #pinKey.stitched:after{
+  content:"";position:absolute;pointer-events:none;
+  width:14px;height:14px;right:0;top:-4px;
+  background:#ffd977;clip-path:polygon(50% 0,63% 35%,100% 50%,63% 65%,50% 100%,37% 65%,0 50%,37% 35%)
+}
+#wayside #pinKey.stitched:after{right:2px;top:1px;width:11px;height:11px}
+#wayside #pinKey.stitched[aria-pressed=true]:after{background:#964325}
+#wayside #postmarks button.stitched:not(:hover,:focus-visible){background:#173e42;border-color:#ffd477}
+#wayside #postmarks button.stitched:not(:hover,:focus-visible) b{background:#9b4032;color:#fff6db}
+#stitches{gap:8px}
+#stitches i{width:6px;height:6px}
+#stitches i[data-stitched]{background:#ffda83;transform:rotate(45deg);border-radius:1px}
+#stitches i.here{background:#fff5ce;outline:1px solid #ffbc5c;outline-offset:2px;transform:rotate(45deg);border-radius:1px}
+#postSeal{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);
+  display:flex;align-items:center;gap:8px;padding:4px 17px 5px;border-radius:3px 3px 13px 13px;
+  color:#fff7d7;background:#933e32;border:1px solid #ffdb95;font:700 14px/1.2 KaiTi,STKaiti,serif;letter-spacing:1px}
+@keyframes mailStar{from{opacity:0;translate:0 -7px}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){#postSeal.arrived{animation:mailStar .34s ease-out both}}
+@media(max-height:490px){#postSeal{font-size:12px;padding:1px 9px;top:calc(100% + 2px)}#postSeal svg{width:15px;height:15px}}
+#wayside #edgeRibbon{box-shadow:0 2px 0 #412a1b}
+#stitches i.here{box-shadow:none}
+#wayside #postmarks button{background:#174442}
+#wayside #postmarks button b{background:#ffe6a6}
+#wayside #postmarks button:not(:hover,:focus-visible):after{background:#174442}

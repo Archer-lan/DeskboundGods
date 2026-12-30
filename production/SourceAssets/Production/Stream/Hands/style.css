@@ -1,0 +1,74 @@
+/* Ivory enamel grips share the outline and brass tip of the hands. */
+#desk {
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='31' viewBox='0 0 26 31'%3E%3Cg stroke-linejoin='round'%3E%3Cpath d='M3 2 5 24 10 18 16 28 21 25 15 16 23 15Z' stroke='%23533422' stroke-width='3.6' fill='%23a5682f' transform='translate(0 1)'/%3E%3Cpath d='M3 2 5 24 10 18 16 28 21 25 15 16 23 15Z' stroke='%23fffdeb' stroke-width='1.2' fill='%23fff1ca'/%3E%3Cpath d='m3 2 1 10 7-5Z' fill='%23ffbf43'/%3E%3C/g%3E%3C/svg%3E") 3 2,auto
+}
+#desk[data-touch] {
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='32' viewBox='0 0 28 32'%3E%3Cpath d='M11 16V5a3 3 0 1 1 6 0v6q4-.3 4 2 5-.1 5 5l-1.8 8q-1 4-4 4H11q-3 0-4-3l-5-8q-1-4 4-3l5 4Z' fill='%23fff4d7' stroke='%23503728' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M12 7V4.8q2-4 4 0V7Z' fill='%23ffc244'/%3E%3Cpath d='M10 26q5 2 12 0' fill='none' stroke='%23da9b42' stroke-width='1.5'/%3E%3C/svg%3E") 14 2,pointer
+}
+#desk[data-grab] {
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='32' viewBox='0 0 30 32'%3E%3Cpath d='M9 16 6 8q0-5 4.2-2.4L13 11l-1-7q1-4.5 4.5-2l1.2 8L19 5q1.5-3.4 4.4-.8L22.8 13l2-3q2.6-3.5 4 1.4L26.7 22Q25 28 20 30H12q-4 0-6-5L1.5 17.6q0-5 4.5-3L11 19Z' fill='%23fff5db' stroke='%23543720' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M12 26q5.5 2.5 11-1' fill='none' stroke='%23e1a246' stroke-width='2'/%3E%3Ccircle cx='14.5' cy='4' r='1.75' fill='%23ffc348'/%3E%3C/svg%3E") 14 4,grab
+}
+#desk[data-drag],#desk[data-lift] {
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='27' height='27' viewBox='0 0 27 27'%3E%3Cpath d='M6 14V8q2-4.8 5.2-1 2-5 5.4-1 4-2 5 2 4.5-.5 4 4L24 21q-2 4-8 4h-5q-3 0-5-4l-4-6q-1-5 4-4l4 4' fill='%23fff3d5' stroke='%23573425' stroke-width='1.7' stroke-linejoin='round'/%3E%3Cpath d='M10 21q6 2.5 12-.6M11 7v3m5-4v4m5-2v3' fill='none' stroke='%23de9542' stroke-linecap='round' stroke-width='1.6'/%3E%3C/svg%3E") 8 6,grabbing
+}
+#desk[data-hand=pan]{cursor:move}
+#desk[data-hand=spin]{cursor:ew-resize}
+#hands-feedback {
+  position:fixed;display:none;inset:0;width:100%;height:100%;pointer-events:none;
+  fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:hidden;
+}
+#hint {
+  --ink:#164e4b;--disc:#247972;--foil:#e7ae4c;
+  z-index:8;left:0;top:0;max-width:calc(100vw - 18px);padding:4px 14px 4px 5px;
+  color:var(--ink);background:linear-gradient(175deg,#fffdf0 0%,#fff2d1 100%);
+  border:1.5px solid #83471f;border-radius:21px 18px 20px 18px;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 #f7d391,0 2px 0 #815028,0 5px 10px #45170336;
+  column-gap:8px;font:600 13px/1.38 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+  text-align:left;letter-spacing:.02em;white-space:nowrap;pointer-events:none;user-select:none;
+}
+#hint[data-tone=bad]{--ink:#92361e;--disc:#b64527;--foil:#f3b171}
+#hint[data-tone=good]{--disc:#1d805c;--ink:#146044}
+#hint[data-tone=warn]{--ink:#86401d;--disc:#b5621c}
+#hint[data-tone=water]{--ink:#125366;--disc:#197b87}
+#hint b {
+  display:grid;place-items:center;width:28px;height:28px;
+  border:1px solid #20463c33;border-radius:55% 45% 49% 51%;color:#fff8d9;background:var(--disc);
+  box-shadow:inset 0 1px 0 #fff7,inset 0 -2px 0 #0002;transform:rotate(-4deg)
+}
+#hint b svg{width:18px;height:18px}
+#hint strong{font-weight:750;font-size:14px}
+#hint span {
+  color:#64422e;font-size:12.5px;font-weight:550;
+  display:flex;align-items:center;gap:4px
+}
+#hint span:before,#hint i {
+  content:'';width:4px;height:4px;display:block;transform:rotate(45deg);
+  border-radius:1px;background:var(--foil);margin-right:4px
+}
+#hint i{margin-left:4px}
+#hint span svg{width:17px;height:17px;margin:0 -3px 0 -2px}
+#hint kbd {
+  display:inline-block;min-width:18px;padding:0 4px;border-radius:5px;
+  background:#fffdf0;border:1px solid #9e7245;box-shadow:0 1.5px #bf8650;
+  font:700 11.5px/17px "Microsoft YaHei UI",system-ui,sans-serif;text-align:center;
+  color:#6b3f1c;margin-bottom:2px
+}
+#hold {
+  width:44px;height:44px;z-index:7;
+  background:conic-gradient(#ffeea5 var(--progress),#6f452b9c 0);
+  mask:radial-gradient(transparent 54%,black 57%,black 66%,transparent 69%);
+  pointer-events:none
+}
+body:has(#note[open]) :is(#hands-feedback,#hint,#hold),
+body:has(#cover:not([hidden])) :is(#hands-feedback,#hint,#hold){display:none!important}
+@media(max-width:840px),(max-height:500px){
+  #hint{padding:3px 10px 3px 4px;column-gap:5px}
+  #hint b{width:23px;height:23px}
+  #hint strong{font-size:12px}
+  #hint span{font-size:11px}
+}
+@media(max-width:360px){#hint span{white-space:normal;flex-wrap:wrap}}
+@media(prefers-reduced-motion:no-preference){
+  #hint b{animation:hand-dot 170ms ease-out}
+  @keyframes hand-dot{from{transform:rotate(-14deg) scale(.8)}to{transform:rotate(-4deg) scale(1)}}
+}

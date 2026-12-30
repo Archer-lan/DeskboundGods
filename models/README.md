@@ -1,4 +1,4 @@
-# 神明的桌面 · RC60 模型索引
+# 神明的桌面 · 3D 模型索引
 
 [返回项目](../README.md) · [下载整个仓库 ZIP](https://github.com/Archer-lan/DeskboundGods/archive/refs/heads/main.zip) · [查看 CSV 和 SHA-256 校验值](index.csv)
 
@@ -6,7 +6,7 @@
 
 - 想看调整后的角色或道具，选「游戏版」。想看 Tripo 导出的造型，选同一行的「原始导出」。点击文件名后可在 GitHub 文件页选择 **Download raw file**。
 - 在 Blender 里选择「文件 → 导入 → glTF 2.0」，打开下载的 GLB。单个文件只包含对应的模型。村民的行为、桌面布局与场景光照由游戏代码控制。
-- 本目录供单独查看和对照。开源版默认使用程序化人物和道具，不会自动加载这两组 Tripo 模型。运行时的木片由 [wood.mjs](../tools/wood.mjs) 在安装依赖时生成。
+- [完整版](../production/)采用对应的游戏模型，另有 [Blender 工程索引](../production/BLENDER.md)。旧书房版使用程序化人物和道具。运行时的木片由 [wood.mjs](../tools/wood.mjs) 在安装依赖时生成。
 
 ## 来源与许可
 

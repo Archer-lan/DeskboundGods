@@ -1,0 +1,13 @@
+ const stepBefore=(await snap(p)).s.tick
+ await p.click('#pause');await p.click('#guide')
+ mark('guide defaults to props',await p.evaluate(()=>document.activeElement.id==='tabProps'))
+ await p.click('#tabPeople');await p.click('#tabStudy')
+ mark('guide reads all eight after reload',await p.evaluate(()=>document.querySelectorAll('#starThread i.lit').length===8&&document.querySelector('#starThread small').textContent.includes('八颗星')))
+ mark('guide holds the game',await p.evaluate(t=>__desk.snapshot().paused&&__desk.snapshot().s.tick===t,stepBefore))
+ await frame('guide')
+ await p.click('#mapBack')
+ mark('guide restores focus',await p.evaluate(()=>document.activeElement.id==='guide'))
+ await p.click('#guide');await p.click('#tabStudy')
+ await p.click('#mapGo')
+ await ready();await corners('journal')
+ mark('guide goes to the study',await p.evaluate(()=>!__desk.snapshot().paused&&!__desk.snapshot().camera.follow))

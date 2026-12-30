@@ -1,0 +1,19 @@
+<dialog id="testWelcome" aria-labelledby="welcomeHeading" class="testing75">
+ <div class="testBanner"><small>神明的桌面　／　RC75</small><h2 id="welcomeHeading">在这台电脑上试一局</h2></div>
+ <div class="testPage"><p>这是独立的性能测试版。点击左上角暂停，选择「查看验机报告」。</p>
+ <ol><li>从封面进入村庄，连续玩 30 秒以上。</li><li>拖一下饼干，拿杯子试着倒水，或跟着小车过桥。</li><li>在暂停页查看结果。可导出本机的数字记录。</li></ol>
+ <p class="testFine">不联网，不保存画面、录音、按键内容或鼠标坐标。报告只保存在本地。请勿将这份文件用于两组正式首玩。</p>
+ <button class="testAction" id="testProceed" autofocus>进入封面</button></div>
+</dialog>
+<dialog id="testScreen" aria-labelledby="testHeading" class="testing75">
+ <div class="testBanner"><small>空碟　／　RC75　本地测量</small><h2 id="testHeading">验机报告</h2><button id="testBack" aria-label="回到暂停页" autofocus>×</button><p id="testSpec"></p></div>
+ <div class="testPage"><div class="testTiles">
+  <div>前台画面时长<strong id="testTime"></strong></div>
+  <div>间隔超 50 毫秒<strong id="testSlow"></strong></div>
+  <div>跳过的模拟时间<strong id="testLoss"></strong></div>
+ </div>
+ <div class="testTableHold"><table><caption>单位为毫秒。P95 表示 95% 的记录不超过该值。画面计时到浏览器提交为止。</caption><thead><tr><th>操作</th><th>样本数</th><th>中位</th><th>P95</th><th>最大</th></tr></thead><tbody id="testTable"></tbody></table></div>
+ <p id="testNext"></p><p id="testInc" class="testFine"></p>
+ <div class="testFoot"><label><input type="checkbox" id="includeModel"> 在报告中附上显卡型号</label><button id="testExport" class="testAction">保存本机报告</button></div>
+ <div id="testStatus" role="status"></div></div>
+</dialog>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空碟 · 书房里的一圈</title>
+<style>
+:root{color-scheme:light;--ink:#263d36;--paper:#fbf4df;--teal:#166459;--umber:#885636;--line:#cfb989;font:16px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#e5d1aa}
+main{max-width:1200px;margin:auto;padding:36px 5%;background:radial-gradient(ellipse at 70% 10%,#fffaf1,transparent 65%),var(--paper);box-shadow:0 0 55px #72451e22}
+h1,h2,h3,p{margin:0}
+h1,h2,.label strong{font-family:"STKaiti","KaiTi","Songti SC",serif;letter-spacing:.04em}
+h1{font-size:clamp(26px,4.5vw,46px);line-height:1.35}
+h2{font-size:clamp(22px,3.5vw,31px)}
+h3{font-size:17px}
+em,output{font-style:normal;font-variant-numeric:tabular-nums}
+small,.note{color:#6e553a;font-size:14px}
+a{color:var(--teal);text-underline-offset:.25em}
+header,nav,.line,.sides{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}
+header span{color:var(--umber);letter-spacing:.16em;font-size:14px}
+main>p{margin-top:14px}
+.star{color:#ad7526;font-size:21px;line-height:1}
+button{font:inherit;color:var(--ink);min-height:42px;background:none;border:1px solid var(--line);border-radius:14px;cursor:pointer;padding:5px 12px}
+button:hover{background:#eadbb4}
+button[aria-pressed=true]{background:#1a524a;border-color:#1a524a;color:#fff9d9}
+button:focus-visible,a:focus-visible{outline:3px solid #9a430f;outline-offset:3px}
+section{margin-top:24px}
+.line{margin-bottom:12px}
+.keys{display:inline-flex;gap:6px;flex-wrap:wrap}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+figure{margin:0}
+img{max-width:100%;display:block;width:100%;height:auto;border-radius:10px}
+figcaption{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 5px;padding-bottom:8px}
+.label{font-size:14px;color:var(--umber)}
+.label b{font:600 clamp(20px, 4vw,32px) Georgia,serif;color:var(--umber)}
+.after .label,.after b{color:var(--teal)}
+#route{display:grid;grid-template-columns:repeat(21, minmax(0,1fr));background:linear-gradient(to top,transparent 31px,#cdb890 31px,#cdb890 32px,transparent 32px,transparent 76px,#cdb89090 76px,#cdb89090 77px,transparent 77px,transparent 121px,#cdb89090 121px,#cdb89090 122px,transparent 122px)}
+#route button{display:flex;gap:3px;align-items:flex-end;justify-content:center;position:relative;height:140px;padding:7px 1px 32px;border-color:transparent;border-radius:8px;font:14px Georgia,serif}
+#route em{position:absolute;bottom:6px}
+#route i{width:26%;border-radius:3px 3px 0 0;min-height:2px}
+#route button[aria-pressed=true]{background:#f8e1a0;border:1px solid #bc8129;color:#472e17}
+i.old,i.new{background:#b77346}
+i.new{background:var(--teal)}
+.legend i{display:inline-block;width:9px;height:12px;margin-right:5px}
+.legend{display:flex;gap:12px;font-size:14px;align-items:center}
+.rule{border-top:1px solid var(--line);padding-top:19px}
+#paper{display:grid;align-items:center;grid-template-columns:minmax(245px,1fr) 1.45fr;gap:32px}
+#paper p{margin-top:12px}
+#paper figure{max-width:295px}
+#paper img{border:1px solid var(--line)}
+footer{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:24px;font-size:14px}
+@media(max-width:760px){main{padding:20px 4%}.split{gap:12px}.keys button{font-size:14px}#paper{grid-template-columns:1fr;gap:12px}#route{grid-template-columns:repeat(7,minmax(0,1fr));background:none;gap:4px}#route button{height:90px;border-bottom-color:var(--line);padding-bottom:25px}#route i{max-width:11px}#route em{bottom:4px}#route{--px:.54}#paper figure{max-width:100%}.label b{font-size:22px}}
+@media(max-width:560px){#pair{grid-template-columns:1fr}#pair figure+figure{margin-top:3px}body{font-size:15px}}
+</style>
+<main>
+<header><div><span>✦　神明的桌面　·　空碟</span><h1>书房里的一圈</h1></div><nav><a href="../../神明的桌面-空碟-RC55.html">进入游戏</a><a href="index.html#keepsakes">翻看图册</a><a href="glance/ID/cabinet.mp4">实机运镜 ↗</a></nav></header>
+<p>初次逛到包裹，翻页键会随长标题挪动，画面也有一瞬停顿。新版固定了标题宽度，按钮用颜色回应轻点。点下方的站号，可以逐站对照两个版本。</p>
+<section>
+<div class="line"><h2 id="scene" aria-live="polite">待寄的包裹</h2>
+<div class="keys"><button id="prev">← 上一站</button><button id="next">下一站 →</button></div></div>
+<div class="split" id="pair">
+<figure><figcaption><strong>RC54</strong><span class="label">最长帧间隔　<b id="old"></b> 毫秒</span></figcaption><a id="a0"><img id="s0" width="1280" height="720"></a></figure>
+<figure class="after"><figcaption><strong>RC55</strong><span class="label">最长帧间隔　<b id="new"></b> 毫秒</span></figcaption><a id="a1"><img id="s1" width="1280" height="720"></a></figure>
+</div>
+</section>
+<section>
+<div class="line"><div class="keys"><button id="gpu0">RTX 5070</button><button id="gpu1">AMD 核显</button></div><div class="keys"><button id="lap0">第一圈</button><button id="lap1">第二圈</button></div>
+<div class="legend"><span><i class="old"></i>RC54</span><span><i class="new"></i>RC55</span></div></div>
+<div id="route" role="group" aria-label="二十个机位与返回，按左右键逐站切换"></div>
+<p class="note">柱越短，表示该段最长的帧间隔越小。按左右键切换，Home 和 End 跳到首尾。两张图都是夜间定帧，可点击放大。选择不同显卡和圈次只切换测量数据。返回一项包括离开望远镜、回到原机位及回村，配图取该版本的夜间全览。</p>
+</section>
+<section class="rule" id="paper">
+<div><h2>给卷图留一点边</h2><p>把镜头拉开一点，两端的纸边就都看得见。即使在这里从横窗换到竖窗，下一站还是沙漏，返回时也记得你从哪边走来。</p>
+<p class="note">这两张截图来自 320 × 640 的试玩窗口。点图看原尺寸。</p>
+<p><a href="reflow/ID/reflow.json">按键和缩放记录 ↗</a></p></div>
+<div class="split"><figure><figcaption>RC54</figcaption><a href="../Alcove/walk/PRE/thin-2.jpg"><img alt="RC54 卷图两端超出画框" src="../Alcove/walk/PRE/thin-2.jpg" width="320" height="640"></a></figure>
+<figure><figcaption>RC55</figcaption><a href="walk/ID/thin-2.jpg"><img alt="RC55 卷图两端留白" src="walk/ID/thin-2.jpg" width="320" height="640"></a></figure></div>
+</section>
+<footer class="rule"><h3>本机复测</h3><a id="src0">RC54 原始记录</a><a id="src1">RC55 原始记录</a><a href="verified.json">核验汇总</a></footer>
+<p class="note">本地 Chrome 无头模式，1280 × 720。独显为默认画质，核显为轻量。每版每块显卡各开一个新页面，入夜后走两圈。每段从该次点击前后的游戏绘制回调起，记录到下一次点击或观察结束。最长帧间隔仅衡量游戏绘制回调的间隔，不能推算屏幕实际出光时间。样本只代表本机这次运行。</p>
+</main>
+<script>
+(()=>{
+const versions=DATA,by=x=>document.getElementById(x)
+let place=12,gpu=0,lap=0
+const rows=i=>versions[i].chips[gpu].laps[lap]
+const stops=versions[0].route
+const btns=stops.map((label,k)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<i class="old"></i><i class="new"></i><em>'+(k==20?'回':String(k+1).padStart(2,'0'))+'</em>'
+ b.onclick=()=>show(k)
+ by('route').appendChild(b)
+ return b
+})
+function show(k,focus){
+ place=(k+stops.length)%stops.length
+ by('scene').textContent=(place===20?'↩　':String(place+1).padStart(2,'0')+'　')+stops[place]
+ btns.forEach((b,n)=>{
+  b.title=stops[n]+'　RC54 '+rows(0)[n]+' 毫秒，RC55 '+rows(1)[n]+' 毫秒'
+  b.setAttribute('aria-label',b.title)
+  b.setAttribute('aria-pressed',n===place)
+  b.tabIndex=n===place?0:-1
+  for(let i=0;i<2;i++)b.children[i].style.height='calc('+rows(i)[n]*.90+'px * var(--px, 1))'
+ })
+ if(focus)btns[place].focus({preventScroll:true})
+ for(let i=0;i<2;i++){
+  const v=versions[i],img=by('s'+i)
+  by('gpu'+i).setAttribute('aria-pressed',gpu===i)
+  by('lap'+i).setAttribute('aria-pressed',lap===i)
+  by(i?'new':'old').textContent=rows(i)[place].toFixed(1)
+  const file=v.base+'walk/'+v.id+'/night-'+(place===20?'survey':place)+'.jpg'
+  img.alt=v.name+' · '+stops[place]
+  if(img.getAttribute('src')!==file)by('a'+i).href=img.src=file
+  by('src'+i).href=v.chips[gpu].url
+ }
+}
+for(let i=0;i<2;i++){
+ by('gpu'+i).onclick=()=>{gpu=i;show(place)}
+ by('lap'+i).onclick=()=>{lap=i;show(place)}
+}
+by('prev').onclick=()=>show(place-1)
+by('next').onclick=()=>show(place+1)
+document.addEventListener('keydown',e=>{
+ if(e.metaKey||e.altKey||e.ctrlKey||e.shiftKey||e.isComposing)return
+ const t=({ArrowLeft:place-1,ArrowRight:place+1,Home:0,End:20})[e.key]
+ if(t!==undefined){e.preventDefault();show(t,by('route').contains(e.target))}
+})
+show(place)
+})()
+</script>
+</html>

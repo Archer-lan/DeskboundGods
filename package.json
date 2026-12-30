@@ -6,6 +6,10 @@
   "scripts": {
     "prepare": "node tools/wood.mjs",
     "dev": "vite --host 127.0.0.1",
+    "dev:game": "vite --host 127.0.0.1 --open /play.html",
+    "build:game": "node production/build.mjs",
+    "check:game": "node production/build.mjs --check",
+    "test:game": "cd production/SourceAssets/Production/Hourglass && node flow.mjs public",
     "test": "tsx tests/sim.ts && tsx tests/ritual.ts && tsx tests/hydro.ts && tsx tests/simFarm.ts && tsx tests/simNight.ts && tsx tests/simBasket.ts && tsx tests/simRescue.ts",
     "typecheck": "tsc --noEmit",
     "build": "npm run typecheck && vite build",

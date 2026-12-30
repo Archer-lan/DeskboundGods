@@ -1,0 +1,19 @@
+/* Carry the mouse highlight on its own surface. Keep the lettering, bevel
+   and drop shadow out of the changing brightness filter on the first click. */
+#cover button,#cover button:hover,#cover button:active{
+ filter:none;
+ transition:transform .13s ease-out
+}
+#cover button:after{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(180deg,#fff5c321,transparent 95%);
+ opacity:0;transition:opacity .13s ease-out
+}
+#cover #whole{position:relative}
+#cover button:hover:after,#cover button:focus-visible:after{opacity:1}
+#cover button:active:after{opacity:0;transition:none}
+#cover.leaving button:after{opacity:0;transition:none}
+@media (prefers-reduced-motion:reduce){
+ #cover button,#cover button:after,#cover button svg{transition:none!important}
+}
+.still #cover button,.still #cover button:after,.still #cover button svg{transition:none!important}

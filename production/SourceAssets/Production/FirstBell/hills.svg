@@ -1,0 +1,32 @@
+<svg id="dawnHills" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+ <g id="fir35"><path d="M-2 0v-57h4V0zM0-97Q-6-73-18-61l9-1-16 24 12-2-18 27Q0-5 31-13L13-40l12 2L9-62l9 1Q6-73 0-97Z"/></g>
+ <g id="pines35"><use href="#fir35" transform="translate(-28) scale(.75)"/><use href="#fir35" y="-6"/><use href="#fir35" transform="translate(29) scale(.57)"/></g>
+ <g id="house35">
+   <path d="M0 0V-32l23-19 10 6v-7h8v13l11 8V0z"/>
+   <path d="m-5-29 29-25 33 26-8-1-26-18L0-26z"/>
+   <path d="M17-9v-11q0-9 9-9t9 9v11z" fill="#ffdf8e"/>
+   <path d="M26-30V-8m-10-11h20" fill="none" stroke="#935a33" stroke-width="2"/>
+   <circle cx="26" cy="-19" r="34" fill="url(#fire35)"/>
+ </g>
+ <radialGradient id="fire35"><stop stop-color="#ffde96" stop-opacity=".58"/><stop offset="1" stop-color="#ffb339" stop-opacity="0"/></radialGradient>
+</defs>
+<g fill="#194e4e"><path d="M0 53Q137 7 320 115Q647 300 866 180Q1220-22 1440 72V360H0Z"/>
+<use href="#pines35" transform="translate(193 64) scale(.59)"/><use href="#pines35" transform="translate(257 100) scale(.53)"/>
+<use href="#pines35" transform="translate(1163 68) scale(.55)"/><use href="#pines35" transform="translate(1377 61) scale(.6)"/></g>
+<g fill="#123c43">
+ <path d="M0 157Q89 111 195 158T475 201Q714 152 843 198C1182 313 1178 76 1440 122V360H0Z"/>
+ <use href="#pines35" x="52" y="151"/><use href="#pines35" transform="translate(390 221) scale(.7)"/>
+ <use href="#house35" transform="translate(302 211) scale(.85)"/>
+ <use href="#fir35" transform="translate(1248 178) scale(.83)"/><use href="#house35" x="1320" y="135"/>
+</g>
+<path d="M0 227Q244 183 587 287Q777 346 1035 227Q1195 152 1440 192V360H0Z" fill="#0c313a"/>
+<g fill="#0a2a34">
+ <use href="#pines35" transform="translate(221 248) scale(1.26)"/><use href="#fir35" transform="translate(284 276) scale(.8)"/>
+ <use href="#pines35" transform="translate(1133 212) scale(.9)"/><use href="#fir35" transform="translate(1196 203) scale(1.3)"/>
+ <path d="M0 265Q156 217 414 316T892 298Q1073 230 1288 259L1440 283V360H0Z"/>
+</g>
+<g stroke-linecap="round" fill="none">
+ <path d="M-3 297Q75 365 205 309T461 325M1036 296q82-57 249-2t191-11" stroke="#f9d07d" stroke-width="3" stroke-dasharray=".3 25"/>
+ <path d="M-3 304Q75 372 205 316T461 332M1036 303q82-57 249-2t191-11" stroke="#808966" stroke-width="1.2" opacity=".66"/>
+</g></svg>

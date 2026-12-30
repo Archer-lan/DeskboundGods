@@ -1,0 +1,24 @@
+#moonTable{position:fixed;inset:0;z-index:6;pointer-events:none;isolation:isolate}
+#moonTable[hidden],#moonTable [hidden]{display:none!important}
+#moonTable .place{position:absolute;cursor:pointer;border:0;touch-action:manipulation;padding:0;min-width:0;min-height:0;pointer-events:auto;transform:translate(-50%,-50%);background:transparent;box-shadow:none;border-radius:50%}
+#moonTable .place:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 9px #ffdc8999,inset 0 0 6px #ffeab486;border:1px solid #ffe6b998}
+#moonTable .place.lit:after{opacity:0}
+#moonTable .place:hover:after,#moonTable .place[aria-pressed=true]:after,#moonTable .place:focus-visible:after{opacity:1;border-color:#fff9c8;box-shadow:0 0 12px 3px #ffba55,inset 0 0 10px #fff4a1}
+#moonTable .place i{position:absolute;display:block;left:78%;top:9%;width:14px;height:16px;transform:translate(-50%,-50%);filter:drop-shadow(0 0 3px #ffb123) drop-shadow(0 1px 2px #803706)}
+#moonTable .place i:before{content:"";position:absolute;inset:0;background:#fff5bd;clip-path:polygon(50% 0%,65% 36%,100% 50%,65% 64%,50% 100%,35% 64%,0% 50%,35% 36%);animation:moonTwinkle 2.1s ease-in-out infinite}
+#moonTable .place.touched i:before{background:#ffce66;clip-path:polygon(50% 0,64% 35%,100% 36%,72% 60%,80% 96%,50% 75%,20% 96%,28% 59%,0 36%,36% 35%);animation:none}
+#moonTable .thread{position:absolute;inset:0;pointer-events:none;overflow:visible;filter:drop-shadow(0 1px 2px #953e0b)}
+#moonTable .thread path{stroke:#ffecad;stroke-dasharray:1 7;stroke-width:2.5px;stroke-linecap:round;animation:moonTravel .8s linear infinite}
+#moonTable .thread circle{stroke:#ffd867;stroke-width:2px;fill:#fffee5}
+#moonTable .saying{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);padding:8px 18px 8px 15px;background:linear-gradient(#194c4df2,#0e3638f2);border:1px solid #ebbf74;box-shadow:0 2px 5px #50281955,inset 0 0 0 2px #173f41;border-radius:32px;display:flex;align-items:center;gap:10px;white-space:nowrap;color:#fff5d9;letter-spacing:.05em;font:600 clamp(13px,1.85vh,18px)/1.55 "Microsoft Yahei UI","Microsoft Yahei",system-ui,sans-serif}
+#moonTable .saying i{width:16px;height:16px;border-radius:50%;box-shadow:-5px 2px 0 #ffce71;margin:-2px -1px 0 3px;flex:none;transform:rotate(-20deg)}
+#moonTable.chorus .place i:before{animation:moonBloom 1.6s ease-out both}
+@keyframes moonBloom{0%,100%{transform:scale(1)}28%{transform:scale(1.85) rotate(72deg);background:#fffad7}}
+@keyframes moonTwinkle{0%,100%{transform:scale(.62);opacity:.72}50%{transform:scale(1)}}
+@keyframes moonTravel{to{stroke-dashoffset:-16}}
+@media(max-width:850px){#moonTable .saying{max-width:calc(100vw - 228px);white-space:normal;font-size:12px;padding:6px 12px;gap:7px}#moonTable .place i{width:11px;height:12px}}
+@media(max-width:520px){#moonTable .saying{bottom:14%;max-width:calc(100vw - 20px);width:max-content}}
+@media(prefers-reduced-motion:reduce){#moonTable *{animation:none!important}#moonTable .place i:before{animation:none!important}}
+
+#moonTable em{position:absolute;display:block;width:clamp(9px,1.3vmin,15px);height:clamp(11px,1.65vmin,19px);pointer-events:none;filter:drop-shadow(0 0 3px #ffcd59) drop-shadow(0 0 6px #ffa231)}
+#moonTable em:before{content:"";position:absolute;inset:0;background:#fffad5;clip-path:polygon(50% 0,61% 35%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 35%)}

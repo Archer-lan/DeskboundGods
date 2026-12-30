@@ -1,0 +1,73 @@
+<section id="keepsakes" aria-label="书房四角">
+ <div class="row"><h2>书房四角</h2><a href="glance/KEY/cabinet.mp4">看镜头走近　20 秒　↗</a></div>
+ <div class="window">
+  <a class="print" id="fullPortrait" href="walk/KEY/day-0-print.jpg" aria-label="打开当前实景大图"><img id="kept" src="walk/KEY/day-0-print.jpg" width="1664" height="936" alt="月相钟"><span>↗</span></a>
+  <div class="inscription">
+   <div class="row"><span id="owner">观星人的书架</span><button id="dusk" aria-pressed="false" aria-label="看夜景">看夜景 ☾</button></div>
+   <div aria-live="polite" aria-atomic="true"><h3 id="mount">月相钟</h3><p id="jot">钟摆轻轻一晃，秒针又走过了一颗星。</p></div>
+   <nav id="roomShelves" aria-label="按位置浏览"><button type="button" aria-pressed="true">观星</button><button type="button">画室</button><button type="button">来信</button><button type="button">针线</button></nav>
+   <nav id="leaves" aria-label="选择书房物品">ITEMS</nav>
+  </div>
+ </div>
+ <p>按 V 俯瞰，点「逛书房」或直接点柜上物件。左右切换二十处近景，点「返回」或按 Esc 退回原处。在橘猫身上轻点可以摸摸它。</p>
+ <details id="ride"><summary>看一段实机运镜　·　从月相钟到橘猫</summary>
+  <video controls playsinline muted preload="metadata" aria-label="在书房里翻看星图、卷图和小沙漏，再去摸摸橘猫" poster="glance/KEY/study.jpg" src="glance/KEY/cabinet.mp4"></video>
+ </details>
+</section>
+<script>
+(()=>{
+ const by=id=>document.getElementById(id)
+ const tray=[...by('leaves').children]
+ const rooms=['观星人的书架','窗边的画室','寄信的地方','裁缝的针线柜']
+ const tabs=[...by('roomShelves').children]
+ const lines=[
+ '钟摆轻轻一晃，秒针又走过了一颗星。',
+ '把勺子形的星星连起来。合上书之前，记得夹好红丝带。',
+ '两张图，一张画着来时的路，一张留给明天。',
+ '最后几粒金砂还没落下，画里的小白帆就要到家了。',
+ '天上多一颗星，这里就多一颗小小的铜钉。',
+ '笔尖还留着湖水的绿、朝霞的红，和山那边的蓝。',
+ '最矮的瓶里，装着傍晚最后一点紫色。',
+ '太阳快贴上山脊。湖里的小白帆，像一角折起的信纸。',
+ '合上最厚的那本书，给晚归的人留一盏灯。',
+ '大箱子装过一整个秋天，小箱子里藏着一枚车票。',
+ '茶凉了一半，饼干还给你留了三块。',
+ '小旗升起来了。今晚有谁会收到这封信呢？',
+ '细绳打了个结，封口又按上一颗金色的星。',
+ '椅子上的小乘客，正等着桌边的火车开过来。',
+ '线头绕过篮沿，通向一双毛茸茸的爪子。',
+ '花心绕了三圈，旁边两片小叶子只用几针。',
+ '轻轻摸一下。它会在梦里摇一摇尾巴。',
+ '一卷给屋檐缝上红边，一卷给湖水绣出波纹。',
+ '最红的那颗草莓，替裁缝收着五支长针。',
+ '把眼睛凑近一点。星光从黄铜管的另一头落进来。'
+ ]
+ let page=0,night=false
+ function show(n){
+   page=n
+   tray.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)))
+   const side=Math.floor(n/5)
+   tabs.forEach((t,i)=>t.setAttribute('aria-pressed',String(i===side)))
+   tray.forEach((t,i)=>t.hidden=Math.floor(i/5)!==side)
+   by('owner').textContent=rooms[side]+'　'+String(n+1).padStart(2,'0')+' / 20'
+   by('kept').alt=by('mount').textContent=tray[n].textContent
+   by('jot').textContent=lines[n]
+   by('dusk').textContent=night?'看白天 ☀':'看夜景 ☾'
+   by('dusk').setAttribute('aria-pressed',String(night))
+   const src='walk/KEY/'+(night?'night':'day')+'-'+page+'-print.jpg'
+   by('fullPortrait').href=by('kept').src=src
+ }
+ tray.forEach((button,i)=>{
+   button.onclick=()=>show(i)
+   button.onkeydown=evt=>{
+     if(evt.altKey||evt.ctrlKey||evt.metaKey)return
+     const j=({ArrowLeft:(i+19)%20,ArrowRight:(i+1)%20,Home:0,End:19})[evt.key]
+     if(j===undefined)return
+     evt.preventDefault();show(j);tray[j].focus({preventScroll:true})
+   }
+ })
+ tabs.forEach((t,i)=>t.onclick=()=>show(i*5))
+ show(0)
+ by('dusk').onclick=()=>{night=!night;show(page)}
+})()
+</script>

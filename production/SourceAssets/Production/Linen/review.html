@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>空碟 · 桌背的风景</title>
+<style>
+:root{--ink:#232e34;--brass:#9c5624;--mint:#a1ddd1;--line:#bda57d65;--paper:#fbf2dd;--night:#112c34;--book:KaiTi,STKaiti,SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:#7c4218;text-underline-offset:.23em}
+button{font:inherit;cursor:pointer;background:none;color:inherit;border:none;padding:0}
+a:focus-visible,button:focus-visible{outline:3px solid #ff8c39;outline-offset:4px}
+h1,h2,p,figure{margin:0}h1,h2{font-family:var(--book);line-height:1.3}h1{font-size:clamp(31px,4vw,54px)}h2{font-size:clamp(27px,3vw,43px)}
+.inner,main,.bar{margin:auto;width:min(92vw,1280px)}header{background:#0b2329;color:#fff4c7;border-bottom:1px solid #bca26b55}
+.bar,.strip,.move,.pair,.sheet{display:flex;align-items:center;gap:18px}.bar,.strip{justify-content:space-between}
+.bar{min-height:79px}.sig{display:flex;align-items:center;gap:12px;letter-spacing:.1em;font:700 23px var(--book)}
+.sig svg{height:48px;width:48px}.play{display:inline-flex;gap:12px;align-items:center;background:#ffdc93;color:#342517;text-decoration:none;padding:8px 20px;border-radius:6px;font-weight:bold}
+.play:hover{background:#fff0bd}.play svg{width:14px}.stage{color:#ffefd0;background:radial-gradient(ellipse at 17% 8%,#2c5352,transparent 55%),var(--night);padding:32px 0 38px}
+.strip{margin-bottom:24px;align-items:end;flex-wrap:wrap}.kicker{letter-spacing:.18em;color:#f0ca80;font-size:13px;margin-bottom:6px;font-weight:700}
+.strip p{color:#d5e3d9;max-width:35em;font-size:14px}
+.reel{display:grid;grid-template-columns:minmax(0,1fr) min(21vw,248px);gap:24px}
+#still{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#201915;border-radius:7px;outline:1px solid #bba06c;outline-offset:4px}
+figure{min-width:0;margin:5px}.gallery{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0}
+#choices{display:grid;gap:5px}
+#choices button{border:1px solid #fcd39920;background:#061a1f3d;border-radius:5px;text-align:left;display:flex;align-items:center;padding:7px 9px;gap:10px;line-height:1.2;font-size:14px;transition:background .18s}
+#choices button[aria-pressed=true]{background:#ffdea0;color:#352812;border-color:#ffe3ad;font-weight:700}
+#choices button:hover{border-color:#ffdea0}
+#choices img{width:31%;aspect-ratio:16/9;border-radius:2px;object-fit:cover}
+#choices span{white-space:nowrap}
+.move{justify-content:space-between}.move button{border-radius:50%;width:37px;height:37px;line-height:1;border:1px solid #fcd39970;font-size:18px}.move button:hover{background:#ffffff12}
+#counter{color:#e5ceb0;font:14px Georgia,serif;letter-spacing:.18em}
+#story{padding:10px 0 0;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;line-height:1.65}
+#story b{font:700 22px var(--book);color:#ffdb8e}
+#story span{font-size:15px;color:#e1e9df}#full{font-size:14px;color:#ffdc93;margin-left:auto;white-space:nowrap}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+section .kicker{color:var(--brass)}
+small,.note{font-size:14px;color:#665945}h2+p{margin:13px 0 20px;max-width:55em}
+#films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+#films a{font:700 22px/1.4 var(--book);text-decoration:none;color:var(--ink)}
+#films img{display:block;width:100%;border-radius:6px;margin-bottom:10px}
+#films a:hover{text-decoration:underline}#films small{display:block;font:14px/1.7 "Microsoft Yahei",sans-serif;margin:5px 0 0}
+.pair{gap:6%;align-items:start}.pair>div{flex:1;min-width:0}.chart{border-left:1px solid var(--line);padding-left:30px}
+.bars{display:grid;grid-template-columns:3.5em minmax(0,1fr) 4.5em;align-items:center;gap:14px 10px;margin-top:12px}
+.bars i{display:block;background:#90775322;height:10px;position:relative}
+.bars u{height:100%;display:block;background:#b65b36} .bars .best u{background:#227568}
+.bars a{text-align:right}.bars span{font:15px Georgia,serif}.bars em{font-size:13px;font-style:normal}
+#route{border-collapse:collapse;width:100%;margin-top:10px;text-align:right}
+#route td,#route th{text-align:right;padding:11px 6px;border-bottom:1px solid var(--line);font-size:15px}
+#route :is(td,th):first-child{text-align:left}#route th{color:#6a4d2f;font-size:14px}
+.sheet{gap:24px;flex-wrap:wrap;margin-top:16px}.sheet a{font-size:14px;font-weight:700}
+footer{padding:27px 0 40px;color:#665945;font-size:14px}
+@media(max-width:1050px){.reel{display:block}#choices{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#choices button{display:block;text-align:center;font-size:13px;padding:4px}#choices img{width:100%;margin-bottom:6px;display:block}.gallery{margin-top:20px}.move{justify-content:center}.strip{gap:8px}.chart{padding-left:16px}#story{gap:5px 12px}#full{margin-left:0}}
+@media(max-width:760px){#choices{display:flex;overflow:auto;padding:7px 5px;scrollbar-width:thin}#choices button{flex:0 0 94px}.stage,section{padding:25px 0}.pair{display:block}.chart{padding:20px 0 0;border:0}.bar{min-height:67px}.sig{font-size:17px;gap:7px}.sig svg{width:32px}.play{padding:6px 10px;font-size:14px;gap:5px}.strip{margin-bottom:14px}.gallery{gap:2px;margin-top:10px}#story span{font-size:14px}#films{grid-template-columns:1fr;gap:18px}.sheet{gap:12px}#route td,#route th{padding:9px 3px;font-size:13px}.kicker{font-size:12px}body{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header><div class="bar"><div class="sig"><svg viewBox="0 0 50 50" fill="none" stroke="#edc277" stroke-width="1.7" aria-hidden="true"><path d="M6 32h38M13 37h24M21 42h8M11 32a14 14 0 0 1 28 0M25 6v7M13 10l4 5M37 10l-4 5M6 19l5 3M44 19l-5 3"/><path d="m25 22 2 4 4 1-4 1-2 4-2-4-4-1 4-1Z" fill="#edc277"/></svg>神明的桌面</div><a class="play" href="../../神明的桌面-空碟-RC19b.html"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1L11 7L1 13Z"/></svg>进入村庄</a></div></header>
+<div class="stage"><div class="inner">
+<div class="strip"><div><div class="kicker">第一章　·　空碟　 /　RC19b</div><h1>绕到桌子的另一边</h1></div><p>游戏中按 V 俯瞰，按住右键绕桌，滚轮拉近。<br>想回到村里，按 Home。下方图册含解法与结局。</p></div>
+<div class="reel">
+<figure><a id="open"><img id="still" alt=""></a></figure>
+<div class="gallery"><div id="choices" role="group" aria-label="选一处风景"></div><div class="move">
+<button id="prev" aria-label="上一景">←</button><span id="counter"></span><button id="next" aria-label="下一景">→</button></div></div>
+</div>
+<div id="story" aria-live="polite"><b id="label"></b><span id="copy"></span><a id="full">查看原图 ↗</a></div>
+</div></div>
+<main>
+<section><div class="kicker">01　 /　结局</div><h2>这一次，大家端来了什么？</h2>
+<p>六位村民坐下以后，还留了一份给你。饭从哪里来，决定了最后一页的题名。点开画面，可以看清孩子递来的那只碟子。</p>
+<div id="films"></div></section>
+<section><div class="pair"><div><div class="kicker">02　 /　运镜与字幕</div><h2>让最后一幕连贯些</h2>
+<p>孩子坐好后，桌边渐渐暗下来。原版在这个瞬间偶尔会停一下。新版提前算好渐变，字幕出现时只调整透明度，保留原来的构图和节奏。</p>
+<p class="note">图中每个数值可查看对应记录。每轮从真实操作生成的进度继续，记录 31 秒。按字幕起点前 6 步到后 8 步统计。原版后两轮同一浏览器，新版三轮分别重启浏览器。</p></div>
+<div class="chart"><b>字幕淡入附近最长提交间隔　·　毫秒</b><div class="bars" id="chart"></div></div></div></section>
+<section><div class="kicker">03　 /　整局复测</div><h2>从第一次伸手，到一封回信</h2>
+<p id="whole"></p><table id="route"><thead><tr><th>采样范围</th><th>前台秒数</th><th>中位数</th><th>P95</th><th>最长</th></tr></thead><tbody></tbody></table>
+<p class="note" style="margin-top:16px">间隔单位为毫秒。Windows，RTX 5070，Chrome 无头模式，1280 × 720 窗口，高画质。取前台相邻两次绘制提交之间的间隔，暂停、切回首帧分列。采样副本带计时器。显示器延迟、目标集显表现仍待实测。</p>
+<div class="sheet"><a href="road-fine/live-letter.png">展开回信 ↗</a><a href="road-fine/complete.json">操作顺序</a><a href="road-fine/timeline.json.gz" download>下载逐帧记录</a></div>
+</section>
+<section><div class="kicker">04　 /　浏览器与发布条件</div><h2>换一个窗口再走一遍</h2>
+<p id="cross"></p><p id="wait"></p>
+<p class="note" style="margin-top:14px">本页图像均取自游戏。路线对照以每秒 20 步推进，画面按节点截取。两组真人首玩、普通窗口与目标集显、平台全屏与下载、扬声器试听、授权及赛期复核仍待完成。当前仅在本机试玩。</p>
+<div class="sheet"><a href="Firefox/current.json">Firefox 记录</a><a id="quests">六组回归</a><a href="embedded.json">本地嵌入</a><a href="diff.json">版本差异</a><a href="summary.json">全部数据摘要</a></div></section>
+<footer>神明的桌面　·　第一章　空碟　　 本地候选 RC19b　 /　2026.12.29</footer>
+</main>
+<script>
+const data=__REVIEW__
+const by=x=>document.getElementById(x),g=data.firefox.groups,pic=(name,id)=>g[name].pictures[id]
+const slides=[
+ ['桌背','orbit','rear','沿着小火车的轨道，找找书顶的鸟巢、针线篮里的毛线和果派旁的小鼠。'],
+ ['侧面','orbit','side','转过四分之一圈，看看杯子、画具与村子之间隔了多远。'],
+ ['俯瞰','orbit','wide','从书堆到茶点，把整张桌子的四个角都收进来。'],
+ ['倒水','mixed','pour','杯口对准田畦，按住空格。已经离开杯口的水还会继续落下。'],
+ ['运粮','road','cargo','桥接好以后，沿着新路找一找运粮的小车。'],
+ ['三盏灯','lantern','all','沿着桥面数一数，灯光已经传到哪一站。'],
+ ['入夜','orbit','dusk','天黑了。围着桌边绕一圈，再回村里看看大家的晚饭。']
+]
+let k=0
+function show(i,focus=false){
+ k=(i+slides.length)%slides.length
+ const [name,group,id,caption]=slides[k]
+ by('open').href=by('full').href=by('still').src=pic(group,id)
+ by('still').alt=name+'。'+caption
+ by('copy').textContent=caption
+ by('label').textContent=name
+ by('counter').textContent='0'+(k+1)+'  /  07'
+ Array.from(by('choices').children).forEach((b,t)=>{b.setAttribute('aria-pressed',String(t===k));if(t===k){
+ if(focus)b.focus({preventScroll:true})
+ const box=by('choices')
+ if(box.scrollWidth>box.clientWidth)box.scrollLeft=b.offsetLeft-box.offsetLeft-(box.clientWidth-b.clientWidth)/2
+ }})
+}
+slides.forEach(([name,group,id],i)=>{
+ let b=document.createElement('button');b.type='button';b.innerHTML='<img alt="" src="'+pic(group,id)+'"><span>'+name+'</span>'
+ b.onclick=()=>show(i);by('choices').append(b)
+})
+by('choices').onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();show(e.key==='Home'?0:e.key==='End'?6:k+(e.key==='ArrowLeft'?-1:1),true)}}
+by('prev').onclick=()=>show(k-1);by('next').onclick=()=>show(k+1);show(0)
+for(const [group,tag,title] of [['field','耕种','一穗麦，七份饭'],['road','运粮','灯火过桥'],['mixed','耕种与运粮','同桌']]){
+ const a=document.createElement('a');a.href=pic(group,'closing')
+ a.innerHTML='<img alt="" loading="lazy" src="'+a.href+'">'+title+'<small>'+tag+'　·　'+g[group].inputs+' 次输入　'+g[group].events+' 条事件</small>'
+ by('films').append(a)
+}
+for(const [idx,set] of [data.old.gifts,data.gifts].entries()){
+ set.forEach((r,j)=>{
+ by('chart').insertAdjacentHTML('beforeend','<span>'+(idx?'RC19b':'RC19')+'</span><i class="'+(idx?'best':'')+'"><u style="width:'+Math.min(100,r.onset/1.75)+'%"></u></i><a aria-label="第'+(j+1)+'次 '+r.onset.toFixed(1)+' 毫秒" href="'+r.link+'">'+r.onset.toFixed(1)+'</a>')
+ })
+}
+const n=data.long
+by('whole').textContent='新版本用常速走完运粮路线，接礼后下载了 '+n.reply.join(' × ')+' 的回信，再重开一局。前台共计 '+n.n.toLocaleString('zh-CN')+' 个提交间隔，超过 50 毫秒的有 '+n.over50+' 个。模拟时钟报告跳步 '+n.skips+' 次。'
+for(const [name,r] of [['RC19b 整局',n],...data.gifts.map((v,i)=>['接礼 '+(i+1),v]),['RC19 整局',data.old.long],['RC19 倾杯',data.old.pour],...data.old.loaded.map((v,i)=>['RC19 满载 '+(i+1),v])]){
+ by('route').tBodies[0].insertAdjacentHTML('beforeend','<tr><td><a href="'+r.link+'">'+name+'</a></td><td>'+r.seconds.toFixed(1)+'</td><td>'+r.p50.toFixed(1)+'</td><td>'+r.p95.toFixed(1)+'</td><td>'+r.max.toFixed(1)+'</td></tr>')
+}
+by('cross').textContent='Firefox '+data.firefox.version+' 无头模式通过 '+data.firefox.checks+' 项检查。三条路线合计 '+data.firefox.inputs+' 次输入、'+data.firefox.events+' 条事件，和 Chrome 逐项一致。绕桌返回途中，暂停并刷新后恢复在 '+g.orbit.restored.toFixed(1)+'°。Chrome 另通过 '+data.qa.village+' 项玩法检查和 '+data.qa.embedded+' 项本地嵌入检查。'
+by('wait').textContent='启动仍需留意。Firefox 新配置下，本地文件 '+(g.normal.timings['desk-ready']/1000).toFixed(2)+' 秒就绪，本机 HTTP '+(g.cold.timings['desk-ready']/1000).toFixed(2)+' 秒。各测一次，不能代表玩家设备的平均加载时间。'
+by('quests').href='QA/'+data.sha256.slice(0,10)+'/village.json'
+</script></html>

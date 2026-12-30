@@ -1,0 +1,328 @@
+{
+  "PR05": {
+    "id": "PR05",
+    "fit": [
+      2.22,
+      2.22,
+      0.49
+    ],
+    "batch": "B",
+    "views": {
+      "front": "Fit/Views/PR05-front.png",
+      "right": "Fit/Views/PR05-right.png",
+      "back": "Fit/Views/PR05-back.png",
+      "top": "Fit/Views/PR05-top.png",
+      "study": "Fit/Views/PR05-study.png"
+    },
+    "hashes": {
+      "Fit/Views/PR05-front.png": "8b7915f1ed27f0ef676b9a9363060da383c29bf1da6f74bfd783e6872235f431",
+      "Fit/Views/PR05-right.png": "b47d1c23ad66024352202dd67856a766946b4a2488cf7ab0ecab8b182c24107a",
+      "Fit/Views/PR05-back.png": "a1c549208f67a03e5220a05958e819ae31ab2cc8b8bde1b75d6d3b4517ca6e1d",
+      "Fit/Views/PR05-top.png": "00e1b387f5cdd84fc65d9a0eb26ebdf08de7b00e0e855c6163e26e6fba8c6e1a",
+      "Fit/Views/PR05-study.png": "4e1d417151750e3d7c40eaaef98f5ba334a160f06bd95afefa69d0e740b36e17"
+    },
+    "measured": [
+      2.2200000286102295,
+      2.2200000286102295,
+      0.49000000953674316
+    ],
+    "base": [
+      0,
+      0,
+      0
+    ],
+    "details": {
+      "dimensions": {
+        "shellDiameter": 2.13,
+        "toothDiameter": 2.22,
+        "openingDiameter": 1.86,
+        "innerFloor": 0.095,
+        "overflow": 0.425,
+        "highest": 0.49,
+        "lowPoint": [
+          0,
+          0.425,
+          0.9975
+        ]
+      }
+    },
+    "inputs": {
+      "image": "Fit/Views/PR05-top.png"
+    }
+  },
+  "PR06": {
+    "id": "PR06",
+    "fit": [
+      2.55,
+      2.1,
+      0.1
+    ],
+    "batch": "B",
+    "views": {
+      "front": "Fit/Views/PR06-front.png",
+      "right": "Fit/Views/PR06-right.png",
+      "back": "Fit/Views/PR06-back.png",
+      "top": "Fit/Views/PR06-top.png",
+      "study": "Fit/Views/PR06-study.png"
+    },
+    "hashes": {
+      "Fit/Views/PR06-front.png": "89d904b9248631d94c16f52748e972b911bf826dbafef8432a95653bf8d97469",
+      "Fit/Views/PR06-right.png": "f36a5c5baa3f3e77d2ca91ac9c2632e3cc2fc5ebc475d8a97dfb76c981cf3f7b",
+      "Fit/Views/PR06-back.png": "989dabb548eca93d8c78c2538846fda0fee271023b7556399f0af150baa3952d",
+      "Fit/Views/PR06-top.png": "6abcd4a6f648659c868a4c6f1a3e5a1515d7e7ac83d83160a91d4ffac9d5d5c0",
+      "Fit/Views/PR06-study.png": "d01b3f37b4c12b40dd357ce59344b7363f678318c2385eb4bb193ed3d9409f7a"
+    },
+    "measured": [
+      2.549999952316284,
+      2.0999999046325684,
+      0.10000000031292443
+    ],
+    "base": [
+      0,
+      0,
+      -4.321337176982354e-10
+    ],
+    "details": {},
+    "inputs": {
+      "image": "Fit/Views/PR06-top.png"
+    }
+  },
+  "EN02a": {
+    "id": "EN02a",
+    "fit": [
+      2.21,
+      2.32,
+      0.23
+    ],
+    "batch": "L",
+    "views": {
+      "front": "Fit/Views/EN02a-front.png",
+      "right": "Fit/Views/EN02a-right.png",
+      "back": "Fit/Views/EN02a-back.png",
+      "top": "Fit/Views/EN02a-top.png",
+      "study": "Fit/Views/EN02a-study.png"
+    },
+    "hashes": {
+      "Fit/Views/EN02a-front.png": "a6f245ce28664ad7a8c99d96e49e50bbac5b1687f7616fc53b4e06ca94ee337f",
+      "Fit/Views/EN02a-right.png": "cd586afe87500fe4699410cc5420d963a737d3c475b5cdf6c505c6269521862d",
+      "Fit/Views/EN02a-back.png": "cc1a4915a6e88e2d9365b24cea314c327cfd51d7fd7979beb6b26d9ff9e99d40",
+      "Fit/Views/EN02a-top.png": "1440d7b0bbfe3d56cfefb5460e41738d4c9bc59e3fb120b5b24004ef70675b8d",
+      "Fit/Views/EN02a-study.png": "48b362ed317347687da396ff9e9d7e87763db8683d1ae82b6d3c11f1cfccae73"
+    },
+    "measured": [
+      2.2100000381469727,
+      2.3200000057816506,
+      0.23000000417232513
+    ],
+    "base": [
+      0,
+      2.980238278382785e-11,
+      0
+    ],
+    "details": {},
+    "inputs": null
+  },
+  "EN03": {
+    "id": "EN03",
+    "fit": [
+      6.7,
+      4.4,
+      1
+    ],
+    "batch": "C",
+    "views": {
+      "front": "Fit/Views/EN03-front.png",
+      "right": "Fit/Views/EN03-right.png",
+      "back": "Fit/Views/EN03-back.png",
+      "top": "Fit/Views/EN03-top.png",
+      "study": "Fit/Views/EN03-study.png"
+    },
+    "hashes": {
+      "Fit/Views/EN03-front.png": "a2870ec73c2d43486b0018d2dd133b2ccee92445cf727c30d263c410516cf336",
+      "Fit/Views/EN03-right.png": "59f8fd181c677ef11f7fb122fc839a06eaf5f6d60a6ba2c44216527a8f9bd947",
+      "Fit/Views/EN03-back.png": "32d6524c903247f6a5eee0ab1698e3362f0ba3acb843b2b9ba6724ba8df2506e",
+      "Fit/Views/EN03-top.png": "94eadb33d27ab9a02318a6adb13f83c8ee9ce79fc90d3d04338d2ecfeb004a01",
+      "Fit/Views/EN03-study.png": "6ba825f50730846dbba49deb69f4be291a004b748ad0df0ee64d01d439a36c90"
+    },
+    "measured": [
+      6.699999913811684,
+      4.400000095367432,
+      1.0000000000000002
+    ],
+    "base": [
+      -3.701448458848233e-8,
+      0,
+      0
+    ],
+    "details": {
+      "dimensions": {
+        "coverHeight": 1,
+        "binding": "-X"
+      }
+    },
+    "inputs": {
+      "image": "Fit/Views/EN03-top.png"
+    }
+  },
+  "WK03": {
+    "id": "WK03",
+    "fit": [
+      0.8,
+      0.8,
+      0.38
+    ],
+    "batch": "B",
+    "views": {
+      "front": "Fit/Views/WK03-front.png",
+      "right": "Fit/Views/WK03-right.png",
+      "back": "Fit/Views/WK03-back.png",
+      "top": "Fit/Views/WK03-top.png",
+      "bottom": "Fit/Views/WK03-bottom.png",
+      "study": "Fit/Views/WK03-study.png"
+    },
+    "hashes": {
+      "Fit/Views/WK03-front.png": "987cb84848e7ecd81870718d62afae32be44db79699bdc93a97dc56affb38f1d",
+      "Fit/Views/WK03-right.png": "bb36f5e5998e004d96abd3120046a608847051081ca96a396ef07a6167ad51f6",
+      "Fit/Views/WK03-back.png": "38226e4d0a2e2da1554b8d6b48a2416fe1114d39354572efe343684105ca01c7",
+      "Fit/Views/WK03-top.png": "b3039da573a2ffc343d80e8e943fd465f4022beb543075010da94f3ea3f488e8",
+      "Fit/Views/WK03-bottom.png": "babb6ba5d8b57b947ce8bd01eefa9d61df7c29d75b1f8d92250af9321d533ec4",
+      "Fit/Views/WK03-study.png": "05f78c8affb4c40ed7f1924c455c5d1790dfc09c8de366ea3d6f3b617377baa8"
+    },
+    "measured": [
+      0.800000011920929,
+      0.800000011920929,
+      0.3799999952316284
+    ],
+    "base": [
+      0,
+      0,
+      0
+    ],
+    "details": {},
+    "inputs": {
+      "front": "Fit/Views/WK03-front.png",
+      "right": "Fit/Views/WK03-right.png",
+      "back": "Fit/Views/WK03-back.png"
+    }
+  },
+  "FE01": {
+    "id": "FE01",
+    "fit": [
+      1.18,
+      0.035,
+      1.29
+    ],
+    "batch": "B",
+    "views": {
+      "front": "Fit/Views/FE01-front.png",
+      "right": "Fit/Views/FE01-right.png",
+      "back": "Fit/Views/FE01-back.png",
+      "top": "Fit/Views/FE01-top.png",
+      "study": "Fit/Views/FE01-study.png"
+    },
+    "hashes": {
+      "Fit/Views/FE01-front.png": "6324ee88f0f8e6449fea9ffeefe8670d05dc97b02acba79515e53bb6d996f7db",
+      "Fit/Views/FE01-right.png": "15e9936b7a4fed0bc011d13048a74680bc3413e263172f13d6c363e335388c56",
+      "Fit/Views/FE01-back.png": "c6694edde387b46c9836e9cbae5a14cf8bd3e9af76438838c3f62e463a2b8431",
+      "Fit/Views/FE01-top.png": "68e72133c326ea14e23d47959ca711343ef603f3dcdc95611ac72a528ba878fe",
+      "Fit/Views/FE01-study.png": "b3e97f2c596a0f10709f8e821d2d78827db0bb919e97bac5ac77031964d67ff4"
+    },
+    "measured": [
+      1.1799999475479126,
+      0.03500000014901161,
+      1.2899999618530273
+    ],
+    "base": [
+      0,
+      0,
+      0
+    ],
+    "details": {
+      "hole": [
+        0,
+        1.125,
+        0
+      ]
+    },
+    "inputs": {
+      "image": "Fit/Views/FE01-front.png"
+    }
+  },
+  "FE02": {
+    "id": "FE02",
+    "fit": [
+      4.4,
+      2.3,
+      0.48
+    ],
+    "batch": "C",
+    "views": {
+      "front": "Fit/Views/FE02-front.png",
+      "right": "Fit/Views/FE02-right.png",
+      "back": "Fit/Views/FE02-back.png",
+      "top": "Fit/Views/FE02-top.png",
+      "study": "Fit/Views/FE02-study.png"
+    },
+    "hashes": {
+      "Fit/Views/FE02-front.png": "94d07050471de1e5cce075e641c5c6f26b1228a94c3da3b76361cdece82238f3",
+      "Fit/Views/FE02-right.png": "351950fc574a7bc927c7a7cad13e8404eb15e5124fbfc64d4612cbe1d1676676",
+      "Fit/Views/FE02-back.png": "965cce584e25099f470ec91a10ef3d4646bb265a3d79161da1bf2245cab0f20d",
+      "Fit/Views/FE02-top.png": "5f6a1e13dd30f0035bcd8425c2073181bc1824d25cb32efc8bedaa4ad89d0925",
+      "Fit/Views/FE02-study.png": "9399f431c6296ae67b703b484a38149f34fef9e32604093645b1a1da06bf5fc7"
+    },
+    "measured": [
+      4.400000095367432,
+      2.299999997615814,
+      0.47999998927116394
+    ],
+    "base": [
+      0,
+      0,
+      0
+    ],
+    "details": {},
+    "inputs": {
+      "front": "Fit/Views/FE02-front.png",
+      "right": "Fit/Views/FE02-right.png"
+    }
+  },
+  "FE03": {
+    "id": "FE03",
+    "fit": [
+      0.68,
+      0.68,
+      0.068
+    ],
+    "batch": "B",
+    "views": {
+      "front": "Fit/Views/FE03-front.png",
+      "right": "Fit/Views/FE03-right.png",
+      "back": "Fit/Views/FE03-back.png",
+      "top": "Fit/Views/FE03-top.png",
+      "study": "Fit/Views/FE03-study.png"
+    },
+    "hashes": {
+      "Fit/Views/FE03-front.png": "2f4f5c6bde82cfc2d3eb27cedcb778f7fa9be4bb67028a688e19db08aababaa0",
+      "Fit/Views/FE03-right.png": "2f4f5c6bde82cfc2d3eb27cedcb778f7fa9be4bb67028a688e19db08aababaa0",
+      "Fit/Views/FE03-back.png": "2f4f5c6bde82cfc2d3eb27cedcb778f7fa9be4bb67028a688e19db08aababaa0",
+      "Fit/Views/FE03-top.png": "5ae0cf06d8dfa7d99875b3897042160105187c1ea91f6efc65fc01935626cb73",
+      "Fit/Views/FE03-study.png": "8d4da6b7cda3aa503590a3192881f9f0a0408f4c203673cb85d87219313be7c5"
+    },
+    "measured": [
+      0.6800000071525574,
+      0.6800000071525574,
+      0.06800000369548798
+    ],
+    "base": [
+      0,
+      0,
+      0
+    ],
+    "details": {
+      "well": 0.5
+    },
+    "inputs": {
+      "image": "Fit/Views/FE03-top.png"
+    }
+  }
+}

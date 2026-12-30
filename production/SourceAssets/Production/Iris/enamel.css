@@ -1,0 +1,13 @@
+/* Flat enamel and a gold rim. Avoid full-screen filtered paint passes
+   when a thread connects the first plate to its courier. */
+#moonTable{isolation:auto}
+#moonTable .saying{background:#123f40;box-shadow:none;border-bottom:2px solid #c39657}
+#moonTable #dinnerBell{background:#fff0ce;box-shadow:none;border-bottom:3px solid #a96438}
+#moonTable #dinnerBell[aria-pressed=true]{background:#184f4e;border-bottom-color:#925133}
+#moonTable #dinnerBell:hover{filter:none;border-color:#fff6c2;border-bottom-color:#c8803a}
+#moonTable #dinnerBell:disabled{background:#ffeac0;border-color:#f3cb87;border-bottom-color:#c18644}
+#moonTable #dinnerBell:active:not(:disabled){border-bottom-width:1px}
+#moonTable .place i,#moonTable .thread,#moonTable .traySpark,#moonTable em{filter:none}
+#moonTable .thread path{stroke:#fff4ae}
+#moonTable .place i:before{background:#fff7b9}
+#moonTable .place[aria-pressed=true]:after,#moonTable .place:focus-visible:after{border:2px solid #fff5a3}

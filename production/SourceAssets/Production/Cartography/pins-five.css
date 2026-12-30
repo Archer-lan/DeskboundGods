@@ -1,0 +1,65 @@
+/* Keep map icons and pointers on the same paint path in all states. */
+#wayside #pinKey,#wayside #postmarks button{
+ filter:none;outline:none;box-shadow:none;transition:none
+}
+#wayside #pinKey{
+ position:absolute;top:var(--top);right:calc(clamp(14px,1.7vw,32px) + 129px);
+ color:#fff1c8;background:linear-gradient(#296365,#163a39);border-color:#f5cf91;
+ padding-inline:11px;gap:5px
+}
+#wayside #pinKey svg{color:#654326}
+#wayside #pinKey[aria-pressed=true]{background:linear-gradient(#fff2c5,#ffcb74);color:#58301e}
+#wayside #pinKey[aria-pressed=true] svg{transform:rotate(-7deg)}
+#wayside #pinKey:focus-visible{text-decoration:underline;text-underline-offset:3px}
+#wayside #pinKey:hover{color:#fff}
+#wayside #pinKey[aria-pressed=true]:hover{color:#262719}
+#postmarks{position:absolute;inset:0}
+#wayside #postmarks button{
+ position:absolute;padding:3px 10px 3px 4px;gap:6px;
+ border-radius:18px;letter-spacing:.04em;white-space:nowrap;
+ height:33px;font-size:13px;border-color:#ffdf95;
+ color:#ffedbf;background:linear-gradient(#245856,#102e30)
+}
+#postmarks b{
+ font:bold 15px/23px Georgia,serif;letter-spacing:0;
+ width:23px;border-radius:50%;color:#69331e;
+ background:linear-gradient(#fff4cb,#ffc66e)
+}
+#postmarks button:after{content:"";position:absolute;width:7px;height:7px;
+ bottom:-4px;left:calc(50% - 4px);border:solid #ffdf95;border-width:0 1px 1px 0;
+ background:#122f30;transform:rotate(45deg);
+}
+#postmarks button.up:after{top:-4px;bottom:auto;transform:rotate(225deg);background:#245856}
+#wayside #postmarks button:is(:hover,:focus-visible){color:#482810;background:#ffdf90;border-color:#fff7dc;z-index:2}
+#wayside #postmarks button:is(:hover,:focus-visible) b{background:#1c534f;color:#fff9e1}
+#wayside #postmarks button:is(:hover,:focus-visible):after{background:#ffcb74;border-color:#fff7dc}
+@media(prefers-reduced-motion:no-preference){
+ #postmarks button{animation:sealIn .22s ease-out both}
+ @keyframes sealIn{from{opacity:0;translate:0 -4px}to{opacity:1;translate:0 0}}
+}
+@media(max-height:475px),(max-width:680px){#wayside #pinKey{height:34px;font-size:13px}}
+@media(max-width:450px){#wayside #pinKey{right:137px}}
+@media(max-width:363px){#wayside #pinKey{right:91px;padding-inline:8px}}
+#wayside #postmarks.small button{padding:0;width:28px;height:28px}
+#postmarks.small button span{display:none}
+#postmarks.small b{width:21px;font:700 13px/21px Georgia,serif}
+#postmarks.small button:is(:hover,:focus-visible) span{
+ display:block;position:absolute;bottom:calc(100% + 7px);translate:var(--tagX) 0;
+ padding:6px 9px;background:#153c3b;color:#ffedbf;
+ border:solid 1px #ffd998;border-radius:16px
+}
+#postmarks button:is(:hover,:focus-visible):before{
+ content:"";pointer-events:none;position:absolute;
+ left:var(--spotX);top:var(--spotY);translate:-50% -50%;
+ width:clamp(17px,4vh,38px);aspect-ratio:1;
+ border-radius:50%;border:3px solid #fff2a8;
+ background:transparent
+}
+#postmarks.small button.up:is(:hover,:focus-visible) span{bottom:auto;top:calc(100% + 7px)}
+@media(prefers-reduced-motion:no-preference){
+ #postmarks button:is(:hover,:focus-visible):before{animation:circleIn .23s ease-out}
+ @keyframes circleIn{from{scale:1.5;opacity:.15}to{scale:1;opacity:1}}
+}
+@media(max-width:492px){
+ #wayside:has(#edgeWalk:not([hidden]))~#attention{top:auto;bottom:14px;left:12px;padding-right:8px;gap:4px;font-size:12px}
+}

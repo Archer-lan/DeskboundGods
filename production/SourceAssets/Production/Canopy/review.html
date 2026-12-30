@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>空碟 · 跟着村民走</title>
+<style>
+:root{--ink:#232e34;--brass:#9c5624;--mint:#a1ddd1;--line:#bda57d65;--paper:#fbf2dd;--night:#112c34;--book:KaiTi,STKaiti,SimSun,serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:#7c4218;text-underline-offset:.23em}
+button{font:inherit;cursor:pointer;background:none;color:inherit;border:none;padding:0}
+a:focus-visible,button:focus-visible{outline:3px solid #ff8c39;outline-offset:4px}
+h1,h2,p,figure{margin:0}h1,h2{font-family:var(--book);line-height:1.3}h1{font-size:clamp(31px,4vw,54px)}h2{font-size:clamp(27px,3vw,43px)}
+.inner,main,.bar{margin:auto;width:min(92vw,1280px)}header{background:#0b2329;color:#fff4c7;border-bottom:1px solid #bca26b55}
+.bar,.strip,.move,.pair,.sheet{display:flex;align-items:center;gap:18px}.bar,.strip{justify-content:space-between}
+.bar{min-height:79px}.sig{display:flex;align-items:center;gap:12px;letter-spacing:.1em;font:700 23px var(--book)}
+.sig svg{height:48px;width:48px}.play{display:inline-flex;gap:12px;align-items:center;background:#ffdc93;color:#342517;text-decoration:none;padding:8px 20px;border-radius:6px;font-weight:bold}
+.play:hover{background:#fff0bd}.play svg{width:14px}.stage{color:#ffefd0;background:radial-gradient(ellipse at 17% 8%,#2c5352,transparent 55%),var(--night);padding:32px 0 38px}
+.strip{margin-bottom:24px;align-items:end;flex-wrap:wrap}.kicker{letter-spacing:.18em;color:#f0ca80;font-size:13px;margin-bottom:6px;font-weight:700}
+.strip p{color:#d5e3d9;max-width:35em;font-size:14px}
+.reel{display:grid;grid-template-columns:minmax(0,1fr) min(21vw,248px);gap:24px}
+[hidden]{display:none!important}
+#chapters{margin:13px -4px 0;display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px}
+#chapters button{font-size:14px;line-height:1.6;color:#e4ebe0;white-space:nowrap;border-radius:5px;padding:6px 9px}
+#chapters button:hover{background:#fbdfad24}#chapters button:first-child{background:#a1ddd1;color:#142f31;font-weight:bold}
+#chapters button[aria-current]{box-shadow:inset 0 -2px #ffcf85}
+#chapters time{color:#d9ba80;font-family:Georgia,serif;margin-right:5px}
+#still,#film{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#201915;border-radius:7px;outline:1px solid #bba06c;outline-offset:4px}
+figure{min-width:0;margin:5px}.gallery{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-width:0}
+#choices{display:grid;gap:5px}
+#choices button{border:1px solid #fcd39920;background:#061a1f3d;border-radius:5px;text-align:left;display:flex;align-items:center;padding:5px 9px;gap:10px;line-height:1.2;font-size:14px;transition:background .18s}
+#choices button[aria-pressed=true]{background:#ffdea0;color:#352812;border-color:#ffe3ad;font-weight:700}
+#choices button:hover{border-color:#ffdea0}
+#choices img{width:29%;aspect-ratio:16/9;border-radius:2px;object-fit:cover}
+#choices span{white-space:nowrap}
+.move{justify-content:space-between}.move button{border-radius:50%;width:37px;height:37px;line-height:1;border:1px solid #fcd39970;font-size:18px}.move button:hover{background:#ffffff12}
+#counter{color:#e5ceb0;font:14px Georgia,serif;letter-spacing:.18em}
+#story{padding:10px 0 0;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;line-height:1.65}
+#story b{font:700 22px var(--book);color:#ffdb8e}
+#story span{font-size:15px;color:#e1e9df}#full{font-size:14px;color:#ffdc93;margin-left:auto;white-space:nowrap}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+section .kicker{color:var(--brass)}
+small,.note{font-size:14px;color:#665945}h2+p{margin:13px 0 20px;max-width:55em}
+#films{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+#films a{font:700 22px/1.4 var(--book);text-decoration:none;color:var(--ink)}
+#films img{display:block;width:100%;border-radius:6px;margin-bottom:10px}
+#films a:hover{text-decoration:underline}#films small{display:block;font:14px/1.7 "Microsoft Yahei",sans-serif;margin:5px 0 0}
+.pair{gap:6%;align-items:start}.pair>div{flex:1;min-width:0}.chart{border-left:1px solid var(--line);padding-left:30px}
+.bars{display:grid;grid-template-columns:3.5em minmax(0,1fr) 4.5em;align-items:center;gap:14px 10px;margin-top:12px}
+.bars i{display:block;background:#90775322;height:10px;position:relative}
+.bars u{height:100%;display:block;background:#b65b36} .bars .best u{background:#227568}
+.bars a{text-align:right}.bars span{font:15px Georgia,serif}.bars em{font-size:13px;font-style:normal}
+#route{border-collapse:collapse;width:100%;margin-top:10px;text-align:right}
+#route td,#route th{text-align:right;padding:11px 6px;border-bottom:1px solid var(--line);font-size:15px}
+#route :is(td,th):first-child{text-align:left}#route th{color:#6a4d2f;font-size:14px}
+.sheet{gap:24px;flex-wrap:wrap;margin-top:16px}.sheet a{font-size:14px;font-weight:700}
+footer{padding:27px 0 40px;color:#665945;font-size:14px}
+@media(max-width:1050px){.reel{display:block}#choices{grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}#choices button{display:block;text-align:center;font-size:13px;padding:4px}#choices img{width:100%;margin-bottom:6px;display:block}.gallery{margin-top:20px}.move{justify-content:center}.strip{gap:8px}.chart{padding-left:16px}#story{gap:5px 12px}#full{margin-left:0}}
+@media(max-width:760px){#choices{display:flex;overflow:auto;padding:7px 5px;scrollbar-width:thin}#choices button{flex:0 0 94px}.stage,section{padding:25px 0}.pair{display:block}.chart{padding:20px 0 0;border:0}.bar{min-height:67px}.sig{font-size:17px;gap:7px}.sig svg{width:32px}.play{padding:6px 10px;font-size:14px;gap:5px}.strip{margin-bottom:14px}.gallery{gap:2px;margin-top:10px}#story span{font-size:14px}#films{grid-template-columns:1fr;gap:18px}.sheet{gap:12px}#route td,#route th{padding:9px 3px;font-size:13px}.kicker{font-size:12px}body{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#details{margin-top:20px;display:grid;gap:20px;grid-template-columns:repeat(3,minmax(0,1fr));font-size:14px}#details img{width:100%;display:block;border-radius:7px;margin-bottom:10px}#details a{font-weight:bold}#details strong{font-size:16px}
+@media(max-width:690px){#details{grid-template-columns:1fr}}
+#tour{display:grid;grid-template-columns:1.75fr 1fr;align-items:start;gap:clamp(14px,2vw,32px);margin:22px 0 10px}
+#tourMap,#crop{position:relative;background:#342f2e;border-radius:9px;aspect-ratio:16/9}
+#tourMap img{width:100%;display:block;border-radius:inherit;cursor:crosshair}
+#lensArea{display:none;position:absolute;width:20.83333%;height:20.83333%;transform:translate(-50%,-50%);border:2px solid #ffefad;box-shadow:0 0 0 1px #51330d,0 0 0 150vmax #13151b33;border-radius:6px;pointer-events:none}
+#tourMap{overflow:hidden}
+#tourMap:has(#tableView:focus-visible){outline:3px solid var(--brass);outline-offset:4px}
+#tableView:focus-visible{outline:0}
+#tourMap button{position:absolute;transform:translate(-50%,-50%);width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font:bold 13px system-ui;color:#ffefa8}
+#tourMap button span{width:24px;height:24px;line-height:21px;background:#0b2637dc;border:1.5px solid #fff1b7;border-radius:50%;box-shadow:0 2px 6px #230d06a8}
+#tourMap button:is(:hover,[aria-pressed=true]) span{background:#fff3ba;color:var(--night);box-shadow:0 0 0 5px #ffe69666,0 3px 9px #230d06a8}
+#crop{display:block;overflow:hidden}
+#crop img{max-width:none;display:block;position:absolute;left:50%;top:50%;width:480%;transform:translate(var(--x),var(--y))}
+#tour h3{margin:14px 0 4px;font:700 25px var(--book)}
+#tour p,#tourIntro{font-size:15px;line-height:1.75}
+.mapHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#timeOfDay{display:flex;gap:4px;border:1px solid #785b3f78;border-radius:25px;padding:4px}
+#timeOfDay button{font-weight:700;font-size:14px;color:#57452d;padding:3px 16px;border-radius:22px}
+#timeOfDay [aria-pressed=true]{background:var(--night);color:#ffe0a2}
+#places{display:flex;gap:4px 18px;flex-wrap:wrap;margin-top:15px}
+#places button{font-size:14px;font-weight:bold;color:#69401e;padding:3px 0;border-bottom:2px solid transparent}
+#places button[aria-pressed=true]{border-color:#216660;color:#164e4a}
+@media(max-width:820px){#tour{display:block}#tour aside{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:15px 0;align-items:center}#tour h3{margin:0 0 2px;font-size:21px}#tour p{font-size:14px}}
+@media(max-width:510px){#tour aside{display:block}#crop{margin:10px 0}#tour h3{margin:10px 0 5px}#places{gap:3px 14px}#tourMap button span{width:21px;height:21px;line-height:18px}}
+
+:is(#mealSequence,#storyTrail,#waterShots,#historyShots,#followShots){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:24px 0}
+:is(#mealSequence,#storyTrail,#waterShots,#historyShots,#followShots) a{color:var(--ink);text-decoration:none;font:700 23px/1.36 var(--book)}
+:is(#mealSequence,#storyTrail,#waterShots,#historyShots,#followShots) img{display:block;width:100%;background:#e8d6af;aspect-ratio:16/9;border-radius:12px;margin-bottom:12px}
+:is(#mealSequence,#storyTrail,#waterShots,#historyShots,#followShots) small{display:block;font:14px/1.75 "Microsoft Yahei",sans-serif;margin-top:4px}
+:is(#mealSequence,#storyTrail,#waterShots,#historyShots,#followShots) a:hover img{outline:2px solid var(--brass);outline-offset:3px}
+@media(max-width:640px){:is(#mealSequence,#storyTrail,#waterShots,#historyShots,#followShots){grid-template-columns:minmax(0,1fr)}}
+#visitorGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:24px 0 18px}
+#visitorGrid img{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:13px;box-shadow:0 3px 8px #452b121e}
+#visitorGrid a{font:700 22px/1.45 var(--book);text-decoration:none;color:var(--ink)}
+#visitorGrid a:hover img{outline:2px solid var(--brass);outline-offset:3px}
+#visitorGrid strong{display:block;margin:11px 0 0}
+#visitorGrid small{font:14px/1.75 "Microsoft YaHei",sans-serif;display:block;color:#675440}
+#lit{display:flex;gap:6px;padding:4px;border-radius:28px;background:#dcc6a270}
+#lit button{font-size:14px;padding:8px 16px;border-radius:22px}
+#lit button[aria-pressed="true"]{background:#1b5955;color:#fff5da}
+@media(max-width:640px){#visitorGrid{grid-template-columns:minmax(0,1fr)}#visitors .mapHead{flex-wrap:wrap;gap:12px}}
+#footsteps{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#40271b;border-radius:15px;margin:26px 0 10px}#footpath{scroll-margin-top:20px}.strip a{color:inherit;font-weight:700}</style>
+<header><div class="bar"><div class="sig"><svg viewBox="0 0 50 50" fill="none" stroke="#edc277" stroke-width="1.7" aria-hidden="true"><path d="M6 32h38M13 37h24M21 42h8M11 32a14 14 0 0 1 28 0M25 6v7M13 10l4 5M37 10l-4 5M6 19l5 3M44 19l-5 3"/><path d="m25 22 2 4 4 1-4 1-2 4-2-4-4-1 4-1Z" fill="#edc277"/></svg>神明的桌面</div><a class="play" href="../../神明的桌面-空碟-RC28.html"><svg viewBox="0 0 12 14" fill="currentColor" aria-hidden="true"><path d="M1 1L11 7L1 13Z"/></svg>进入村庄</a></div></header>
+<div class="stage"><div class="inner">
+<div class="strip"><div><div class="kicker">第一章　·　空碟　 /　RC28</div><h1>跟着村民走</h1></div><p>点一位村民，用 ← → 换人，右键绕行，滚轮拉近。<a href="#footpath">看 32 秒跟拍 ↓</a><br>下方可选实录章节。图册含解法与结局。</p></div>
+<div class="reel">
+<figure><a id="open"><img id="still" alt=""></a><video id="film" aria-label="空碟游戏实录，有声" src="FirstLight.mp4" controls playsinline preload="none" hidden></video>
+<nav id="chapters" aria-label="实录片段"></nav></figure>
+<div class="gallery"><div id="choices" role="group" aria-label="选一处风景"></div><div class="move">
+<button id="prev" aria-label="上一景">←</button><span id="counter"></span><button id="next" aria-label="下一景">→</button></div></div>
+</div>
+<div id="story" aria-live="polite"><b id="label"></b><span id="copy"></span><a id="full">查看原图 ↗</a></div>
+</div></div>
+<main>
+<div class="sheet" style="margin-top:21px"><a href="FirstLight.mp4" download>下载有声实录</a><a href="#around">放大桌面四角</a><a id="old">RC27 开场 ↗</a><a id="new">这一版开场 ↗</a><a id="portrait">竖窗 ↗</a><a id="pano">宽屏 ↗</a><a id="motion">跟拍坐标</a><a id="keys">开场接管</a></div>
+<section id="footpath">
+<div class="kicker">跟着村民走　 /　32 秒无声跟拍</div>
+<h2>从屋后到铅笔桥</h2>
+<p>先跟着大胡子绕到屋后，看他怎么敲木板。走过红线轴旁的小路，看看双辫子怎样端水回来。最后跟红头巾把满车粮食推过河。</p>
+<video id="footsteps" aria-label="跟着村民走，三段无声跟拍" controls muted playsinline preload="none" src="Footsteps.mp4"></video>
+<p class="note">从两局游戏里选出三个片段，按每秒 20 步逐帧录制。上方的有声实录使用连续时钟。两段都含玩法提示。</p>
+<div id="followShots"></div>
+<div class="sheet" id="compareWork"><a href="Footsteps.mp4">单独看跟拍短片 ↗</a></div>
+</section>
+<section id="annals">
+<div class="kicker">桌边的立体书　 /　村庄小史</div>
+<h2>他们学会的事，一页一页记下来</h2>
+<p>按 V 俯瞰桌面，点右前方蓝皮书上的小屋。也可以从暂停手记翻开「村庄小史」。目录从最近一页开始，按方向键翻阅。点插画下面的按钮，回到村里看看那片地方现在的样子。滚轮、拖动或 Home 随时能接手镜头。</p>
+<div id="historyShots"></div><div class="sheet" id="historyExtras"></div></section>
+<section id="watering">
+<div class="kicker">桌上的雨　 /　条纹杯与两块田</div>
+<h2>敲一敲杯沿，再握住杯把</h2>
+<p>杯沿会把你的轻敲变成一圈水纹。点一下杯把，松开鼠标，把指针挪到想浇的地方。按住空格倒水，看落点的圆环还差多少。松开空格，等最后几滴水落下。</p>
+<div id="waterShots"></div>
+<div class="sheet" id="moreRain"></div></section>
+<section id="stories">
+<div class="kicker">走近看看　 /　村庄里的三件小事</div>
+<h2>一只空碟，怎么又长出了嫩芽？</h2>
+<p>在村里点「走近看看」，顺着双辫子的脚步，看看第一块饼干去了哪儿。下次碟子里换了东西，沿着它找一找，是谁在等你。想自己看，转动视角或滚一下滚轮就好。</p>
+<div id="storyTrail"></div>
+<div class="sheet" id="moreStories"></div>
+</section>
+<section id="meal">
+<div class="kicker">第一餐　 /　听黄帽子说</div>
+<h2>「要是有一口能分给大家就好了。」</h2>
+<p>轻点「听听黄帽子」。孩子从手头的活儿里抽身，绕到蓝边碟前，合起双手。等他睁开眼，镜头就退回村子。想再看一会儿，转动视角就能留下来。</p>
+<div id="mealSequence"></div>
+<div class="sheet"><a id="mealCheck">第一餐的操作记录</a><a id="sunBeam">点亮太阳纹 ↗</a><a id="smallDish">小窗落点 ↗</a><a id="calmDish">竖窗减少动态 ↗</a></div></section>
+<section id="visitors">
+<div class="kicker">桌边寻访　 /　四个片刻</div>
+<div class="mapHead"><h2>藏在村子外面的邻居</h2><div id="lit" role="group" aria-label="近景光线"><button aria-pressed="true">日光</button><button aria-pressed="false">夜灯</button></div></div>
+<p>按 V 俯瞰，点「看看桌边」或直接点它们。近处再点一次，它们还会再演一遍。左右键换景，Esc 回到原来的位置。</p>
+<div id="visitorGrid"></div><div class="sheet"><a id="tourCheck">四组操作记录</a><a id="wideFriend">小窗近景 ↗</a><a id="calmFriend">竖窗减少动态 ↗</a><a href="Desktop/natural/robin.jpg">默认窗口蓝鸟 ↗</a></div></section>
+<section id="around"><div class="kicker">01　 /　桌边特写</div>
+<div class="mapHead"><h2>沿着灯串，找一圈</h2><div id="timeOfDay" role="group" aria-label="画面时段"><button type="button" aria-pressed="true">白天</button><button type="button" aria-pressed="false">入夜</button></div></div>
+<p id="tourIntro">点数字去七个小景。也可以点桌面任意一处，用方向键移动取景框，切换昼夜细看同一个角落。</p>
+<div id="tour">
+<div id="tourMap" role="group" aria-label="在画面上选一处"><img id="tableView" tabindex="0" draggable="false" alt="俯瞰整张桌子。方向键移动取景框，Esc 回到上一个小景"><span id="lensArea" aria-hidden="true"></span></div>
+<aside><a id="crop" aria-label="查看整张原图"><img id="detailView" alt=""></a>
+<div aria-live="polite"><h3 id="place"></h3><p id="detailText"></p></div></aside>
+</div><div id="places" role="group" aria-label="按名称切换特写"></div></section>
+<section><div class="kicker">02　 /　结局</div><h2>这一次，大家端来了什么？</h2>
+<p>六位村民坐下以后，还留了一份给你。饭从哪里来，决定了最后一页的题名。点开画面，可以看清孩子递来的那只碟子。</p>
+<div id="films"></div></section>
+<section><div class="kicker">03　 /　留给你的第七份</div><h2>翻过明信片，看看谁送来了晚饭</h2>
+<p id="fix"></p><div id="details"></div>
+<p class="note">三封信分别取自三次完整晚餐。点开原图，看看邮票上画的地方，再读读最后一句。桌边的晚饭从哪里来，村里人记得。</p>
+<div class="sheet" id="evidence"><a id="small">小窗看原图 ↗</a><a id="words">横窗读字 ↗</a><a id="upright">竖窗读字 ↗</a><a id="steer">镜头复测</a></div>
+</section>
+<section><div class="kicker">04　 /　放进小窗口</div><h2>把 640 × 360 的纸页摊开</h2>
+<p>同一份 Web 包在本机两种跨站嵌入页面内打开。允许全屏与下载时，交替切换窗口后仍停留在同一刻，保存的 PNG 和画布一致。关闭这两项权限时，可在页内读信。浏览器不会把下载结果交给游戏，提示只确认已请求保存。</p>
+<div class="sheet"><a id="frame">小窗原貌 ↗</a><a id="photo">放大看村庄 ↗</a><a id="caption">明信片题字 ↗</a><a id="oldLens">RC27 嵌入</a><a id="newLens">RC28 记录</a></div>
+<p id="cross"></p><div class="sheet"><a href="Firefox/current.json">Firefox 无头记录</a><a href="Desktop/natural/near.jpg">普通窗口拉近 ↗</a><a href="Desktop/natural/far.jpg">退回全桌 ↗</a><a id="quests">六组玩法</a><a href="embedded.json">本地嵌入</a><a href="summary.json">复测摘要</a></div>
+<p class="note" style="margin-top:16px">这里是本机自动复测。两组真人首玩、指定 Intel 集显、平台全屏与下载、扬声器试听、授权及赛期复核仍待完成。暂不发布。</p></section>
+<footer>神明的桌面　·　第一章　空碟　　 本地候选 RC28　 /　2026.12.29</footer>
+</main>
+<script>
+const data=__REVIEW__
+const by=x=>document.getElementById(x),g=data.firefox.groups,pic=(name,id)=>name==='new'?data.opening.new.path+id+'.jpg':g[name].pictures[id]
+for(const [id,title,description] of [
+ ['approach','留一条小路','红帽子在小车旁等着。沿着碟子右手边的小路，黄帽子跑了回来。'],
+ ['request','一只空碟','看看孩子什么时候合掌，什么时候抬头。其他五个人还在各忙各的。'],
+ ['place','把第一块分出去','点一下饼干拿起，移到蓝边碟再点放下。也可以一直按住拖过去。放不下时，右键或 Esc 收手。'],
+ ['span','搭起一座桥','点取铅笔后，滚轮可以微调方向，Q 和 E 每次转动 45°。等两岸都稳了，再点一下。']
+]){
+ const a=document.createElement('a');a.href=data.meal.path+'1280x720-day-'+id+'.jpg'
+ a.innerHTML='<img loading="lazy" alt="'+title+'" src="'+a.href+'">'+title+'<small>'+description+'</small>'
+ by('mealSequence').append(a)
+}
+by('mealCheck').href=data.meal.path+'first.json'
+by('sunBeam').href=data.meal.path+'1280x720-day-sun.jpg'
+by('smallDish').href=data.meal.path+'640x360-low-place.jpg'
+by('calmDish').href=data.meal.path+'390x740-calm-request.jpg'
+const followBase=data.follow.path
+by('footsteps').poster=followBase+'bridge.jpg'
+for(const [shot,name,text] of [
+ ['workshop','烟囱后面，锤子落下','右键拖着镜头绕到房子背后。烟囱和木料在手边淡开，仍能看见提灯和远处的小车。'],
+ ['seam','麦田边铺了碎陶片','跨过草沿，麦田的小路从村里一直伸到桌板上。'],
+ ['thread','绕过线轴','往瓶盖走时，双辫子身前会留出一段路。她停下来，镜头也跟着停下。'],
+ ['spring','一碗水刚刚好','瓶盖边稍等片刻。手里有了水，双辫子走得也慢些。'],
+ ['return','捧稳了，往回走','她转身往麦田走时，镜头把路留在另一边，让人看得见来处和去处。'],
+ ['bridge','笔杆上的粮车','空车先去对岸。等到袋子装上车，跟红头巾一起走过铅笔桥。']
+]){
+ const a=document.createElement('a')
+ a.href=followBase+shot+'.jpg'
+ a.innerHTML='<img loading="lazy" alt="'+name+'" src="'+a.href+'">'+name+'<small>'+text+'</small>'
+ by('followShots').append(a)
+}
+for(const [name,href] of [
+ ['上一版的烟囱',data.follow.cameras[0].path+'artisan-6.jpg'],
+ ['现在的烟囱',data.follow.cameras[1].path+'artisan-6.jpg'],
+ ['上一版的草沿',data.follow.cameras[0].path+'water-405.jpg'],
+ ['现在的陶片小路',data.follow.cameras[1].path+'water-405.jpg'],
+ ['跟拍操作记录',data.follow.tracks+'tracking.json']
+]){
+ const a=document.createElement('a');a.href=href;a.textContent=name+' ↗';by('compareWork').append(a)
+}
+const paperBase=data.history.path
+for(const [shot,name,text] of [
+  ['mixed-foldout','书上又住了一村人','麦穗记着收成，路灯记着过桥。挪动木尺盖住它，纸景就收起来。把尺子移开，纸屋又会出现。'],
+  ['mixed-pause','麦苗还在等水','这一刻，村里同时有两件事。左页的祈求还没解决，右页的小史已经记下了刚送回来的粮食。'],
+  ['mixed-borrow','一束借来的光','第一趟粮食回来了。这段路上，你替他们照过亮。点「去看运粮路」可以回到两岸。'],
+  ['mixed-lamp','村民点亮自己的灯','能走过从前的暗处，和靠村灯独自走完一整趟，在小史里是两次不同的成长。'],
+  ['farm-water','一碗水的路','有人已经学会端水去田里。要等村民自己种出粮食，书上才会记下独立收成。'],
+  ['road-dusk','关上台灯以后','窗户和路灯还亮着。只走运粮线的这个晚上，书页上还没有系红绳的麦穗。']
+]){
+ const a=document.createElement('a')
+ a.href=paperBase+shot+'.jpg'
+ a.innerHTML='<img loading="lazy" alt="'+name+'" src="'+a.href+'">'+name+'<small>'+text+'</small>'
+ by('historyShots').append(a)
+}
+for(const [name,url] of [
+ ['起初的纸屋',paperBase+'book-pop.jpg'],['小窗翻页',paperBase+'mixed-last640.jpg'],['竖窗翻页',paperBase+'mixed-last390.jpg'],
+ ['粮仓',paperBase+'farm-granary.jpg'],['驿站',paperBase+'mixed-station.jpg'],['农耕回礼',paperBase+'farm-gift.jpg'],['运粮回礼',paperBase+'road-gift.jpg'],['同桌回礼',paperBase+'mixed-gift.jpg'],['看看长桌',paperBase+'mixed-supper.jpg'],['Firefox 书页',pic('normal','annals')],[data.history.checks+' 项检查',paperBase+'history.json']
+]){
+ const a=document.createElement('a');a.href=url;a.textContent=name+' ↗';by('historyExtras').append(a)
+}
+const waterBase=data.pour.path
+for(const [shot,name,text] of [
+ ['ripple','一圈涟漪','点杯沿或水面看涟漪。指针移到杯身时，两道短弧提示可以拿起。'],
+ ['aim','一穗麦，一把尺','点杯身或把手，指针指向落水处。杯壁上，麦穗之间的刻度能看出还剩多少水。'],
+ ['motion','雨跟着手走','移动杯子，新水流随杯口转弯，已经倒出去的水还落在原处。'],
+ ['full','差不多了','落点的圆环会把正在下落的水算进去。看见「水够了」，松开空格，右键或 Esc 收回杯子。']
+]){
+ const a=document.createElement('a')
+ a.href=waterBase+'1280x720-day-'+shot+'.jpg'
+ a.innerHTML='<img loading="lazy" alt="'+name+'" src="'+a.href+'">'+name+'<small>'+text+'</small>'
+ by('waterShots').append(a)
+}
+for(const [name,url] of [
+ ['小窗 · 瓶盖接水',waterBase+'640x360-low-cap.jpg'],['松开后的水珠',waterBase+'1280x720-day-tail.jpg'],
+ ['竖窗 · 减少动态',waterBase+'390x740-calm-water.jpg'],['Firefox 倒水',pic('normal','jet')],['九十项操作检查',waterBase+'pour.json']
+]){
+ const a=document.createElement('a');a.href=url;a.textContent=name+' ↗';by('moreRain').append(a)
+}
+const storyBase=data.trail.trail.path,causesBase=data.trail.causes.path
+for (const [id,title,desc] of [
+ ['reach','走到碟边','双辫子绕到蓝边碟旁，停下来，伸出两只手。'],
+ ['lift','稳稳托住','等她托住饼干，跟着她转身。六个人都在等这一口。'],
+ ['sprout','叶尖有一颗露珠','碟子里多了一株小苗，旁边还落着几颗土粒。'],
+ ['sprout-view','宽檐帽在田埂上','两块田，一块刚翻过土，另一块已经冒了绿。'],
+ ['wheel','小小的车轮','仔细看，轮心还嵌着一圈金边。'],
+ ['wheel-view','没走完的路','从小车出发，沿着两道车辙，看看它们在对岸的什么地方又出现了。']
+]){
+ const a=document.createElement('a');a.href=storyBase+'1280x720-day-'+id+'.jpg'
+ a.innerHTML='<img loading="lazy" alt="'+title+'" src="'+a.href+'">'+title+'<small>'+desc+'</small>'
+ by('storyTrail').append(a)
+}
+for(const [label,path] of [
+ ['灯上的星月',storyBase+'1280x720-day-lamp.jpg'],['天黑以后的路',storyBase+'1280x720-day-lamp-view.jpg'],
+ ['掌纹篮 · 小窗',storyBase+'640x360-low-lift.jpg'],['搬到对岸的水源',causesBase+'960x540-bowl-source.jpg'],
+ ['同一场雨 · 测试场景',causesBase+'960x540-rain-other.jpg'],['门前',causesBase+'960x540-door-place.jpg'],
+ ['干土',causesBase+'960x540-soil-place.jpg'],['分餐与取景记录',storyBase+'trail.json'],['其余心愿记录',causesBase+'causes.json']
+]){
+ const a=document.createElement('a');a.href=path;a.textContent=label+' ↗';by('moreStories').append(a)
+}
+const cameo=data.visits.path
+by('tourCheck').href=cameo+'tour.json'
+by('wideFriend').href=cameo+'640x360-low-spot2.jpg'
+by('calmFriend').href=cameo+'390x740-calm-spot1.jpg'
+const friends=[['书顶的蓝鸟','它往巢边跳了一小步，三颗星星就醒了。'],['画家的脚印','沿着几滴绿色颜料往回找，画笔旁边住着一只小画家。'],['最后一班邮车','信从黄铜投递口探出头，扑扇两下翅膀。'],['果酱小偷','看看爪子，再看看嘴角。它藏的果酱露馅了。']]
+const lights=Array.from(by('lit').children)
+function lit(k){
+ lights.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)))
+ by('visitorGrid').replaceChildren(...friends.map(([title,desc],i)=>{
+  const a=document.createElement('a')
+  a.href=cameo+'1280x720-'+(k?'night':'day')+'-spot'+i+'.jpg'
+  a.innerHTML='<img alt="'+title+'" src="'+a.href+'"><strong>'+title+' ↗</strong><small>'+desc+'</small>'
+  return a
+ }))
+}
+lights.forEach((b,i)=>b.onclick=()=>lit(i));lit(0)
+const places=[
+ ['书顶的鸟巢',786,192,'蓝鸟把家安在最高的书上，灯串刚好从巢顶绕过。','书页已经暗了，巢旁还亮着一盏小灯。'],
+ ['饼干盒',1468,250,'铁盒盖前多出一块饼干。顺着格子布看过去，那条路通向河边。','台灯熄了，蓝罐子上的星星还亮着。'],
+ ['果派和小鼠',1552,567,'格子派旁边有只小鼠，躲在叶子和墨水瓶之间。','从怀表的金链往右看，小鼠的耳朵还露在叶子外。'],
+ ['邮车',1294,935,'包裹和玉米挤在两节小车厢里，车头正开向右手边的星球仪。','车厢里露出一截金黄的玉米。旁边那颗小太阳已经亮了。'],
+ ['针线篮',356,796,'红、黄、绿三团线排在布篮里。一根红线绕过纽扣，一直拖到剪刀旁边。','红线躲进阴影里，找到那把小金剪刀，就能看清线头。'],
+ ['颜料盒',405,504,'颜料盒和小蓝碟之间也藏着一位客人。','暗下来的调色盘旁，小鼠还在守着那只蓝碟。'],
+ ['河畔人家',930,375,'三间小屋沿着河岸排开，隔着菜畦就能望见村口。','窗子一盏盏亮起来，暖光一直照到门前的小路上。']
+]
+let spot=0,period=0
+const mapButtons=[],placeButtons=[],times=Array.from(by('timeOfDay').children)
+let lensPoint=null
+const lens=by('lensArea'),surface=by('tableView')
+function inspectCorner(x,y,t){
+ const limit=v=>Math.max(50/4.8,Math.min(100-50/4.8,v))
+ const a=limit(x),b=limit(y)
+ lensPoint=[a,b];period=t
+ lens.style.display='block';lens.style.left=a+'%';lens.style.top=b+'%'
+ const path=pic('orbit',t?'dusk':'wide')
+ if(by('crop').getAttribute('href')!==path)by('crop').href=surface.src=by('detailView').src=path
+ const crop=by('crop')
+ crop.style.setProperty('--x',-a+'%');crop.style.setProperty('--y',-b+'%')
+ const name=(t?'入夜':'日光')+'　·　'+['左上角','上沿','右上角','左侧','桌心','右侧','左下角','下沿','右下角'][Math.floor(b*.03)*3+Math.floor(a*.03)]
+ by('place').textContent=name;by('detailView').alt=name
+ by('detailText').textContent='选中其他位置继续看。按 Esc 回到「'+places[spot][0]+'」。'
+ for(const list of [mapButtons,placeButtons,times])list.forEach((button,i)=>button.setAttribute('aria-pressed',String(list===times&&i===t)))
+}
+surface.onclick=e=>{
+ const box=surface.getBoundingClientRect()
+ surface.focus({preventScroll:true})
+ inspectCorner((e.clientX-box.x)*100/box.width,(e.clientY-box.y)*100/box.height,period)
+}
+surface.onkeydown=e=>{
+ if(e.key==='Escape'){revealSpot(spot,period);return}
+ const d=({ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]})[e.key]
+ if(!d)return
+ e.preventDefault()
+ const [x,y]=lensPoint||[places[spot][1]/19.2,places[spot][2]/10.8]
+ inspectCorner(x+d[0]*4,y+d[1]*6,period)
+}
+function revealSpot(i,t){
+ lensPoint=null;lens.style.display='none'
+ spot=i;period=t
+ const [name,x,y,sun,moon]=places[i]
+ const path=pic('orbit',t?'dusk':'wide')
+ by('crop').href=by('tableView').src=by('detailView').src=path
+ by('crop').style.setProperty('--x',(-100*x/1920)+'%')
+ by('crop').style.setProperty('--y',(-100*y/1080)+'%')
+ by('place').textContent=name
+ by('detailText').textContent=t?moon:sun
+ by('detailView').alt=name
+ for(const buttons of [mapButtons,placeButtons,times])buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===(buttons===times?t:i))))
+}
+places.forEach(([name,x,y],i)=>{
+ const dot=document.createElement('button'),word=document.createElement('button')
+ dot.style.left=(100*x/1920)+'%';dot.style.top=(100*y/1080)+'%'
+ dot.innerHTML='<span>'+(i+1)+'</span>';dot.setAttribute('aria-label',name);dot.title=name
+ word.textContent=(i+1)+'　'+name
+ dot.onclick=word.onclick=()=>revealSpot(i,period)
+ by('tourMap').append(dot);by('places').append(word)
+ mapButtons.push(dot);placeButtons.push(word)
+})
+times.forEach((button,i)=>button.onclick=()=>lensPoint?inspectCorner(...lensPoint,i):revealSpot(spot,i))
+revealSpot(0,0)
+const op=data.opening
+const slides=[
+ ['托起','new','1920x1080-cover','小孩捧着一只太大的碟子。等一等，他会低头看一眼碟底。'],
+ ['走近','new','1280x720-t30','他往前走，镜头从侧面转向空篮。身后还有人在锄地。'],
+ ['放下','new','1280x720-t90','碟子在桌面留了下来。小孩敲敲碟沿，看看你，再看看空篮。'],
+ ['桌背','orbit','rear','沿着小火车的轨道，找找书顶的鸟巢、针线篮里的毛线和果派旁的小鼠。'],
+ ['侧面','orbit','side','转过四分之一圈，看看杯子、画具与村子之间隔了多远。'],
+ ['俯瞰','orbit','wide','从书堆到茶点，把整张桌子的四个角都收进来。'],
+ ['倒水','mixed','pour','杯口对准田畦，按住空格。已经离开杯口的水还会继续落下。'],
+ ['三盏灯','lantern','all','沿着桥面数一数，灯光已经传到哪一站。'],
+ ['入夜','orbit','dusk','天黑了。围着桌边绕一圈，再回村里看看大家的晚饭。']
+]
+const film=by('film'),chapters=by('chapters')
+const chapterTimes=[['开场',0],['心愿','wish'],['俯瞰','overhead'],['桌背','reverse'],['鸟巢','nest'],['寻访','friends'],['分餐','first grab'],['种子','sprout'],['车轮','tracks'],['浇田','brook'],['入夜','dusk'],['村史','annals'],['留念','postcard'],['立体书','paper']].map(([label,event])=>{
+ const at=event===0?0:Math.floor(data.tour.timeline.find(e=>e.name===event).ms/1000)
+ const stamp=Math.floor(at/60)+':'+String(at%60).padStart(2,'0')
+ const b=document.createElement('button')
+ b.innerHTML=at?'<time>'+stamp+'</time>'+label:'▶　有声实录　'+Math.round(data.tour.seconds)+' 秒'
+ b.onclick=()=>{
+   by('open').hidden=true;film.hidden=false
+   film.currentTime=at
+   film.play().catch(e=>{if(!film.hidden&&e.name!=='AbortError')by('copy').textContent='浏览器未能播放这段录像。请打开原片查看。'})
+   if(film.getBoundingClientRect().top<0)film.scrollIntoView({block:'start'})
+   by('label').textContent='实录'
+   by('copy').textContent='听孩子的心愿，看看桌背的蓝鸟，再回村分第一餐。沿着嫩芽找到麦田，跟着车轮看看两岸，再用条纹杯浇田。入夜后，翻翻村庄小史，留一张全桌的明信片，再到蓝皮书上看看纸屋。点任意一幅画面回到图册。'
+   by('full').textContent='打开原片 ↗';by('full').href=film.src
+   for(const n of by('choices').children)n.setAttribute('aria-pressed','false')
+   by('counter').textContent='实录'
+ }
+ chapters.append(b)
+ return at
+})
+film.ontimeupdate=()=>{
+ if(film.hidden)return
+ const current=chapterTimes.findLastIndex(t=>t<=film.currentTime)
+ Array.from(chapters.children).forEach((b,i)=>i===current?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))
+}
+let k=0
+function show(i,focus=false){
+ if(!film.hidden){
+   film.pause();film.hidden=true;by('open').hidden=false;by('full').textContent='查看原图 ↗'
+   for(const b of chapters.children)b.removeAttribute('aria-current')
+ }
+ k=(i+slides.length)%slides.length
+ const [name,group,id,caption]=slides[k]
+ by('open').href=by('full').href=by('still').src=pic(group,id)
+ by('still').alt=name+'。'+caption
+ by('copy').textContent=caption
+ by('label').textContent=name
+ by('counter').textContent='0'+(k+1)+'  /  09'
+ Array.from(by('choices').children).forEach((b,t)=>{b.setAttribute('aria-pressed',String(t===k));if(t===k){
+ if(focus)b.focus({preventScroll:true})
+ const box=by('choices')
+ if(box.scrollWidth>box.clientWidth)box.scrollLeft=b.offsetLeft-box.offsetLeft-(box.clientWidth-b.clientWidth)/2
+ }})
+}
+slides.forEach(([name,group,id],i)=>{
+ let b=document.createElement('button');b.type='button';b.innerHTML='<img alt="" src="'+pic(group,id)+'"><span>'+name+'</span>'
+ b.onclick=()=>show(i);by('choices').append(b)
+})
+by('choices').onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();show(e.key==='Home'?0:e.key==='End'?slides.length-1:k+(e.key==='ArrowLeft'?-1:1),true)}}
+by('prev').onclick=()=>show(k-1);by('next').onclick=()=>show(k+1);show(0)
+for(const [group,tag,title] of [['field','耕种','一穗麦，七份饭'],['road','运粮','灯火过桥'],['mixed','耕种与运粮','同桌']]){
+ const a=document.createElement('a');a.href=pic(group,'closing')
+ a.innerHTML='<img alt="" loading="lazy" src="'+a.href+'">'+title+'<small>'+tag+'　·　'+g[group].inputs+' 次输入　'+g[group].events+' 条事件</small>'
+ by('films').append(a)
+}
+
+by('old').href=op.old.path+'1280x720-cover.jpg'
+by('new').href=op.new.path+'1280x720-cover.jpg'
+by('portrait').href=op.new.path+'760x920-cover.jpg'
+by('pano').href=op.new.path+'1920x816-cover.jpg'
+by('keys').href=op.new.path+'handoff.json'
+by('motion').href=op.new.path+'report.json'
+const camera=data.lens
+by('fix').textContent='在手记里留念，读回信，点「细看」。试着用滚轮靠近邮票，拖动纸页，或按 T 单独读字。Esc 收起纸页，晚饭还停在刚才那一刻。'
+for(const [file,badge] of [['farm','从田里收来的麦子'],['road','从桥那头运来的粮食'],['mixed','两边的人，同一顿饭']]){
+ const panel=document.createElement('div')
+ const path=camera.mail+file+'-letter.png'
+ panel.innerHTML='<a href="'+path+'"><img alt="村里的回信，'+badge+'" src="'+path+'" loading="lazy">'+badge+' ↗</a>'
+ by('details').append(panel)
+}
+by('small').href=camera.mail+'mixed-small.jpg'
+by('words').href=camera.mail+'mixed-words.jpg'
+by('upright').href=camera.mail+'mixed-words-portrait.jpg'
+by('frame').href=camera.host+'limited-after.jpg'
+by('photo').href=camera.host+'limited-reading.jpg'
+by('caption').href=camera.host+'limited-words.jpg'
+by('oldLens').href=camera.before
+by('newLens').href=camera.after
+by('steer').href=camera.steer
+by('cross').textContent='Firefox '+data.firefox.version+' 无头模式通过 '+data.firefox.checks+' 项检查。三条路线合计 '+data.firefox.inputs+' 次输入、'+data.firefox.events+' 条事件，和 Chrome 逐项一致。绕桌返回途中，暂停并刷新后恢复在 '+g.orbit.restored.toFixed(1)+'°。Chrome 另通过 '+data.qa.village+' 项玩法检查和 '+data.qa.embedded+' 项本地嵌入检查。'
+by('quests').href='QA/'+data.sha256.slice(0,10)+'/village.json'
+</script></html>

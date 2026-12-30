@@ -1,0 +1,21 @@
+#boot[data-blue]:not([data-phase]):has(.daybreak){background:#164649}
+#boot[data-blue] .miniature{filter:none}
+#boot[data-blue] .miniature:before,#boot[data-blue] .miniature:after{display:none}
+#boot[data-blue] .daybreak *{animation:none!important}
+#boot[data-blue] #dawnHills{display:none}
+body:has(#boot[data-blue])>*:not(#boot){display:none!important}
+#boot:not(.bellError):not([data-blue]):has(.daybreak){
+ background:#164649
+}
+#boot:not([data-blue]):has(.daybreak):before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-2;
+ background:radial-gradient(ellipse at 50% 36%,#477d74,#275f60 34%,#12383f 76%,#0a2b34)
+}
+@media(prefers-reduced-motion:no-preference){
+ #boot:not([data-blue]):has(.daybreak):before,#boot:not([data-blue]) #dawnHills{
+  animation:embers .5s ease-out both
+ }
+ @keyframes embers{from{opacity:0}to{opacity:1}}
+ #boot[data-phase] .daybreak .cameo{animation:bloom .38s cubic-bezier(.23,.72,.24,1) both;transform-origin:50% 88%}
+ @keyframes bloom{from{transform:scale(.87) translateY(7%);opacity:.12}to{transform:none;opacity:1}}
+}

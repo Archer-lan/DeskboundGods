@@ -1,0 +1,45 @@
+import {go,snap,shot,save,advance} from './browser.mjs'
+import {drag} from './play.mjs'
+import assert from 'node:assert/strict'
+await go(async open=>{
+ const p=await open()
+ await drag(p,'cup',{x:-4,z:.5})
+ await p.keyboard.down('Space')
+ await advance(p,44)
+ assert.equal((await snap(p)).s.water.cupLeft,192000)
+ const session=await p.context().newCDPSession(p)
+ await p.evaluate(()=>{
+   window.events=[]
+   for(const name of ['blur','visibilitychange'])window.addEventListener(name,e=>window.events.push({name,hidden:document.hidden,trusted:e.isTrusted}))
+ })
+ const next=await p.context().newPage()
+ await next.bringToFront()
+ await p.waitForTimeout(180)
+ await session.send('Emulation.setFocusEmulationEnabled',{enabled:false})
+ await session.send('Page.setWebLifecycleState',{state:'frozen'})
+ await session.send('Page.setWebLifecycleState',{state:'active'})
+ await p.waitForTimeout(300)
+ console.log(await p.evaluate(()=>window.events))
+ const v=await snap(p)
+ assert.ok(v.paused)
+ assert.equal(v.s.water.held,null)
+ assert.equal(v.s.water.tilting,false)
+ assert.equal(v.s.water.cupLeft,192000)
+ assert.equal(v.trace.filter(e=>e.kind==='pause').length,1)
+ const t=performance.now()
+ await p.waitForTimeout(60050)
+ assert.equal(await advance(p,10),false)
+ const off=performance.now()-t
+ await p.bringToFront();await next.close()
+ await p.keyboard.up('Space');await p.mouse.up()
+ assert.deepEqual(v.s,(await snap(p)).s)
+ await p.click('#resume');await advance(p,5)
+ const a=await snap(p)
+ assert.equal(a.s.water.cupLeft,192000);assert.equal(a.s.water.plots[0].water,64000)
+ assert.equal(a.s.tick,49)
+ assert.deepEqual(p.bootInfo.errors,[])
+ const test={events:await p.evaluate(()=>window.events),ms:off,before:v.s.tick,after:a.s.tick,trace:a.trace,inputs:a.inputs,water:a.s.water,env:p.bootInfo}
+ await shot(p,'cup-continued')
+ save('cup-60.json',test)
+ console.log(test.events,off,v.s.tick,a.s.tick)
+})

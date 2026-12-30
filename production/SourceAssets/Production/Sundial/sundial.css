@@ -1,0 +1,18 @@
+#mealTrail #sundial{
+ display:flex;align-items:center;gap:7px;position:absolute;left:0;bottom:calc(100% + 8px);
+ white-space:nowrap;box-sizing:border-box;padding:4px 6px 5px 9px;overflow:hidden;
+ border:1px solid #68422a;border-radius:10px 21px 21px 10px;color:#fff6d7;
+ background:linear-gradient(#236860,#114540);box-shadow:inset 0 0 0 1px #fff5b394,0 2px #663c26,0 3px 7px #43200e55;
+ font-size:13px;font-variant-numeric:tabular-nums;font-weight:700;text-shadow:0 1px #122725
+}
+#mealTrail #sundial:hover{background:linear-gradient(#318074,#19534a)}
+#mealTrail #sundial b{margin-left:auto;padding:1px 7px;border-radius:16px;background:#ffebbb;color:#6b3723;font-size:12px;text-shadow:none;min-width:26px;text-align:center}
+#mealTrail #sundial span{min-width:5.1em}
+#mealTrail #sundial i{position:absolute;height:3px;left:9px;bottom:2px;right:11px;border-radius:4px;background:#132d2e;overflow:hidden}
+#mealTrail #sundial i:after{content:"";display:block;border-radius:4px;height:100%;background:#ffd16b;transform-origin:left;transform:scaleX(var(--travel,0))}
+#mealTrail #sundial[aria-pressed=true]{background:linear-gradient(#974729,#6c321c)}
+#mealTrail #sundial[aria-pressed=true] b{background:#ffd576;color:#5e2b10}
+#mealTrail #sundial[aria-pressed=true] svg{animation:hourTurn 1.9s cubic-bezier(.5,0,.5,1) infinite}
+@keyframes hourTurn{0%,70%{transform:rotate(0)}100%{transform:rotate(180deg)}}
+@media(prefers-reduced-motion:reduce){#mealTrail #sundial[aria-pressed=true] svg{animation:none}}
+@media(max-width:620px),(max-height:460px){#mealTrail #sundial{font-size:12px;bottom:calc(100% + 6px);gap:4px;padding:3px 5px 4px 6px}#sundial svg{width:18px;height:22px}}

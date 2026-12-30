@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>神明的桌面 ・ 空碟</title>
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 1C10 10 10 10 1 12Q10.5 13 12 23Q13 13 23 12Q13 10 12 1Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="hat" viewBox="0 0 50 50">
+<circle cx="25" cy="25" r="23" stroke-width="1"/><path d="M7 28Q25 35 43 28M14 23C14 14 18 11 24 11Q36 11 35 23M15 19Q25 23 35 19M17 30Q18 38 25 39Q32 38 33 30"/><ellipse cx="25" cy="25" rx="16" ry="3"/></symbol>
+<symbol id="feather" viewBox="0 0 24 24"><path d="M2 22L15 9M6 18c0-8 5-13 16-16-1 4-1 6-3 9l-5 1 3 1c-2 3-5 5-11 5Z"/></symbol>
+<symbol id="roll" viewBox="0 0 24 24"><circle cx="10" cy="12" r="9"/><circle cx="10" cy="12" r="1"/><path d="M10 21h13"/><g fill="currentColor" stroke="none"><circle cx="10" cy="7" r="2.1"/><circle cx="15" cy="12" r="2.1"/><circle cx="10" cy="17" r="2.1"/><circle cx="5" cy="12" r="2.1"/></g></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 7Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 2V20"/></symbol>
+<symbol id="go" viewBox="0 0 24 24"><path d="M3 12h18l-7-7m7 7-7 7"/></symbol>
+</defs></svg>
+<main>
+<header><a href="#home" class="sig"><svg><use href="#hat"/></svg>神明的桌面</a>
+ <nav aria-label="桌边小册"><button data-door="guide"><svg><use href="#feather"/></svg>卡点提示</button>
+ <button data-door="cinema"><svg><use href="#roll"/></svg>看实录</button><button data-door="making"><svg><use href="#book"/></svg>制作手记</button></nav>
+</header>
+<section id="home">
+<div class="photo"><img src="plate.jpg" alt="黄帽子踮起脚，将一只蓝边碟推到你面前"></div>
+<div class="story">
+ <div class="kicker"><svg><use href="#star"/></svg> 第 一 章 <span></span></div>
+ <h1>空碟</h1><div class="en" lang="en">The Empty Plate</div>
+ <p>你放下笔的地方，住着六个小人。<br>今天，黄帽子捧来了一只空碟。</p>
+ <div class="actions"><a class="play" href="Play.html" target="emptyPlate75">走进村庄 <svg><use href="#go"/></svg></a>
+ <button class="learn" data-door="controls">怎么玩</button></div>
+ <div class="note">电脑浏览器 · 鼠标与键盘 · 中文单人</div>
+</div>
+</section>
+<footer><span>桌边来信　<span class="folio">Nº 01</span></span><span class="rule"></span><span>RC75　离线试玩</span></footer>
+</main>
+<dialog id="desk" aria-labelledby="heading">
+<div class="strip"><h2 id="heading" tabindex="-1"></h2><button id="close" aria-label="关闭，回到封面" autofocus>×</button></div>
+<section id="controls" hidden>
+<div class="split">
+<img class="wide" src="village.jpg" alt="条纹杯、台灯、铅笔围着草地上的村庄">
+<div><p>看谁举起了东西，点左上角的祈愿去听一听。回到全桌，试着挪一件日用品。</p>
+<dl><dt>拿起与放下</dt><dd>鼠标左键拖动，或点两次</dd>
+<dt>转动物件</dt><dd>拿在手里按 Q、E，滚轮细调</dd>
+<dt>环顾桌面</dt><dd>右键拖动，滚轮拉近或拉远</dd>
+<dt>换个角度</dt><dd>V 俯瞰，Home 回村</dd>
+<dt>暂时离开</dt><dd>Esc 取消操作或翻开手记</dd></dl>
+<p class="sub">剧情会等你。村民工作时，点「跟着拍」就能走近他们。想慢慢看，在进度条上点「原速看」。</p>
+</div></div>
+</section>
+<section id="guide" hidden>
+<p class="intro">先挑一个卡住的地方。每次只拆一张纸条。</p>
+<div class="tabs" role="group" aria-label="卡在哪一步"></div>
+<div id="hint" aria-live="polite"></div>
+</section>
+<section id="cinema" hidden>
+<div id="before"><img class="wide" src="village.jpg" alt="村庄的白天"><div><h3>跟着第一车粮过河</h3>
+<p>全程实机操作，包含车轮解法和这一条路的结局。<br>只想知道下一步，可以先拆一张纸条。</p>
+<div class="actions"><button class="play" id="show">打开实录</button><button class="learn" data-door="guide">看一条提示</button></div></div></div>
+<div id="player" hidden>
+<video id="film" aria-label="空碟，灯火过桥完整实机操作" controls playsinline preload="none" poster="village.jpg" src="Across.mp4"></video>
+<div class="chapters" aria-label="按进度跳转"></div>
+<div class="toolbar"><span>点击章节可跳转 · <a href="Across.mp4" target="_blank" rel="noopener">单独打开影片</a></span>
+<label>导览字幕 <select id="cc"><option value="zh">中文</option><option value="en">English</option><option value="off">关闭</option></select></label></div>
+</div>
+</section>
+<section id="making" hidden>
+<p class="intro">黄帽子的手得先碰到碟沿，才能让人相信那只碟子真的有分量。</p>
+<div class="studies">
+<figure><img src="Study.png" alt="黄帽子正面设定"><figcaption>01　角色设定</figcaption></figure>
+<figure><img src="Original.png" alt="黄帽子的生成模型"><figcaption>02　Tripo 原件</figcaption></figure>
+<figure><img src="Fit.png" alt="黄帽子调整后"><figcaption>03　Blender 调整</figcaption></figure>
+<figure><img src="Dish.png" alt="黄帽子端碟子的动作"><figcaption>04　试着捧碟</figcaption></figure>
+</div>
+<p>这张桌上有 47 件由 Tripo 生成的模型。黄帽子、双辫子和铅笔都在其中。灯光、脚步和小车由浏览器里的 Three.js 场景实时呈现。</p>
+<div class="links"><a href="Models.csv" download>模型清单</a><a href="Pencil.png" target="_blank" rel="noopener">铅笔调整对照</a><a href="Readme.txt">作品说明</a><a href="three.txt">Three.js 许可</a></div>
+</section>
+</dialog>
+<script src="chapters.js"></script><script src="desk.js"></script>
+</body></html>

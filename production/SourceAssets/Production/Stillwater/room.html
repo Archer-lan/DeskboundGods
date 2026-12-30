@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>绕着书桌走一圈 · 神明的桌面</title>
+<style>
+*{box-sizing:border-box}
+html{background:#0b2223;color:#fff1d3;font:16px/1.7 "Microsoft YaHei",sans-serif}
+body{margin:0;background:radial-gradient(ellipse farthest-side at 20% 7%,#385a4f77,transparent 80%),linear-gradient(165deg,#182c2c,transparent 70%)}
+main{max-width:1180px;width:93%;margin:auto;padding-bottom:26px}
+.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.row{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid #f1cc8536}
+.logo{font:700 19px "STSong","SimSun",serif;letter-spacing:.16em;color:#f9d69b}
+a,button{color:#f5dfbb;font:inherit}a{text-decoration:none}button,.play{background:#071c1b66;cursor:pointer;border-radius:40px;border:1px solid #e0cd9950;min-height:41px;padding:7px 18px;font-size:15px}
+button[aria-pressed=true],.play{background:linear-gradient(140deg,#ffe5ae,#edbc71);border-color:#ffd995;color:#3b2518}
+button:hover,.play:hover{border-color:#ffedba;filter:brightness(1.1)}
+.play{font-weight:700}button:focus-visible,a:focus-visible,#spin:focus-visible{outline:3px solid #ffdd9e;outline-offset:3px}
+h1,h2{font-family:"STSong","SimSun",serif;letter-spacing:.06em;margin:0;line-height:1.34}
+h1{font-size:clamp(29px,3vw,40px)}.bar{padding:24px 0 16px}
+#spin{position:relative;touch-action:pan-y;cursor:grab;user-select:none;background:#342622;outline:1px solid #ecc28861;overflow:hidden;border-radius:16px}
+#spin:active{cursor:grabbing}img{width:100%;height:auto;display:block}
+#stage img{pointer-events:none}
+#compass{position:absolute;bottom:2.4%;right:1.6%;background:#102323de;color:#ffdfa9;font-family:Georgia,serif;border:1px solid #f7c37166;border-radius:26px;padding:3px 16px}
+#spin:focus-visible{outline-offset:2px}
+#stage nav{gap:8px}.bar nav>span{width:1px;background:#e6bb8160;margin:0 7px;height:21px}
+#sides{padding:15px 0 4px}small,p,figcaption{color:#d9c29d;font-size:14px}p{margin:10px 0}figcaption{margin:9px 0 0}
+#sides button{font-size:14px;padding:6px 16px}
+#things{gap:8px;margin:15px 0}#things button{font-size:14px;padding:6px 14px}.compare a{display:block}#views{padding:34px 0;margin-top:22px;border-top:1px solid #f1cc854d}
+.compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:20px}
+figure{margin:0}.compare img{border-radius:10px;aspect-ratio:16/9}
+footer{border-top:1px solid #f1cc854d;padding-top:18px}
+@media(max-width:680px){.logo{font-size:16px}.bar{padding:18px 0 13px}button,.play,#sides button{font-size:14px;padding:5px 12px;min-height:38px}#compass{font-size:12px;padding:1px 10px}#spin{border-radius:10px}.compare{grid-template-columns:minmax(0,1fr)}#views{padding:24px 0}#sides{gap:5px}header{padding:13px 0}#sides button{padding:5px 9px}.bar nav>span{display:none}p,figcaption{font-size:13px}}
+#paws{padding:28px 0 5px;margin-top:25px;border-top:1px solid #f1cc854d}
+#paws video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#112622;cursor:pointer}
+#sides a{margin-left:auto;color:#ffdb92;font-size:14px}
+#paws .compare{margin-top:14px}#paws a{color:#ffd894}
+@media(max-width:680px){#sides a{margin:0 5px}h2{font-size:21px}}
+</style></head><body><main>
+<header class="row"><span class="logo">✦ 神明的桌面　空碟</span>
+<a class="play" href="../../神明的桌面-空碟-RC42.html">进入游戏　↗</a></header>
+<section id="stage">
+<div class="row bar"><h1>绕着书桌走一圈</h1>
+<nav aria-label="切换场景"><button id="sun" aria-pressed="true">白天</button><button id="moon" aria-pressed="false">夜里</button><span></span><a href="#views">书房寻物册　↓</a></nav></div>
+<div id="spin" tabindex="0" role="slider" aria-label="绕桌查看" aria-valuemin="0" aria-valuemax="355" aria-valuenow="0" aria-describedby="help">
+<img id="view" src="orbit/__ID__/day-0.jpg" width="1664" height="936" draggable="false" alt="">
+<span id="compass">0°</span></div>
+<nav id="sides" aria-label="绕桌走一圈"><button data-angle="0" aria-pressed="true">整间书房</button><button data-angle="9">针线篮</button><button data-angle="18">两扇窗</button><button data-angle="28">小镇与茶点</button><button data-angle="36">布兔的座位</button><button data-angle="45">星球仪</button><button data-angle="64">果园窗前</button><a href="#paws">看运镜实录　↓</a></nav>
+<p id="help">左右拖动画面，或用方向键绕桌。切换昼夜时保留当前角度。游戏中按 V 俯瞰，按住鼠标右键旋转。</p>
+</section>
+<section id="paws">
+<div class="row"><h2>从桌面到猫窝</h2><small>22 秒连续实录　·　无声</small></div>
+<p>游戏中按 V 俯瞰，右键拖动绕桌。把鼠标移到橘猫、布兔或茶点上，滚轮向前推，等它来到画面中央再转动。往回滚，就能重新看见整张桌子。</p>
+<video aria-label="书房连续运镜实录" muted playsinline controls preload="metadata" src="film/__ID__/turn.mp4"></video>
+<p><a href="film/__ID__/turn.mp4">单独打开连续实录　↗</a></p>
+<h2 style="margin-top:30px">点一下橘猫</h2>
+<div class="compare">
+<figure><video aria-label="白天的橘猫" preload="metadata" muted playsinline controls src="close/__ID__/day.mp4"></video><figcaption>午后　·　<a href="close/__ID__/day.mp4">打开日景片段</a></figcaption></figure>
+<figure><video aria-label="夜里的橘猫" preload="metadata" muted playsinline controls src="close/__ID__/night.mp4"></video><figcaption>入夜　·　<a href="close/__ID__/night.mp4">打开夜景片段</a></figcaption></figure>
+</div></section>
+<section id="views">
+<div class="row"><h2>书房寻物册</h2><small>选一件物品，看看它藏在哪里。</small></div>
+<p>游戏里按 V 俯瞰，指针在物品上稍停，再向前滚动滚轮。下方两幅实机图可分别打开大图。</p>
+<nav id="things" aria-label="书房物品"></nav>
+<div class="compare">
+<figure><a id="mapLink" target="_blank" rel="noopener"><img id="where" width="1280" height="720" alt=""></a><figcaption>它在这里　·　全览</figcaption></figure>
+<figure><a id="lookLink" target="_blank" rel="noopener"><img id="near" width="1280" height="720" alt=""></a><figcaption id="caption" aria-live="polite"></figcaption></figure>
+</div></section>
+<footer class="row"><small>本机实景　·　每 5° 取一帧　·　未发布</small><a href="../../DeskboundGods-RC42-Web.zip" download>下载 Web 试玩包　↓</a></footer>
+</main><script>
+const el=id=>document.getElementById(id)
+const spin=el('spin'),points=Array.from(el('sides').querySelectorAll('button'))
+let frame=0,dark=false,drag=null
+function show(v){
+ frame=(v%72+72)%72
+ const file=(dark?'night':'day')+'-'+frame+'.jpg'
+ el('view').src='orbit/__ID__/'+file
+ el('compass').textContent=frame*5+'°'
+ spin.setAttribute('aria-valuenow',frame*5)
+ spin.setAttribute('aria-valuetext',(dark?'夜里':'白天')+'，'+frame*5+' 度')
+ el('sun').setAttribute('aria-pressed',!dark)
+ el('moon').setAttribute('aria-pressed',dark)
+ points.forEach(p=>p.setAttribute('aria-pressed',Number(p.dataset.angle)===frame))
+}
+for(const p of points)p.onclick=()=>show(Number(p.dataset.angle))
+el('sun').onclick=()=>{dark=false;show(frame)}
+el('moon').onclick=()=>{dark=true;show(frame)}
+const names={pigment:'颜料瓶',thread:'线轴',parcel:'待寄的包裹',kitten:'橘猫',glass:'望远镜',rabbit:'布兔',tea:'柠檬茶',stars:'星球仪',books:'书上的灯',case:'旅行箱',basket:'毛线篮',roll:'卷图'}
+for(const [key,name]of Object.entries(names)){
+ const b=document.createElement('button')
+ b.textContent=name;b.dataset.pick=key
+ b.onclick=()=>{
+   for(const x of el('things').children)x.setAttribute('aria-pressed',x===b)
+   const file='/__ID__/1280-day-'+key+'.jpg'
+   el('where').src=el('mapLink').href='signs'+file
+   el('near').src=el('lookLink').href='dolly'+file
+   el('where').alt=name+'在全览中的位置';el('near').alt=name+'的近景'
+   el('caption').textContent=name+'　·　滚轮推近'
+ }
+ el('things').append(b)
+}
+el('things').firstElementChild.click()
+spin.onkeydown=e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return
+ const n={ArrowLeft:frame-1,ArrowRight:frame+1,ArrowUp:frame+1,ArrowDown:frame-1,Home:0,End:71,PageUp:frame+18,PageDown:frame-18}
+ if(Object.hasOwn(n,e.key)){e.preventDefault();show(n[e.key])}
+}
+spin.onpointerdown=e=>{
+ if(!e.isPrimary||e.button!==0)return
+ drag={pointer:e.pointerId,x:e.clientX,frame}
+ spin.setPointerCapture(e.pointerId);spin.focus({preventScroll:true})
+}
+spin.onpointermove=e=>{
+ if(drag?.pointer!==e.pointerId)return
+ const n=drag.frame+Math.round(72*(drag.x-e.clientX)/Math.max(440,spin.clientWidth*.95))
+ if((n%72+72)%72!==frame)show(n)
+}
+spin.onpointercancel=spin.onpointerup=spin.onlostpointercapture=e=>{if(e.pointerId===drag?.pointer)drag=null}
+show(frame)
+</script></body></html>

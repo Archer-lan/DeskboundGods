@@ -1,0 +1,65 @@
+/* A fixed footprint matters when the next invitation appears under a still pointer. */
+#attention,#home,#pause,#hint{transition:none}#attention:hover,#pause:hover,#home:hover{filter:none;transform:none;background:#ffdc94;color:#442411;border-color:#785123}#attention:active,#home:active,#pause:active{filter:none;transform:none;background:#efb161}
+#hint b{animation:none}
+#attention{background-color:#fff1d2;border-color:#915532;border-bottom-color:#98552f;padding:2px 14px 2px 4px;gap:7px;min-height:42px}
+#attention svg{width:34px;height:34px;flex:none}
+#attention:hover svg circle:first-child{fill:#143f3b}
+#attention:focus-visible,#home:focus-visible{outline-color:#ffcf68}
+#epilogue{display:grid;place-items:center;justify-content:end;padding:0 5vw 51vh 0;
+ background:radial-gradient(ellipse 59% 81% at 92% 25%,#271414c9 0%,#33190e89 48%,#31180800 91%);
+ text-shadow:0 2px 4px #260e08,0 1px 12px #441a0d}
+#epilogue .closing{width:clamp(320px,33vw,675px);text-align:center;display:flex;flex-direction:column;align-items:center}
+#epilogue .crest{width:clamp(134px,13vw,265px);height:auto;margin:0 auto 1vh;color:#ffd586}
+#epilogue .closing span{border:none;padding:0;margin:0 auto .8vh;font:600 clamp(13px,1.18vw,28px)/1.5 var(--book);letter-spacing:.18em}
+#epilogue .closing strong{font-size:clamp(38px,4.45vw,90px);white-space:nowrap;letter-spacing:.027em}
+#epilogue .closing small{display:flex;align-items:center;gap:12px;margin:1.1vh auto 0;font-weight:600;color:#fff6df;font-size:clamp(17px,1.53vw,30px)}
+#epilogue .closing small:before,#epilogue .closing small:after{content:'';width:5px;height:5px;background:#ffce72;transform:rotate(45deg)}
+@media(max-width:940px){
+ #epilogue{padding-right:1.5vw}
+ #epilogue .closing{width:40vw}
+ #epilogue .closing strong{font-size:4.7vw}
+}
+@media(max-aspect-ratio:1/1){
+ #epilogue{padding:4vh 0 0;place-items:start center;justify-content:center;background:linear-gradient(#2e160fd9 0%,#2e160f94 23%,transparent 48%)}
+ #epilogue .closing{width:95vw}
+ #epilogue .closing strong{font-size:clamp(29px,7vw,54px)}
+}
+@media(max-height:490px){#epilogue .crest{width:110px}#epilogue .closing small{font-size:15px}}
+/* The two sides stay in the same frame. Keep both return and save in reach. */
+#note:has(#card:not([hidden])){width:min(1020px,93vw)}
+#note:has(#card:not([hidden])) .sheet{padding:19px 25px 22px;min-width:0}
+#note:has(#card:not([hidden])) .tag{display:none}
+#note #card .paperHead{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:2px 18px;padding:0 0 13px}
+#note #card h1{margin:0;font-size:25px;line-height:1.35;color:#285f57}
+#note #cardMessage{margin:0;font-size:14px}
+#card .mount{height:clamp(186px,min(61dvh,51vw),570px);display:grid;place-items:center;position:relative}
+#card :is(#print,#reply){display:block;position:absolute;inset:0;margin:auto;max-height:100%;max-width:100%;width:auto;height:auto;box-shadow:0 1px 2px #60412244,0 7px 16px #64341236;transform:none}
+#card :is(#reply,#print)[hidden],#turnCard[hidden]{display:none!important}
+#note #card .postActions{display:flex;gap:14px;justify-content:center;align-items:center;margin:20px 0 0}
+#note #card .postActions button{margin:0;width:auto;min-width:128px;line-height:1.35;padding:11px 18px;letter-spacing:.02em;font-size:15px;min-height:42px}
+#note #card .postActions .quiet{min-width:94px}
+#note #card #turnCard{display:flex;align-items:center;gap:9px;justify-content:center;color:#793919}
+#turnCard svg{width:24px;height:18px}
+#note #card :is(button:active,button:hover){transform:none;filter:none;border-color:#894315}
+#note #card button:hover{outline:2px solid #cc8f39;outline-offset:2px}
+@media(max-height:570px){
+ #note:has(#card:not([hidden])) .sheet{padding:11px 16px 14px}
+ #note #card .paperHead{padding:0 0 7px}
+ #note #card h1{font-size:21px}
+ #note #card .mount{height:min(62dvh,51vw)}
+ #note #card .postActions{margin-top:12px}
+ #note #card .postActions button{min-height:34px;font-size:14px;padding:7px 14px}
+}
+@media(max-width:610px){
+ #note #card .postActions{gap:7px;flex-wrap:wrap}
+ #note #card .postActions button{min-width:0;font-size:14px;padding:8px}
+ #note #card #cardMessage{font-size:13px}
+ #note:has(#card:not([hidden])) .sheet{padding:14px 10px 16px}
+}
+
+
+/* Solid keycaps and dots do not require new rotated raster paths on pickup. */
+#hint b,#hint kbd{border:0;box-shadow:none}
+#hint kbd{background:#75462b;color:#fff4d5;min-width:19px;padding:1px 5px;margin:0;letter-spacing:.015em;border-radius:5px}
+#hint i,#hint span:before{transform:none;border-radius:50%}
+#hint{font-variant-numeric:tabular-nums}

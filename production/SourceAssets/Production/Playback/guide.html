@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空碟 · 祈愿图解</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fef2d4;font:16px/1.7 "Microsoft YaHei UI","PingFang SC",sans-serif;background:radial-gradient(ellipse at 50% 10%,#29574e 0,#102d31 70%);min-height:100vh}
+main{width:min(95%,1460px);padding:clamp(10px,3vh,42px) 0 18px;margin:auto}
+header,nav,.navigator,footer,.route,.list{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.navigator,footer{justify-content:space-between}
+h1,h2{margin:0;font:700 32px/1.32 "STKaiti","KaiTi","Songti SC",serif}
+h1 small{font:600 14px/1.5 "Microsoft Yahei",sans-serif;letter-spacing:.1em;vertical-align:middle;color:#edcc90}
+button{cursor:pointer;font:inherit;font-weight:600;font-size:15px;border-radius:100px;border:1px solid #fff1cb66;color:inherit;background:#153f3a;padding:6px 17px}
+button:hover{filter:brightness(1.17)}
+button[aria-current=true],.go{background:#ffdb91;color:#542b17;border:1px solid #ffebb8;box-shadow:0 2px 0 #9b562b}
+button:focus-visible{outline:3px solid #fd923a;outline-offset:4px}
+.note{display:grid;grid-template-columns:minmax(0,1fr) minmax(325px,29%);background:#fff2d4;color:#482e20;border-radius:22px;padding:9px;margin:18px 0 12px;box-shadow:0 15px 34px #04171852,0 4px #ad7444}
+.photo{margin:0;position:relative;align-self:center;overflow:hidden;border-radius:16px;background:#1c413c}
+img{display:block;width:100%;aspect-ratio:16/9}
+.dot{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:clamp(19px,4vw,47px);aspect-ratio:1;border-radius:50%;border:3px solid #fff1ba;background:#2216030c;box-shadow:0 0 0 2px #522b10,0 0 0 5px #ffd06899,0 1px 15px #64320e}
+.dot b,.list b{display:inline-grid;place-items:center;background:#ac3c21;color:#fff6df;border:2px solid #fff2cf;width:29px;height:29px;border-radius:50%;font:700 16px/1 Georgia,serif}
+.photo.seed .dot{width:9%;height:7%;border-radius:25px;border-width:2px;box-shadow:0 0 0 1px #583718;background:transparent}
+.photo.seed .dot b{top:calc(100% + 4px);left:50%;transform:translateX(-50%)}
+.photo.seed .dot{cursor:pointer}
+.dot b{position:absolute;right:-17px;bottom:-7px;box-shadow:1px 2px 4px #41190299}
+article{display:flex;flex-direction:column;padding:clamp(14px,1.8vw,33px);justify-content:center}
+.eyebrow{letter-spacing:.08em;color:#8a4c26;font-weight:bold;font-size:14px}
+h2{margin:9px 0;color:#204841;font-size:clamp(25px,2.25vw,38px);text-wrap:balance}
+p{margin:.5em 0}#signal{border-top:1px dashed #c5a976;padding-top:12px;color:#305049}
+.list{gap:10px;font-size:14px;font-weight:600}.list span{display:flex;align-items:center;gap:4px}
+.navigator{border-top:1px solid #d1b47d;padding-top:16px;margin-top:16px}
+.navigator button:not(.go){color:#654023;background:transparent;border-color:#c09854}
+.navigator .go{background:#175348;color:#fff3cd;border-color:#08413b;box-shadow:0 2px #372010}
+.list:empty{display:none}
+.route{margin-top:22px;gap:7px}
+.route button{font-size:14px;padding:5px 12px}
+.route button[aria-current=step]{color:#1d4038;background:#ffedc0}
+footer{margin-top:16px;color:#e0cead;font-size:13px}
+footer button{font-weight:400;font-size:13px;padding:4px 14px}
+@media(max-width:1010px){
+ main{max-width:800px}.note{display:block}article{padding:16px}.navigator{margin-top:6px}header{justify-content:center}h1{font-size:27px}
+ .dot{border-width:2px}.dot b{width:22px;height:22px;font-size:13px;right:-15px}
+}
+@media(max-width:520px){main{width:96%}h1 small{font-size:11px}nav{gap:6px}nav button{font-size:14px;padding:5px 11px}article{padding:14px 10px 10px}.note{padding:5px}footer{padding:5px}.dot{box-shadow:0 0 0 1px #6b3511}.navigator button{font-size:14px;padding:7px 11px}h2{font-size:25px}}
+</style></head>
+<body><main>
+<header><h1>空碟　<small>祈愿图解　／　RC75</small></h1><nav aria-label="跳到祈愿"><button data-id="start">一颗种子</button><button data-id="water">带我找水</button><button data-id="wheel">车轮过河</button></nav></header>
+<section class="note">
+<figure class="photo"><img id="picture" alt=""><div id="marks" aria-hidden="true"></div></figure>
+<article>
+<div aria-live="polite"><div class="eyebrow" id="step"></div>
+<h2 id="title"></h2><div id="labels" class="list"></div>
+<p id="action"></p><p id="signal"></p></div>
+<div class="navigator" id="controls"></div>
+</article></section>
+<div id="path" class="route" aria-label="本条路线"></div>
+<footer><span>实机操作截图　·　图解不操作游戏，也不读写进度。含解法，请勿提前给首玩者观看。</span>
+<button id="toggle" aria-pressed="true">隐藏标记</button></footer>
+</main>
+<script>
+const {images,pages,paths}=/*DATA*/
+const by=id=>document.getElementById(id),short={first:'空碟',start:'种子',water:'存水',field:'收麦',wheel:'架桥',light:'照远岸',back:'还灯',wait:'沙漏',letter:'月亮信',plate:'接礼',end:'入座'}
+let key,route
+function show(){
+ key=location.hash.substring(1)
+ if(!Object.hasOwn(pages,key))key='start'
+ route=paths.road.includes(key)&&!paths.farm.includes(key)?'road':'farm'
+ const all=paths[route],i=all.indexOf(key),data=pages[key]
+ by('picture').parentElement.classList.toggle('seed',key==='start');by('picture').src=images[data.pic]
+ by('picture').alt=data.title+'。'+data.pins.map(p=>p[2]).join('，')
+ by('step').textContent=i<2?'村庄的口信　／　起点':(route==='farm'?'麦田':'粮路')+'　／　'+(i-1)+' · '+(all.length-2)
+ by('title').textContent=data.title
+ by('action').textContent=data.do
+ by('signal').textContent=data.check
+ by('marks').replaceChildren();by('labels').replaceChildren()
+ data.pins.forEach(([x,y,label],j)=>{
+   const a=document.createElement('span'),b=document.createElement('b'),c=document.createElement('span')
+   a.className='dot';a.style.left=x/12.8+'%';a.style.top=y/7.2+'%'
+   b.textContent=j+1;a.append(b);c.append(b.cloneNode(true),label)
+   by('marks').append(a);by('labels').append(c)
+ })
+ by('toggle').disabled=!data.pins.length
+ by('toggle').style.visibility=data.pins.length?'visible':'hidden'
+ function button(id,label,go=false){
+    const b=document.createElement('button')
+    b.textContent=label;b.dataset.id=id
+    if(go)b.className='go'
+    if(id===key)b.setAttribute('aria-current','step')
+    return b
+ }
+ const nav=by('controls'),list=by('path')
+ nav.replaceChildren();list.replaceChildren()
+ if(i===1){nav.append(button('water','带我找水 ›',true),button('wheel','一起搭桥 ›',true))}
+ else{
+    if(i>0)nav.append(button(all[i-1],'‹ 上一步'))
+    if(i===all.length-1)nav.append(button(route==='farm'?'wheel':'water','看另一条路 ›',true))
+    else nav.append(button(all[i+1],i===all.length-2?'看结局 ›':'下一步 ›',true))
+ }
+ for(const b of document.querySelectorAll('nav button')){
+    b.setAttribute('aria-current',String(b.dataset.id===(i<2?'start':route==='farm'?'water':'wheel')))
+ }
+ for(const id of i<2?all.slice(0,2):all)list.append(button(id,short[id.replace(/^(farm|road)/,'')]))
+}
+addEventListener('click',e=>{
+ if(key==='start'&&e.target.closest('.photo')){
+   const r=by('picture').getBoundingClientRect(),x=1280*(e.clientX-r.left)/r.width,y=720*(e.clientY-r.top)/r.height
+   if(y>=67&&y<=215&&x>=538&&x<=794){location.hash=x<665?'water':'wheel';return}
+ }
+ const id=e.target.closest('button[data-id]')?.dataset.id
+ if(id&&id!==key)location.hash=id
+})
+by('toggle').onclick=e=>{
+ by('marks').hidden=!by('marks').hidden
+ e.currentTarget.setAttribute('aria-pressed',String(!by('marks').hidden))
+ e.currentTarget.textContent=by('marks').hidden?'显示标记':'隐藏标记'
+}
+addEventListener('hashchange',()=>{show();window.scrollTo(0,0)})
+show()
+</script></body></html>

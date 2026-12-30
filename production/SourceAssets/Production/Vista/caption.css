@@ -1,0 +1,5 @@
+/* Leave a strip of wood under the pencil, even on a short desktop. */
+@media (min-aspect-ratio: 5/4) and (max-height: 680px) {
+  #chapterNote { bottom: clamp(7px, 2.25vh, 15px); padding-block: 7px; font-size: clamp(16px,2.7vh,18px); }
+  #chapterNote::before, #chapterNote::after { margin-inline: 10px; }
+}

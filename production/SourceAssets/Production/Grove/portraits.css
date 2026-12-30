@@ -1,0 +1,34 @@
+#leaf .cameo{position:relative;flex:none}
+#leaf .cameo svg{display:block;width:100%;height:auto}
+#leaf #miniScene{display:none;position:absolute;inset:0;pointer-events:none}
+#leaf.previewPerson #miniScene{display:block}
+#leaf.previewPerson .cameo>svg{visibility:hidden}
+#leaf .entryText{position:relative;width:100%;display:flex;flex-direction:column;align-items:center}
+#leaf .entryText #inspect{align-self:center}
+#leaf .workText{display:none;position:absolute;inset:0;pointer-events:none}
+#leaf.previewPerson .entryText>:is(#moment,#diary,#inspect){visibility:hidden}
+#leaf.previewPerson .workText{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:9px}
+#whoNow{font:700 clamp(18px,1.7vw,24px)/1.3 var(--book);letter-spacing:.03em;text-wrap:balance}
+#voiceNow{font:500 16px/1.55 var(--book);color:#75472c;margin-top:8px;max-width:17em;text-wrap:balance}
+#leaf #people button[data-open]{outline:2px solid #9d522e;outline-offset:2px;box-shadow:0 2px 5px #84581d42;transform:none}
+#leaf #people button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#leaf #people button{transition:transform .16s ease-out}
+#leaf .portraitHint{letter-spacing:.02em}
+@media(max-height:600px),(max-width:870px){
+ #whoNow{font-size:17px}
+ #voiceNow{font-size:14px;margin-top:4px}
+ #leaf #people{gap:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ #leaf #people button{transition:none;transform:none!important}
+}
+
+#leaf #whereNow{display:flex;align-items:center;gap:7px;margin:0 0 7px;color:#16665d;font:600 13px/1.45 var(--book);letter-spacing:.12em}
+#whereNow:before,#whereNow:after{content:"";display:block;width:29px;height:7px;background:linear-gradient(#ae7633,#ae7633) center / 100% 1px no-repeat,radial-gradient(closest-side,#ae7633 93%,transparent) right center/6px 6px no-repeat}
+#whereNow:after{transform:scaleX(-1)}
+#voiceNow:before{content:"「";color:#ad6a38}
+#voiceNow:after{content:"」";color:#ad6a38}
+#leaf.previewPerson .workText{padding:2px 0 0}
+@media(max-height:600px),(max-width:870px){#leaf #whereNow{font-size:12px;margin-bottom:4px}#voiceNow{line-height:1.4}}
+@keyframes liftPaper{0%{transform:translateY(3px) scale(.977);opacity:.72}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){body:not(.still) #miniScene svg{animation:liftPaper .21s ease-out both}}

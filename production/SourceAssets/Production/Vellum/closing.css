@@ -1,0 +1,2 @@
+/* The closed epilogue uses display:none and allocates no layer during play. */
+#epilogue:not([hidden]){will-change:opacity}

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空碟 · 一帧有多久</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#fffcf1,#f6eedb 80%);color:#3f3228;font:15px/1.55 "Microsoft Yahei UI",system-ui,sans-serif}main{max-width:1140px;padding:24px 32px;margin:auto}
+h1,h2,h3,p{margin:0 0 .6rem}h1,h2,h3{font-family:"STSong","SimSun",serif}h1{font-size:clamp(32px,4.3vw,52px);letter-spacing:.055em;color:#184840;line-height:1.3}h2{font-size:24px;margin-top:19px}h3{font-size:20px;color:#184840}
+a{color:#0a625e;text-decoration-thickness:1px;text-underline-offset:4px}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{font-size:14px;border-bottom:1px solid #bfad8e;margin:0 0 19px;padding-bottom:12px}
+header b{display:flex;gap:9px;align-items:center;letter-spacing:.15em}header b:before{content:"";width:20px;height:14px;border:3px double #256667;box-shadow:0 2px 0 #da9e55;border-radius:50%;transform:rotate(-8deg)}
+header div,.tabs{display:flex;gap:16px;flex-wrap:wrap}.tabs{gap:6px}
+button,select{font:inherit;font-weight:600;color:#52412a;border:1px solid #ceb796;background:#fffcf2;border-radius:9px;padding:8px 16px;cursor:pointer}
+button[aria-pressed=true]{background:#174c48;border-color:#174c48;color:white}button:hover,select:hover{box-shadow:0 0 0 2px #dca65c}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #b46a1c;outline-offset:2px}
+p,small{color:#665740}small{font-size:13px}nav{margin:16px 0}
+article{padding:18px;background:#fffdf7;border:1px solid #dfd1b5;border-radius:16px;box-shadow:0 4px 17px #6755270c}
+.top{display:grid;grid-template-columns:48% 1fr;gap:24px;align-items:start}
+figure{margin:0}figure img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+figcaption{font-size:13px;margin-top:8px;display:flex;justify-content:space-between;flex-wrap:wrap}
+.metric{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.metric span{display:block;color:#624326;font-size:13px}.metric b{color:#144f4b;font:600 clamp(21px,2.5vw,32px)/1.3 "Segoe UI",system-ui;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;width:100%}th,td{padding:5px 4px;text-align:right;border-bottom:1px solid #eadfcf}th:first-child,td:first-child{text-align:left}th{font-weight:500;color:#755935}
+.ok,.warn{color:#196057;border:1px solid #b4d7cb;background:#eaf4ed;padding:4px 10px;border-radius:18px;display:inline-block;font-size:13px}.warn{color:#8d341a;border-color:#e7ba91;background:#fff0d9}
+#trace{width:100%;display:block;height:148px;cursor:crosshair;touch-action:pan-y}#trace:focus-visible{outline:2px solid #ba782b}
+#detail{font-variant-numeric:tabular-nums;display:block;background:#f6f0e4;color:#403427;padding:9px 13px;border-radius:8px;margin:6px 0 10px;min-height:42px}
+#host{margin:7px 0 17px}.hot{color:#a84818;font-weight:700}
+.meta{font-size:13px}.foot{margin:22px 0 5px;border-top:1px solid #c6ae8a;padding-top:14px}
+.overflow{overflow:auto}#loading table{min-width:560px}#loading th,#loading td{padding:7px}
+@media(max-width:820px){main{padding:16px}.top{grid-template-columns:1fr;gap:13px}.tabs button,button,select{font-size:14px;padding:8px 12px}header{gap:11px}article{padding:12px}}
+@media(max-width:450px){main{padding:10px}header{font-size:13px}h2{font-size:21px}.metric span{font-size:12px}th,td{font-size:12px;padding:5px 2px}article{padding:9px}#detail{font-size:13px}.tabs button,button,select{font-size:13px;padding:7px 9px}}
+</style></head>
+<body><main>
+<header><b>神明的桌面 · 空碟</b><div><a href="../../../神明的桌面-空碟-RC70.html">试玩 RC70</a><a href="report.json">核验记录</a><a href="../../Supperbell/checkpoints.html">玩法图解</a></div></header>
+<div class="row"><h1>一帧有多久</h1><div class="tabs" id="adapters" aria-label="选择设备"><button data-gpu="apu">核显 · 720p 轻量</button><button data-gpu="rtx">独显 · 1080p 精细</button></div></div>
+<p id="host"></p>
+<nav><div class="tabs" id="modes" aria-label="选择场景"></div><label>记录　<select id="sample"><option value="0">第 1 段</option><option value="1">第 2 段</option><option value="2">第 3 段</option></select></label></nav>
+<article>
+<div class="top">
+<figure><a id="large"><img id="still" alt="本段游戏结束时的原始画面"></a><figcaption><span id="lens"></span><a id="raw">打开原始数据</a></figcaption></figure>
+<div><div class="row"><h3 id="scene"></h3><span id="verdict"></span></div>
+<div class="metric"><div><span>间隔中位数</span><b id="median"></b></div><div><span>间隔 P95</span><b id="tail"></b></div><div><span>最长间隔</span><b id="peak"></b></div></div>
+<p id="limits" class="meta"></p>
+<table><thead><tr><th>本段输入</th><th>次数</th><th>中位数</th><th>P95</th><th>最慢</th></tr></thead><tbody id="inputs"></tbody></table>
+</div></div>
+<div class="row"><h2>绘制间隔 <small>毫秒</small></h2><button id="worst">查看最慢一帧</button></div>
+<canvas id="trace" tabindex="0" role="img" aria-label="相邻绘制间隔，左右键逐帧移动，上下键查看前后最慢的帧"></canvas>
+<output id="detail"></output>
+<small>移到图上查看时间。左右键逐帧，上下键按间隔长短选择。每个像素保留该位置最慢的一帧，虚线标出 P95 目标，金点标出操作。P95 表示 95% 的样本不超过这个时长。输入从浏览器收到操作事件的时间戳算到游戏提交首帧。</small>
+</article>
+<h2>三段放在一起看</h2>
+<article><p id="intro"></p>
+<div class="overflow"><table><thead><tr><th>画面</th><th>间隔 P95</th><th>最慢</th><th>超过 50 ms</th><th>超过 100 ms</th></tr></thead><tbody id="totals"></tbody></table></div>
+<p class="meta" id="note"></p></article>
+<h2>打开网页后，多久能拿到饼干</h2>
+<article id="loading"><p>核显 · 1280 × 720 · 默认精细模式 · 本地 HTTP 限速，未计入比赛平台。每次选择「直接看全桌」，拖过 6 像素并核对物件跟手的第一帧。下表以秒为单位。</p>
+<div class="overflow"><table><thead><tr><th>网络及缓存</th><th>首屏最慢</th><th>拖起中位数</th><th>拖起最慢</th><th>目标</th><th>达标次数</th></tr></thead><tbody id="startup"></tbody></table></div>
+<p id="loader"></p></article>
+<div class="foot"><p id="bounds"></p><small>两块实际显卡共用一台主机。帧间隔从有游戏绘制的浏览器回调时间戳计算，不含显示器扫描输出。拍照入册另记图片处理用时。存档只测序列化和写入，规则计算、模拟步舍弃与完整存档准备需另行采集。真人首玩、指定笔记本、真实托管仍待核验。</small></div>
+</main>
+<script id="evidence" type="application/json">__RC70__</script>
+<script>'use strict'
+const $=id=>document.getElementById(id), report=JSON.parse($('evidence').textContent)
+const scenes={hands:'转桌与抓放',water:'倾杯浇水',service:'夜宴上菜',cart:'跟拍粮车',supper:'接礼与入座'}
+const kinds={spin:'旋转桌面',cup:'抓杯子',pencil:'拿铅笔',biscuit:'拿饼干',release:'松手停水',cancel:'取消',ring:'摇铃切换',plate:'查看餐盘',photo:'按快门',orbit:'移动取景框',follow:'进入跟拍',confirmed:'相片入册',indicated:'快门状态出现'}
+const notes={hands:'在全桌来回旋转，抓起饼干、铅笔和杯子，转动铅笔并取消。',water:'将杯子倾向蓝瓶盖，松开空格，检查下一次绘制时是否停止出水。',cart:'跟着红头巾过桥，每段拍七次并移动取景框。快门反馈与相片入册分开统计。',service:'摇铃和点餐盘各七次。检查每次切换后的速度与餐位，第七份摆好后等玩家接礼。',supper:'点蓝边小碟，等镜头回到空座，确认只接了一次礼物。'}
+let gpu='apu',mode='service',turn=0,focus=-1,rank=[],current,bins=[],times=[],threshold=0
+const table=(name,data)=>{$(name).replaceChildren(...data.map(row=>{
+ const tr=document.createElement('tr')
+ for(const value of row){const td=document.createElement('td');td.textContent=value;tr.appendChild(td)}
+ return tr
+}))}
+const fmt=v=>v.toFixed(1)
+const sec=v=>(v/1000).toFixed(2)
+const fill=(id,s)=>{$(id).textContent=s}
+const choose=()=>{
+ document.querySelectorAll('[data-gpu]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.gpu===gpu)))
+ document.querySelectorAll('[data-scene]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scene===mode)))
+ const h=report.hardware[gpu],scene=report.runs[gpu+'-'+mode]
+ current=scene.series[turn]
+ const [avg,limit,input]=scene.limits
+ threshold=limit
+ fill('host', (gpu==='apu'?'AMD Radeon 核显':'NVIDIA RTX 5070')+'　·　'+h.device.resolution.join(' × ')+'　·　Chrome '+h.browser+'　·　'+h.cpu)
+ fill('scene',scenes[mode])
+ fill('lens','第 '+(turn+1)+' 段结束画面　'+current.seconds.toFixed(1)+' 秒')
+ $('large').href=current.shot;$('still').src=current.shot;$('still').alt=scenes[mode]+'第 '+(turn+1)+' 段结束画面'
+ $('raw').href=current.path
+ const g=current.raf,watch=g.over50>0||current.cpuEnd.over50>0
+ $('verdict').className=watch||!current.meetsFrameTime?'warn':'ok'
+ fill('verdict',!current.meetsFrameTime?'帧间隔超出目标':watch?'有长帧需复查':'间隔达到目标')
+ fill('median',fmt(g.median));fill('peak',fmt(g.maximum));fill('tail',fmt(g.p95))
+ fill('limits','单位为毫秒。间隔中位目标 '+avg+'，P95 目标 '+limit+'。')
+ const actions=Object.entries(current.inputs).map(([k,v])=>[kinds[k]||k,v.n,fmt(v.median),fmt(v.p95),fmt(v.maximum)])
+ $('inputs').parentElement.hidden=!actions.length
+ table('inputs',actions)
+ table('totals',Object.entries(scenes).map(([id,n])=>{
+  const r=report.runs[gpu+'-'+id].raf
+  return [n,fmt(r.p95),fmt(r.maximum),r.over50,r.over100]
+ }))
+ fill('intro',notes[mode]+'三段共观察 '+scene.raf.n+' 个帧间隔。下表按当前显卡汇总全部场景。')
+ const a=scene.inputs
+ const timing=mode==='hands'||mode==='water'?'抓取和停水以 P95 不超过 '+input+' 毫秒为目标。':''
+ const best=Object.entries(a).map(([k,v])=>kinds[k]+' '+fmt(v.p95))
+ fill('note',(best.length?'本场景合并输入 P95（毫秒）　'+best.join('，')+'。':'这段只记录镜头与入座结果。')+timing+' 以回调结束时刻复核，最长间隔为 '+fmt(scene.cpuEnd.maximum)+' 毫秒。')
+ times=current.timeline
+ rank=times.map((p,i)=>i).sort((a,b)=>times[b][1]-times[a][1])
+ focus=rank[0]
+ paint()
+}
+const canvas=$('trace')
+function paint(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,dp=Math.min(2,devicePixelRatio||1)
+ if(!w||!times.length)return
+ canvas.width=Math.round(w*dp);canvas.height=Math.round(h*dp)
+ const c=canvas.getContext('2d')
+ c.scale(dp,dp)
+ const left=34,right=w-12,bottom=h-22,top=18,range=right-left
+ const x=t=>left+t/current.duration*range,yMax=Math.ceil(Math.max(threshold*1.3,times[rank[0]][1])/10)*10,y=v=>bottom-v/yMax*(bottom-top)
+ c.fillStyle='#f5f3ea';c.fillRect(left,top,range,bottom-top)
+ c.fillStyle='#74664e';c.font='12px system-ui';c.textAlign='right'
+ for(const v of [yMax,threshold,0]){
+   c.fillText(v,left-6,y(v)+4)
+   c.beginPath();c.moveTo(left,y(v));c.lineTo(right,y(v));c.strokeStyle=v===threshold?'#b14e26':'#ddd7c9';c.setLineDash(v===threshold?[4,4]:[]);c.stroke()
+ }
+ c.setLineDash([]);c.textAlign='center'
+ for(let n=0;n*1000<current.duration;n+=w<500?10:5)c.fillText(n+'s',x(n*1000),bottom+16)
+ bins=[]
+ for(let i=0;i<times.length;i++){
+   const col=Math.floor(x(times[i][0]))
+   if(bins[col]==null||times[bins[col]][1]<times[i][1])bins[col]=i
+ }
+ bins.forEach((at,col)=>{
+   const v=times[at][1];c.fillStyle=v>50?'#af371e':v>threshold?'#cf8d3d':'#378476'
+   c.fillRect(col,y(v),1,bottom-y(v))
+ })
+ c.fillStyle='#ba7727'
+ current.events.forEach(e=>{c.beginPath();c.arc(x(e[0]),top-7,2.2,0,Math.PI*2);c.fill()})
+ const [t,v,done]=times[focus],pos=x(t)
+ c.strokeStyle='#233832';c.beginPath();c.moveTo(pos,top-1);c.lineTo(pos,bottom);c.stroke()
+ c.fillStyle='#174c48';c.beginPath();c.arc(pos,y(v),3,0,Math.PI*2);c.fill()
+ const near=current.events.filter(ev=>ev[0]>=t-55&&ev[0]<=t+v+55)
+ fill('detail','第 '+sec(t)+' 秒　帧间隔 '+fmt(v)+' ms　回调结束间隔 '+fmt(done)+' ms'+(near.length?'　附近操作　'+near.map(e=>kinds[e[1]]+' '+fmt(e[2])+' ms').join('，'):''))
+}
+canvas.addEventListener('pointermove',e=>{const i=bins[Math.floor(e.clientX-canvas.getBoundingClientRect().left)];if(i!=null&&i!==focus){focus=i;paint()}})
+canvas.addEventListener('keydown',e=>{
+ const k=e.key
+ if(!k.startsWith('Arrow'))return
+ e.preventDefault()
+ if(k==='ArrowRight'||k==='ArrowLeft')focus=Math.max(0,Math.min(times.length-1,focus+(k==='ArrowRight'?1:-1)))
+ else focus=rank[Math.max(0,Math.min(rank.length-1,rank.indexOf(focus)+(k==='ArrowUp'?-1:1)))]
+ paint()
+})
+$('worst').onclick=()=>{focus=rank[0];paint();canvas.focus({preventScroll:true})}
+$('sample').onchange=e=>{turn=Number(e.currentTarget.value);choose()}
+for(const [id,n] of Object.entries(scenes)){
+ const b=document.createElement('button');b.textContent=n;b.dataset.scene=id;b.onclick=()=>{mode=id;choose()};$('modes').append(b)
+}
+document.querySelectorAll('[data-gpu]').forEach(b=>b.onclick=()=>{gpu=b.dataset.gpu;choose()})
+const delivery=report.load[0]
+table('startup',delivery.timings.map(e=>[e.mbit+' Mbit/s · '+(e.warm?'命中缓存':'冷启动'),sec(e.feedback.maximum),sec(e.action.median),sec(e.action.maximum),sec(e.goal),e.passed+'/5']))
+fill('loader','10 次同页重新开局，最慢 '+delivery.reset.maximum+' 毫秒。首次拖动的输入延迟 P95 为 '+delivery.input.p95+' 毫秒。')
+fill('bounds','RC70 · '+report.build.slice(0,12)+'　HTML '+(report.gameBytes/1048576).toFixed(2)+' MiB　Web ZIP '+(report.zipBytes/1048576).toFixed(2)+' MiB　'+report.files+' 个文件')
+choose()
+addEventListener('resize',paint)
+</script></body></html>

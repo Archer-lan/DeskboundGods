@@ -1,0 +1,22 @@
+#dinnerBell{position:absolute;left:max(18px,2vw);bottom:max(18px,3vh);display:grid;align-items:center;grid-template-columns:37px auto;grid-template-rows:22px 11px;column-gap:6px;min-height:46px;padding:6px 15px 6px 8px;border-radius:26px;cursor:pointer;pointer-events:auto;touch-action:manipulation;background:linear-gradient(#fffae0,#ffe5bb);border:1px solid #eabc78;box-shadow:0 3px 0 #975234,0 5px 13px #511e165e,inset 0 0 0 2px #fff3db;color:#6d381d;letter-spacing:.07em;font:700 clamp(14px,1.85vh,18px)/1 "Microsoft Yahei UI","Microsoft Yahei",system-ui,sans-serif}
+#dinnerBell svg{display:block;grid-row:1/3;width:37px;height:37px;transform-origin:50% 20%;transform:rotate(-12deg)}
+#dinnerBell b{display:flex;align-items:center;justify-content:space-between;gap:3px}
+#dinnerBell b i{box-sizing:border-box;display:block;width:7px;height:7px;box-shadow:inset 0 1px 1px #8c491454;background:#cd965754;border:1px solid #b37540;border-radius:50%}
+#dinnerBell b i.ready{background:#f5a11a;box-shadow:inset 0 1px 1px #fffda0,0 0 4px #ffbd27;border-color:#c96619}
+#dinnerBell b i:last-child{border-color:#387887;transform:rotate(45deg);border-radius:2px;background:#69b6c94f}
+#dinnerBell:hover{filter:brightness(1.06)}
+#dinnerBell:active{transform:translateY(2px);box-shadow:0 1px 0 #975234}
+#dinnerBell:focus-visible{outline:3px solid #ffe585;outline-offset:3px}
+#dinnerBell[aria-pressed=true]{color:#fff5d8;background:linear-gradient(#216465,#123d40);box-shadow:0 3px 0 #6c3724,0 4px 15px #46291666,inset 0 0 0 2px #236465}
+#dinnerBell[aria-pressed=true] b i:not(.ready){border-color:#f9deb25e;background:#092733}
+#dinnerBell[aria-pressed=true] b i:last-child{border-color:#79d6e1}
+#dinnerBell[aria-pressed=true] svg{animation:ringTwice 1.65s ease-in-out infinite}
+@keyframes ringTwice{0%,41%,100%{transform:rotate(-9deg)}11%,29%{transform:rotate(19deg)}20%{transform:rotate(-16deg)}}
+#moonTable .traySpark{position:absolute;pointer-events:none;width:clamp(46px,8vw,112px);height:clamp(30px,5.4vw,84px);filter:drop-shadow(0 0 4px #ffae2b);will-change:transform,opacity}
+#moonTable .traySpark i{position:absolute;left:4%;top:32%;width:15%;height:38%;background:#fff5b8;clip-path:polygon(50% 0%,63% 36%,100% 50%,63% 63%,50% 100%,37% 63%,0% 50%,37% 36%)}
+#moonTable .traySpark i:nth-child(2){left:55%;top:-8%;width:19%;height:42%}
+#moonTable .traySpark i:nth-child(3){left:89%;top:51%;width:10%;height:23%}
+@media(max-width:890px),(max-height:485px){#dinnerBell{bottom:auto;top:13px;left:73px;min-height:41px;padding:3px 12px 3px 5px;column-gap:3px;font-size:13px;grid-template-columns:31px auto}#dinnerBell svg{width:31px;height:31px}}
+@media(prefers-reduced-motion:reduce){#dinnerBell[aria-pressed=true] svg{animation:none;transform:rotate(10deg)}}
+#dinnerBell:disabled{cursor:default;opacity:1;filter:none;box-shadow:0 2px 6px #481e1644;background:linear-gradient(#fff6ce,#ffe3a5)}
+#dinnerBell b i.ready:last-child{background:#63dbe6;box-shadow:inset 0 1px 1px #efffff,0 0 5px #53b3ce}

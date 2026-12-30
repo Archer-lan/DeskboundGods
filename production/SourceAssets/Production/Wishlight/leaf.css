@@ -1,0 +1,33 @@
+#attention[data-folio=quiet]{
+ background:linear-gradient(#2c6962,#1b4843);border:1px solid #ffe4a8;
+ border-bottom:3px solid #ad793c;color:#ffebbd;padding:2px 12px 2px 3px;gap:6px
+}
+#attention[data-folio=quiet] b{color:#f4ce87;font-size:17px}
+#attention[data-folio=quiet]:is(:focus-visible,:hover){background:#133f3e;color:#fff5de}
+#attention[data-folio=quiet] svg circle:first-child{fill:#173f3c;stroke:#dfae5c}
+#wishStory{
+ --sky-top:#65b6bf;--sky-base:#ffdf92;--hill:#abc163;--meadow:#698a46;
+ position:fixed;z-index:20;pointer-events:auto;isolation:isolate;display:block;white-space:normal;
+ cursor:pointer;filter:none;transform:none;transition:none;
+ width:min(238px,100vw - 22px);padding:8px 8px 11px;text-align:center;
+ border:1px solid #fff0ba;border-radius:15px 15px 22px 22px;
+ background:linear-gradient(160deg,#fff9dc,#ffebbd 64%,#ffe0a5);color:#54331f;
+ box-shadow:0 0 0 2px #996433,0 5px 0 1px #603820aa,0 11px 22px #240f0757;
+ font:normal 14px/1.58 'Microsoft YaHei',sans-serif
+}
+#wishStory.dusk{--sky-top:#143655;--sky-base:#6e8ca0;--hill:#526855;--meadow:#335649}
+#wishStory:before{content:'';position:absolute;inset:-11px 0 100%}
+#wishStory.above:before{inset:100% 0 -11px}
+#wishStory>*{display:block}
+#wishStory .sky{overflow:hidden;border-radius:9px 9px 38% 38%/9px 9px 12px 12px;background:#1e5149}
+#wishStory svg{width:100%;display:block}
+#wishStory strong{font:700 18px/1.4 'STSong','SimSun',serif;margin:11px 0 0;letter-spacing:.07em}
+#wishStory strong:before,#wishStory strong:after{content:'✦';font-size:11px;color:#be7035;margin:0 10px;vertical-align:2px}
+#wishStory .say{margin:5px 9px 9px;white-space:pre-line;text-wrap:balance}
+#wishStory .hear{padding:5px 0;border-radius:18px;background:#245951;margin:0 20px;font-weight:700;color:#fff3cd}
+#wishStory:hover .hear{background:#153b36}
+@media(prefers-reduced-motion:no-preference){
+ #wishStory:not([hidden]){animation:unfoldWish .18s ease-out}
+ @keyframes unfoldWish{from{opacity:0;transform:translateY(-4px)}}
+}
+@media(max-height:355px){#wishStory .sky{display:none}#wishStory strong{margin:3px 0 0}}

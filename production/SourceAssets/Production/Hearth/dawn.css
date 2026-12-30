@@ -1,0 +1,25 @@
+/* The blue rim and letterforms are cheap enough for the first paint. The
+   landscape appears once the village is being assembled, not on a timer. */
+#boot:not([data-phase]):has(.daybreak){background:#1b4c4e}
+#boot:not([data-phase]) .cameo{display:none}
+#boot:not([data-phase]) .ribbon i{box-shadow:none}
+#boot:not([data-phase]) .ribbon:before,#boot:not([data-phase]) .ribbon:after{background:#d9ad71}
+#boot .daybreak .pip{fill:#eeb561}
+#boot[data-phase] .sprout{display:none}
+
+#boot .daybreak .window{fill:#a96337}
+#boot:is([data-phase=home],[data-phase=lamp]) .window{fill:#fff7ab}
+#boot .daybreak .shine{display:none}
+#boot:is([data-phase=home],[data-phase=lamp]) .shine{display:block}
+@media(prefers-reduced-motion:no-preference){
+  
+  #boot[data-phase] .daybreak .cameo{animation:openLand .48s cubic-bezier(.2,.8,.32,1) both}
+  #boot:not([data-phase]) .gleam{animation:none}
+  #boot:is([data-phase=home],[data-phase=lamp]) .daybreak .shine{animation:glowHome .45s ease-out both}
+  @keyframes openLand{from{opacity:.12;transform:translateY(4%)}to{opacity:1;transform:translateY(0)}}
+  @keyframes glowHome{from{opacity:.05}to{opacity:1}}
+}
+
+#hint[data-crumb]{width:218px;height:40px;contain:layout style;justify-content:flex-start}
+#hint[data-crumb] span{margin-left:auto}
+@media(max-width:840px),(max-height:500px){#hint[data-crumb]{width:186px;height:35px}}

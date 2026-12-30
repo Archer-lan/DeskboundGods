@@ -1,0 +1,36 @@
+{
+  "id": "PR05",
+  "source": "PR05-fit.blend",
+  "sha256": "f70f2eebd8b9c2944ae4b09f78a105b9e46cb2e95fc94675147ac76ad1533604",
+  "script": "a70e1b1bf1fcc6b944dae29eceeed063b7cf63b8110565fd31d9a9a555452723",
+  "process": "Retain ribbed body. Recess from 0.088 H to the overflow lip.",
+  "sizeWDH": [
+    2.2200000286102295,
+    2.2200000286102295,
+    0.4899999797344208
+  ],
+  "bounds": [
+    [
+      -1.1100000143051147,
+      -1.1100000143051147,
+      0.0
+    ],
+    [
+      1.1100000143051147,
+      1.1100000143051147,
+      0.4899999797344208
+    ]
+  ],
+  "centreRay": [
+    0.088,
+    0.088,
+    0.088,
+    0.088
+  ],
+  "glb": {
+    "file": "PR05-play.glb",
+    "sha256": "ba1ad1e9a4d367dbeb8024d3263fb8f4e83cf37ded295c55815678b7f664efb6",
+    "bytes": 375560,
+    "triangles": 9870
+  }
+}

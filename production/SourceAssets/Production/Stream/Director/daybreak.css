@@ -1,0 +1,25 @@
+#boot:has(.daybreak){
+ padding:0;
+ background:radial-gradient(ellipse at 50% 35%,#517975 0%,#28605e 31%,#164548 66%,#112e33 100%);
+}
+#boot .daybreak{
+ --sky-top:#f8ab61;--sky-base:#ffedac;--hill:#93ae68;--meadow:#619761;
+ padding:0;max-width:none;width:min(78vw,57vh,454px);
+}
+#boot .daybreak svg{display:block;position:relative;width:100%;height:auto}
+#boot .daybreak path:last-child{animation:none}
+#boot .miniature{width:88%;position:relative}
+#boot .daybreak .cameo{position:absolute;width:73%;top:11.8%;left:13.5%}
+#boot .nocturnal{display:none}
+#boot .daybreak h1{width:100%;margin:3% 0 0}
+#boot .ribbon{display:flex;align-items:center;gap:9px;margin-top:8%;width:65%;justify-content:center}
+#boot .ribbon:before,#boot .ribbon:after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#e6b970)}
+#boot .ribbon:after{transform:rotate(180deg)}
+#boot .ribbon i{display:block;transform:rotate(45deg);width:7px;height:7px;border:1px solid #edc986}
+#boot .ribbon i:first-child,#boot[data-phase] i:nth-child(2),#boot[data-phase="lamp"] i:last-child{background:#ffda85;box-shadow:0 0 9px #ffe29c91}
+#boot .daybreak p{margin:4% 0 0;padding-left:.26em;letter-spacing:.26em;color:#ffebc4;opacity:1;font:500 clamp(13px,2.1vh,17px)/1.55 var(--round)}
+@media(prefers-reduced-motion:no-preference){
+ #boot .gleam{animation:twinkle 1.55s ease-in-out alternate infinite}
+ #boot .ribbon i{transition:background .3s,box-shadow .3s}
+ @keyframes twinkle{to{opacity:.41;transform:translateY(3px)}}
+}

@@ -4,6 +4,8 @@
 
 ## 先选入口
 
+修改完整制作版请先看[构建说明](../production/README.md)。`npm run dev:game` 打开 /play.html，`npm run build:game` 重新打包，`npm run test:game` 做流程回归。下文讲解的是此前的程序化书房版和村庄原型。
+
 希望修改书房版时，从 [index.html](../index.html) 和 [src/study/index.js](../src/study/index.js) 开始。想用更小的例子研究水流、寻路或人物动作时，可以单独打开 [village.html](../village.html)，从 [src/main.ts](../src/main.ts) 跟进去。
 
 两个入口使用相同的时钟与调度顺序，各自提供具体规则。改动 [src/sim/farm.ts](../src/sim/farm.ts) 只会影响村庄原型。改动 [src/sim/schedule.ts](../src/sim/schedule.ts) 则需要同时验证两个入口。

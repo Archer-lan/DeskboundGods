@@ -1,0 +1,6 @@
+/* A small map tab next to the normal table controls. */
+#atlas{position:fixed;top:clamp(13px,2.9vh,32px);right:clamp(13px,1.7vw,34px);z-index:6;display:flex;align-items:center;gap:6px;border-radius:24px;border:1px solid #784825;background:linear-gradient(156deg,#fffee0,#ffe8b9 72%,#e8bb7b);color:#71422a;padding:8px 13px;font:700 14px/1.2 "KaiTi","Microsoft Yahei",serif;box-shadow:var(--coin);cursor:pointer;pointer-events:auto}
+#atlas svg{color:#206961}
+#atlas[hidden],body:has(#cover:not([hidden])) #atlas{display:none}
+#atlas:is(:hover,:focus-visible){background:#fff6d7;outline:2px solid #ffc660;outline-offset:2px}
+@media(max-width:840px){#atlas span{display:none}#atlas{padding:9px}}

@@ -1,0 +1,40 @@
+{
+  "name": "deskbound-gods",
+  "private": true,
+  "version": "0.4.2",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx tests/sim.ts",
+    "test:web": "node tests/input.mjs && node tests/routes.mjs && tsx tests/replay.ts",
+    "test:blur": "node tests/pause.mjs",
+    "test:prayer": "tsx tests/ritual.ts && node tests/first.mjs",
+    "test:release": "node tools/regress.mjs",
+    "test:film": "node tests/prayerFilm.mjs",
+    "test:geometry": "node tests/prayerGeometry.mjs",
+    "test:review": "node tests/review.mjs",
+    "test:water": "tsx tests/hydro.ts",
+    "test:farm": "tsx tests/simFarm.ts",
+    "test:field": "node tests/field.mjs",
+    "test:night": "tsx tests/simNight.ts",
+    "test:feast": "node tests/night.mjs",
+    "test:basket": "tsx tests/simBasket.ts",
+    "test:rescue": "tsx tests/simRescue.ts",
+    "test:cross": "node tests/cross.mjs",
+    "test:session": "node tests/session.mjs",
+    "test:hold": "node tests/hold.mjs",
+    "pack:r4b": "node tools/pack.mjs && node tools/playtest.mjs",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": { "three": "0.184.0" },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "@types/three": "0.184.1",
+    "typescript": "5.9.3",
+    "tsx": "4.22.4",
+    "vite": "7.3.8",
+    "playwright-core": "1.57.0"
+  }
+}

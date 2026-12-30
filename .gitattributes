@@ -3,3 +3,14 @@
 *.png binary
 *.glb binary
 *.b64 text eol=lf linguist-generated=true
+*.mp3 binary
+*.wav binary
+*.mp4 binary
+*.blend binary
+*.zip binary
+production/** -text
+production/source/engine-75.js linguist-generated=true
+production/source/shell.html linguist-generated=true
+production/showcase/Play.html -diff linguist-generated=true
+production/guide.html -diff linguist-generated=true
+public/play.html -text -diff linguist-generated=true

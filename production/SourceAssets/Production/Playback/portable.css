@@ -1,0 +1,38 @@
+#note #menu .testHead{display:flex;align-items:center;justify-content:space-between;gap:4px}
+#note #menu .testHead h1{margin:0;font-size:clamp(16px,2.2vw,27px)}
+#note #menu #testOpen{margin:0;padding:4px 10px;border:1px solid #4d6a56;border-radius:30px;width:auto;min-width:0;min-height:29px;font:700 clamp(12px,1.33vw,14px)/1.25 "Microsoft YaHei UI",sans-serif;letter-spacing:0;color:#ffedc0;background:#18524c;text-shadow:none;box-shadow:0 2px #0d3733;cursor:pointer}
+#note #menu #testOpen:hover{background:#286f65}
+#testWelcome,#testScreen{font:16px/1.58 "Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;text-align:left;display:none;pointer-events:auto;position:fixed;inset:0;margin:auto;width:min(92vw,700px);height:fit-content;max-width:94vw;max-height:94vh;overflow:auto;background:#fff2d5;border:1px solid #704523;border-radius:24px;color:#273d39;box-shadow:0 14px 50px #001a1d99,inset 0 0 0 5px #fff8e7,inset 0 0 0 6px #d4ad76;padding:0;user-select:text;box-sizing:border-box;transform:none;touch-action:pan-y}
+#testWelcome[open],#testScreen[open]{display:block}
+#testWelcome{width:min(92vw,526px)}
+.testing75::backdrop{background:#072627cf}
+.testing75 .testBanner{position:relative;background:linear-gradient(115deg,#113b3a,#215957);color:#fff4d5;padding:18px 32px}
+.testing75 .testBanner small{color:#ffdc92;font-size:13px}
+.testing75 .testBanner h2{font:700 clamp(21px,4vw,29px)/1.4 "KaiTi","Songti SC",serif;margin:5px 0 0;letter-spacing:.065em;color:#fff3d4}
+.testing75 .testBanner p{margin:3px 0 0;font-size:14px;color:#ffecca}
+.testing75 .testPage{padding:22px 32px}
+.testing75 .testPage p{margin:0 0 10px}
+.testing75 .testPage ol{padding-left:26px;line-height:1.8}
+.testing75 .testFine,.testing75 caption,.testing75 label,.testing75 [role=status]{font-size:14px;color:#634837}
+.testing75 .testAction{font:700 15px/1.6 "Microsoft YaHei UI",sans-serif;cursor:pointer;min-width:126px;border:1px solid #88441e;border-radius:22px;color:#4c2814;background:linear-gradient(#ffe4a1,#ffc678);box-shadow:0 3px #8b431f;padding:7px 18px;margin:6px 0}
+.testing75 .testAction:hover{filter:brightness(1.06)}
+.testing75 :focus-visible,#note #testOpen:focus-visible{outline:3px solid #df782b;outline-offset:3px}
+.testing75 #testBack{position:absolute;right:25px;top:20px;cursor:pointer;border-radius:50%;min-width:38px;width:38px;height:38px;padding:0;background:none;border:1px solid #ffe4a2;color:#ffedc2;font:28px/1 Arial}
+.testing75 .testTiles{display:grid;grid-template-columns:repeat(3,1fr);font-size:14px;color:#705233;text-align:center;margin:0 0 14px}
+.testing75 .testTiles div+div{border-left:1px solid #d2bc96}
+.testing75 .testTiles strong{display:block;font-size:22px;color:#144a46}
+.testing75 .testTableHold{overflow-x:auto}
+.testing75 table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap;margin:0 0 12px}
+.testing75 th,.testing75 td{text-align:right;border-bottom:1px solid #54341230;padding:4px 7px}
+.testing75 th{background:#efe2c0}
+.testing75 th:first-child,.testing75 td:first-child{text-align:left}
+.testing75 caption{caption-side:bottom;white-space:normal;text-align:left;margin-top:7px}
+.testing75 .testFoot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.testing75 input{accent-color:#13534c;vertical-align:middle}
+@media(max-width:560px),(max-height:680px){
+  .testing75 .testBanner,.testing75 .testPage{padding:14px 19px}
+  .testing75 .testTiles,.testing75 caption,.testing75 table{font-size:12px}
+  .testing75 .testTiles strong{font-size:16px}
+  .testing75 th,.testing75 td{padding:3px}
+  .testing75 .testPage p{font-size:14px}
+}

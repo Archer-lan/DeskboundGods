@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空碟 · 从桌边到夜宴</title>
+<style>__BASE__
+#plot{display:block;width:100%;height:178px;cursor:crosshair;touch-action:pan-y}#plot:focus-visible{outline:2px solid #b56e28}
+h1{font-size:clamp(30px,4.1vw,48px)}h2{margin-top:22px}.top h2{margin:0 0 12px}
+.row{gap:14px}.row>span{display:flex;gap:16px;flex-wrap:wrap}
+#window{display:block;margin-top:5px;font-size:14px;color:#5b432d}#still{background:#f4ebd7}
+.tag{font-size:14px}.tag b:before{display:inline-block;content:'';width:13px;height:9px;margin-right:6px;border-radius:3px;background:currentColor}
+.then{color:#ac5524}.now{color:#13665d}#case{padding-top:10px}.summary{margin:12px 0}
+input{width:100%;accent-color:#146057}#note{margin:8px 0 0}
+h3{margin:20px 0 4px}#totals tr:last-child{font-weight:bold;color:#16554f}
+#detail{font-size:14px}.top>div,.top>figure{min-width:0}
+</style></head><body><main>
+<header><b>神明的桌面 · 空碟　RC71</b><div><a href="../../神明的桌面-空碟-RC71.html">试玩新版</a><a href="checkpoints.html">桌边指路</a><a href="../Framecheck/3345b434a1/report.html">旧版逐帧记录</a><a href="__KEY__/contrast.json">核验数据</a></div></header>
+<div class="row"><h1>从桌边到夜宴</h1><div class="tabs" aria-label="选择对照"><button data-id="apu-service">夜宴 · 核显</button><button data-id="rtx-service">夜宴 · 独显</button><button data-id="apu-hands">拿放 · 核显</button></div></div>
+<p id="host"></p><article>
+<div class="top">
+<figure><a id="large"><img id="still" alt="新版记录结束时的游戏画面，点击可查看原图"></a><figcaption><span id="frame"></span><a id="before">查看旧版画面</a></figcaption></figure>
+<div><h2 id="topic"></h2>
+<div class="metric"><div><span id="label0"></span><b class="then" id="left"></b></div><div><span id="label1"></span><b id="right"></b></div><div><span>新旧差值</span><b id="difference"></b></div></div>
+<p class="summary" id="case"></p><table><thead><tr><th>三轮合计</th><th>中位数</th><th>P95</th><th>最慢</th><th>&gt;50 ms</th></tr></thead><tbody id="totals"></tbody></table><p class="meta" id="note"></p>
+</div></div>
+<div class="row"><h2>帧间隔 <small>毫秒</small></h2><span class="tag"><b class="then">RC70</b><b class="now">RC71</b></span><label>回放　<select id="sample"><option value="0">第 1 轮</option><option value="1">第 2 轮</option><option value="2">第 3 轮</option></select></label></div>
+<canvas id="plot" role="img" aria-label="旧版与新版绘制间隔。移动下方的时间滑块可查看读数"></canvas>
+<input type="range" aria-label="每格十分之一秒" min="0" step="1" id="cursor">
+<output id="detail" for="cursor"></output>
+<div class="row"><small>每 0.1 秒取一次最大值，空白表示该时间段没有帧结束。各轮从首次采样对齐，点击时刻可能略有差异。</small><span><a id="raw0">原始记录 · 旧</a><a id="raw1">原始记录 · 新</a></span></div></article>
+<h2>什么时候能拿起第一块饼干</h2>
+<article id="loading"><p>新版核显，默认画质。本地 HTTP 提供 Web 包内原页，浏览器模拟限速。每种条件测 5 次，选择「直接看全桌」，从打开页面计至饼干跟手的第一帧。表内时间均为秒。</p>
+<div class="overflow"><table><thead><tr><th>网络与缓存</th><th>首屏最慢</th><th>拿起中位数</th><th>拿起最慢</th><th>目标</th><th>达标次数</th></tr></thead><tbody id="starts"></tbody></table></div>
+<p class="meta" id="load"></p></article>
+<div class="foot"><p id="bounds"></p><small>同一台 Windows 电脑、两块显卡。仅统计有实际游戏绘制的浏览器回调。P95 表示 95% 的样本不超过这个数。未计屏幕扫描延迟。真人首玩、指定机型与线上部署需另测。</small></div>
+</main><script type="application/json" id="data">__REPORT__</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), data=JSON.parse($('data').textContent), times=data.timings, digits=x=>x.toFixed(1)
+let id='apu-service',pair=[],total=1,scale=250
+function graph(){
+ const c=$('plot'),w=c.clientWidth,h=c.clientHeight,d=devicePixelRatio||1,ctx=c.getContext('2d'),nx=w-49,bottom=h-22
+ c.width=Math.round(w*d);c.height=Math.round(h*d);ctx.scale(d,d)
+ const x=i=>40+i*nx/total,y=v=>bottom-v*(bottom-10)/scale
+ ctx.font='12px system-ui';ctx.textAlign='right';ctx.fillStyle='#735940'
+ for(let i=0;i<=5;i++){const v=scale*i/5;ctx.fillText(v,33,y(v)+4);ctx.fillStyle='#ebdec7';ctx.fillRect(40,y(v),nx,1);ctx.fillStyle='#735940'}
+ ctx.textAlign='left'
+ for(let i=0;i<total-20;i+=w>650?50:100)ctx.fillText(i/10+' s',x(i),bottom+17)
+ pair.forEach((rec,j)=>{
+  ctx.lineWidth=1.8;ctx.strokeStyle=j?'#12695d':'#be602b';ctx.beginPath();let stroke=false
+  rec.curve.forEach((v,i)=>{if(v==null){stroke=false;return}if(stroke)ctx.lineTo(x(i),y(v));else ctx.moveTo(x(i),y(v));stroke=true})
+  ctx.stroke()
+  rec.curve.forEach((v,i)=>{if(v!=null&&v>scale*.35){ctx.fillStyle=ctx.strokeStyle;ctx.fillRect(x(i)-1.2,y(v)-1.2,2.4,2.4)}})
+ })
+ const j=+$('cursor').value;ctx.fillStyle='#906d40';ctx.fillRect(x(j),3,1,bottom)
+ const values=pair.map((a,i)=>{const v=a.curve[j]
+ if(v==null)return '—'
+ ctx.fillStyle=i?'#12695d':'#be602b';ctx.beginPath();ctx.arc(x(j),y(v),4,0,2*Math.PI);ctx.fill()
+ return digits(v)+' ms'})
+ $('detail').textContent=digits(j/10)+'–'+digits((j+1)/10)+' 秒　·　旧版 '+values[0]+'　·　新版 '+values[1]
+}
+function show(reset=true){
+ const dinner=id.endsWith('service'),rtx=id.startsWith('rtx'),list=['RC70-','RC71-'].map(k=>times[k+id])
+ const stat=dinner?'maximum':'median', [a,b]=list.map(s=>s.interval[stat])
+ document.querySelectorAll('[data-id]').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.id===id)))
+ $('host').textContent=(rtx?'RTX 5070 · 1920 × 1080':'AMD Radeon Graphics · 1280 × 720')+'　/　'+(dinner?'同一份夜宴进度，每轮摇铃与查看餐位各七次。':'各自以默认画质开局，等待画质稳定，再转视角、拿起饼干、杯子和铅笔，最后取消。')
+ $('topic').textContent=dinner?'夜宴上菜时':'画质稳定后，拿放物件时'
+ $('label0').textContent='旧版'+(dinner?'最慢':'中位数')
+ $('label1').textContent='新版'+(dinner?'最慢':'中位数')
+ $('left').textContent=digits(a);$('right').textContent=digits(b);$('difference').textContent=(b>a?'+':'')+digits(b-a)
+ $('case').textContent=dinner?'第一只餐盘亮起时，餐铃、线与餐位一起显示。新版减少了这层界面的滤镜和阴影。三轮上菜中，超过 100 毫秒的间隔从 '+list[0].interval.over100+' 次变为 '+list[1].interval.over100+' 次。':'核显持续掉帧时，会在空手时从 1664 × 936 调到 1280 × 720。三次切换距首帧分别为 '+list[1].runs.map(r=>(r.changeMs/1000).toFixed(2)).join('、')+' 秒。独显三轮都保持 1920 × 1080。'
+ $('totals').innerHTML=list.map((s,i)=>{const v=s.interval;return '<tr><td>RC7'+i+'</td><td>'+digits(v.median)+'</td><td>'+digits(v.p95)+'</td><td>'+digits(v.maximum)+'</td><td>'+v.over50+' 次</td></tr>'}).join('')
+ $('note').textContent='表中为帧间隔，单位毫秒。'+(dinner?'使用相同画质，统计上菜全程。':'开局的观察期单列在核验数据里。')
+ if(reset)$('sample').value='0'
+ const n=+$('sample').value
+ pair=list.map(s=>s.runs[n]);total=Math.max(...pair.map(r=>r.curve.length));scale=Math.max(dinner?100:40,Math.ceil(Math.max(...pair.map(r=>r.interval.maximum))/(dinner?50:10))*(dinner?50:10))
+ $('cursor').max=total-1;$('cursor').value=pair[0].peak
+ $('before').href=pair[0].shot;$('large').href=$('still').src=pair[1].shot
+ $('frame').textContent='RC71 · 第 '+(n+1)+' 轮结束时'
+ $('raw0').href=pair[0].file;$('raw1').href=pair[1].file
+ graph()
+}
+const seconds=t=>(t/1000).toFixed(2)
+$('starts').innerHTML=data.startup.timings.map(v=>'<tr><td>'+v.mbit+' Mbps · '+(v.warm?'热':'冷')+'</td><td>'+seconds(v.feedback.maximum)+'</td><td>'+seconds(v.action.median)+'</td><td>'+seconds(v.action.maximum)+'</td><td>'+v.goal/1000+'</td><td>'+v.passed+'/5</td></tr>').join('')
+$('load').textContent='进入游戏的前 1.5 秒仍在观察帧率。这段时间帧间隔的中位数为 '+digits(data.startup.raf.median)+' 毫秒，P95 为 '+digits(data.startup.raf.p95)+' 毫秒。'
+$('bounds').textContent=data.cpu+'　·　Chrome '+data.chrome+' 无头模式　·　RC71 本地自动操作'
+document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{id=b.dataset.id;show()})
+$('sample').onchange=()=>show(false);$('cursor').oninput=graph
+$('plot').onpointermove=e=>{const rect=$('plot').getBoundingClientRect();$('cursor').value=Math.round((e.clientX-rect.left-40)*total/(rect.width-49));graph()}
+window.addEventListener('resize',graph)
+show()
+</script></body></html>

@@ -1,0 +1,82 @@
+#waypost{
+ position:fixed;left:50%;top:clamp(14px,3.2vh,32px);transform:translateX(-50%);
+ display:flex;align-items:center;gap:12px;white-space:nowrap;pointer-events:none;
+ font:600 14px/1.35 "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+ border-radius:23px;border:1px solid #704022;color:#6b482f;
+ background:linear-gradient(175deg,#fff9e1,#ffe7b8);
+ padding:4px 7px;box-shadow:inset 0 0 0 2px #fff7da,0 2px 0 #734124,0 4px 9px #3b1e133d
+}
+#waypost[hidden],#waypost [hidden]{display:none!important}
+#waypost ol{display:flex;align-items:center;margin:0;padding:0;list-style:none;gap:17px}
+#waypost li{position:relative;display:flex;gap:3px;align-items:center;padding-right:5px;height:32px}
+#waypost li+li:before{content:"";position:absolute;left:-15px;top:50%;width:11px;border-top:2px dotted #b28751}
+#waypost li i{display:grid;place-items:center;position:relative;width:28px;height:28px;border-radius:50%;color:#99653b}
+#waypost li svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#waypost .here{background:#16544e;color:#fff8de;border-radius:20px;padding:0 10px 0 2px;box-shadow:inset 0 -2px #0003}
+#waypost .here i{color:#ffda89}
+#waypost .glow{fill:currentColor}
+#waypost .done{color:#286356}
+#waypost .done i{color:#286356}
+#waypost .done i:after{content:"";position:absolute;bottom:1px;right:-1px;width:8px;height:4px;transform:rotate(-46deg);border:solid #873820;border-width:0 0 2.5px 2.5px;background:#ffe6ba}
+#paceChoice{
+ display:flex;align-items:center;gap:7px;font:inherit;font-size:12px;
+ color:#653d23;background:none;cursor:pointer;padding:0 0 0 10px;height:32px;
+ border:0;border-left:1px solid #cda066;pointer-events:auto
+}
+#paceChoice strong{background:#81401f;border:1px solid #622d17;color:#fff3cf;font-size:13px;letter-spacing:.02em;padding:5px 10px;border-radius:16px}
+#paceChoice:hover strong{background:#502416}
+#paceChoice:focus-visible{outline:3px solid #ba471e;outline-offset:1px;border-radius:18px}
+#paceChoice span{min-width:5em;text-align:center;font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.still) #waypost .here i{animation:paperTurn .48s cubic-bezier(.28,.7,.3,1.4)}
+}
+@keyframes paperTurn{from{transform:rotate(-23deg) scale(.6)}to{transform:none}}
+@media(max-width:1040px),(max-height:520px){
+ #waypost{gap:5px;padding:3px 5px;font-size:12px}
+ #waypost ol{gap:9px}#waypost li+li:before{width:5px;left:-7px}
+ #waypost li{padding-right:1px;gap:1px;height:29px}
+ #waypost li i{width:23px;height:23px}
+ #waypost li svg{width:18px;height:18px}
+ #paceChoice{padding-left:5px;height:29px;gap:4px}
+ #paceChoice strong{padding:4px 7px;font-size:12px}
+}
+@media(max-width:479px){
+ #waypost{top:calc(clamp(13px,2.9vh,32px) + 54px)}
+}
+@media(max-width:900px){
+ #waypost li:not(.here) span{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ #waypost li.here{padding:0 5px 0 0}
+}
+
+@media(max-width:360px){
+ #waypost ol{gap:2px}
+ #waypost li+li:before{display:none}
+ #paceChoice{padding-left:2px;gap:1px}
+ #waypost li i{width:22px}
+}
+/* The letter and the map keep their own hit areas. Reserve the widest
+   stage before it appears, so the speed control never moves under a finger. */
+#waypost{pointer-events:auto;cursor:default;user-select:none}
+#waypost ol{min-width:376px;justify-content:space-between}
+#waypost li.here i{flex-shrink:0}
+#paceChoice span{font-variant-numeric:tabular-nums;display:inline-block}
+@media(max-width:1040px),(max-height:520px){
+ #waypost ol{min-width:292px}
+}
+@media(max-width:900px){
+ #waypost ol{min-width:175px}
+}
+@media(min-width:480px) and (max-width:777px){
+ #waypost{position:fixed;bottom:auto;top:clamp(16px,3.2vh,32px);transform:translateX(-50%);left:min(calc(50% + 74px),max(372px,50%))}
+}
+@media(min-width:480px) and (max-width:605px){
+ #waypost{left:auto;right:65px;transform:none}
+ body:has(#waypost:not([hidden])) #attention{padding-right:9px;gap:4px;font-size:13px}
+ #waypost li:not(.here){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #waypost li.here:before{display:none}
+ #waypost ol{min-width:76px;justify-content:center}
+}
+
+@media(max-width:360px){
+ #waypost ol{min-width:150px}
+}

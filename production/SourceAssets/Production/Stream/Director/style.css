@@ -1,0 +1,46 @@
+:root{--chestnut:#522c1c;--ink:#493024;--milk:#fff4d9;--teal:#135a5b;--gold:#ffce71;--book:"Kaiti SC","KaiTi","STKaiti","SimSun",serif;--round:"Microsoft YaHei","PingFang SC",sans-serif;--coin:inset 0 2px #fffcec, inset 0 -2px 3px #cb886876,0 2px #aa683f,0 4px 0 #714327,0 7px 12px #44241644}
+body{font-family:var(--round)}
+:focus-visible{outline-color:#f8b344}
+#desk:focus{outline:none}
+#cover{position:fixed;inset:0;display:flex;align-items:center;z-index:4;overflow:hidden;
+background:linear-gradient(92deg,#1d241c85 0%,#3015085c 31%,transparent 59%),radial-gradient(ellipse 81% 78% at 61% 44%,transparent 47%,#4b1d1059 90%,#2c100c80);
+color:var(--milk)}
+#cover:before{content:"";position:absolute;inset:0;backdrop-filter:blur(4px);mask-image:linear-gradient(95deg,black 0%,#0009 33%, transparent 55%);pointer-events:none}
+#storymark{position:relative;display:flex;flex-direction:column;align-items:center;width:min(42vw,82vh,720px);left:5.6vw;text-align:center;margin-top:-2vh}
+#storymark .seal{width:30%;margin-bottom:1%;color:#ffe0a1;filter:drop-shadow(0 2px 3px #36170066)}
+#storymark h1{margin:0;width:100%;filter:drop-shadow(0 .42em .5em #2c0f0770)}
+.logotype{display:block;width:100%;overflow:visible}
+.chapter{display:flex;align-items:center;justify-content:center;gap:.88em;margin:.38em 0 0;letter-spacing:.21em;font:700 clamp(17px,min(2vw,3.9vh),33px)/1.2 var(--book);text-shadow:0 2px 4px #432108,0 1px 12px #532811}
+.chapter span{display:block;width:7px;height:7px;background:#ffcb72;transform:rotate(45deg)}
+.chapter i{width:clamp(21px,4.2vw,72px);height:2px;background:linear-gradient(90deg,transparent,#f7c370);border-radius:1px}
+.chapter i:last-child{transform:scaleX(-1);margin-left:-.21em}
+#cover button{display:flex;align-items:center;justify-content:center;gap:.55em;letter-spacing:.11em;font-family:var(--round);outline-color:#ffe4a5}
+#begin,#note .main{border:1px solid #1d4639;color:var(--milk);background:linear-gradient(#348986,#206c69 60%,#1b6160);box-shadow:inset 0 2px 0 #9ed3b899,inset 0 -2px 1px #105654,0 3px #0d453e,0 5px #282f23,0 9px 14px #2e0c0338;text-shadow:0 2px 2px #10383061}
+#begin{position:relative;font-size:clamp(16px,min(1.65vw,3vh),29px);border-radius:3em;margin-top:clamp(28px,8.5vh,105px);padding:.74em 2.2em .74em 1.9em}
+#begin:before{content:"";position:absolute;inset:4px;border:1px solid #f5d7968c;border-radius:4em}
+#begin svg{color:#ffdb8f;transition:transform .24s}
+#begin:hover svg{transform:translateX(2px)}
+#begin:hover,#note .main:hover{transform:translateY(-2px);filter:brightness(1.13)}
+#begin:active,#note .main:active{transform:translateY(2px);filter:brightness(.97)}
+#whole{font-size:clamp(13px,1.14vw,18px);font-weight:500;border-radius:40px;background:#311e125e;color:#fffaeb;text-shadow:0 1px 2px #4c2413;margin-top:clamp(13px,3vh,32px);padding:.37em 1em}
+#whole:hover{background:#411e0fb5}
+#pause,#home{color:#794022;border:1px solid #77462a;box-shadow:var(--coin);background:linear-gradient(155deg,#fffce0,#ffedc1 54%,#f5c791)}
+#pause{width:44px;height:44px;left:clamp(13px,1.7vw,34px);top:clamp(13px,2.9vh,32px)}
+#pause:before{content:"";position:absolute;inset:4px;border:1px solid #d7a461;border-radius:50%}
+#pause svg{color:#72412c}
+#home{position:fixed;right:clamp(14px,1.9vw,33px);bottom:clamp(14px,3.5vh,37px);padding:8px 15px;display:flex;align-items:center;gap:8px;font-size:14px;letter-spacing:.065em;border-radius:25px}
+#home svg{color:#1b6a68}
+body:has(#cover:not([hidden])) :is(#pause,#hint,#hold){display:none}
+#boot{z-index:8}
+#boot,#boot.set{background:radial-gradient(ellipse at 50% 52%,#326161,#1b3e42 72%,#123034)}
+#boot section{padding:25px 28px;box-shadow:none;background:none}
+#boot h1{font:700 clamp(28px,5.4vh,48px)/1.48 var(--book);color:var(--milk)}
+#boot p,#boot .sub{color:#f4d9a6}
+#boot p{font-size:13px;letter-spacing:.17em;opacity:.84}
+.mote{position:absolute;width:var(--d);height:var(--d);border-radius:50%;background:#fff6ab;box-shadow:0 0 8px 1px #ffd07288;pointer-events:none;animation:drift var(--t) linear var(--delay) infinite both}
+@keyframes drift{0%{transform:translate(0,9vh);opacity:0}40%{opacity:.78}100%{transform:translate(4vw,-24vh);opacity:0}}
+@keyframes arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes revealInk{from{opacity:.42}to{opacity:1}}
+.ready #storymark{animation:revealInk .38s ease-out both}
+@media (max-aspect-ratio:1/1){#storymark{width:72vw;left:14vw;margin-top:0;top:4.5vh;position:absolute}#cover{background:linear-gradient(#37231799,transparent 59%,#220b0766)}#cover:before{mask-image:linear-gradient(#0007,transparent 41%)}#begin{margin-top:3vh}}
+@media (prefers-reduced-motion: reduce){*,*:before,*:after{animation:none!important;transition:none!important}.mote{display:none}}

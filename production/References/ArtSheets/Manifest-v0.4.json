@@ -1,0 +1,1332 @@
+{
+  "version": "0.4",
+  "title": "神明的桌面 · 资源定义",
+  "unit": "H 为无帽饰成人身高。w,d,h 为宽、深、高。",
+  "status": "设计参考，未批准提交。modelInputs 是待人工复核的图纸路径建议，不是上传凭据。",
+  "submitted": false,
+  "batchNames": {
+    "A": "首件验证",
+    "B": "角色与关键道具",
+    "C": "村庄和生产",
+    "E": "可选陈设",
+    "R": "从原件派生",
+    "L": "地形与布局"
+  },
+  "characters": [
+    {
+      "id": "CH01",
+      "name": "黄帽子",
+      "role": "孩子",
+      "body": 0.76,
+      "hat": 0.84,
+      "batch": "B",
+      "shape": "弯垂帽尖在画面右方。蜂蜜黄厚卷边帽、三瓣栗色刘海、灰橄榄短背心、奶白袖、棕短裤。",
+      "back": "侧面帽尖离肩。背面露后发和浅色衣领，背心后片无扣，不背包。",
+      "props": "RT01、EN06a、FE04b",
+      "action": "托空碟、敲两下，抬眼等回应。夜里推稳后松手，改拍身旁的空位。",
+      "rig": "右指敲沿，左掌托底。儿童臂长单独校准，食指与拇指需能分别活动。",
+      "colors": [
+        "#edaa35",
+        "#918264",
+        "#f3dfbb"
+      ],
+      "source": "Tpose/CH01-front.png",
+      "group": "CH01",
+      "modelInputs": {
+        "image": "Tpose/CH01-front.png"
+      },
+      "mode": "T Pose 单图"
+    },
+    {
+      "id": "CH02",
+      "name": "宽檐帽",
+      "role": "农人",
+      "body": 1,
+      "hat": 1.11,
+      "batch": "B",
+      "shape": "浅麦色草帽的画面左边上翘，绿色帽带。苔绿两扣背心、米白衫、焦糖色裤、咖啡靴。",
+      "back": "帽檐前短后长，侧面能见眼。背后帽带连成一圈，齐腰背心留出背粮位置。",
+      "props": "WK01a、WK02a、WK02b、WK05",
+      "action": "右手顶起帽檐，蹲下捻土再伸掌求水。收割时先拢秆再收镰，背袋试仓门。",
+      "rig": "宽檐随头。弯腰时让开拢穗的左手，右手握柄末端，不穿过腿。",
+      "colors": [
+        "#e2b66b",
+        "#808348",
+        "#b66c38"
+      ],
+      "source": "Tpose/CH02-front.png",
+      "group": "CH02",
+      "modelInputs": {
+        "image": "Tpose/CH02-front.png"
+      },
+      "mode": "T Pose 单图"
+    },
+    {
+      "id": "CH03",
+      "name": "红头巾",
+      "role": "车夫",
+      "body": 1,
+      "hat": 1.06,
+      "batch": "B",
+      "shape": "画面左上方有一枚大红侧结和两条不等长布尾。靛蓝短外套、米边、铜扣、灰蓝长裤。",
+      "back": "侧结位于本人右侧太阳穴，布尾朝外上。后脑露一线黑栗发，腰带无背包。",
+      "props": "WK06、WK05、RT03a、WK09",
+      "action": "右手紧结，先空车试走再推满车。停在暗边遮光试步，退车后用一指挡祭品轮。",
+      "rig": "双掌对车把。挡光时先稳车，险情时双手离把再护粮。背粮时保持侧结外露。",
+      "colors": [
+        "#c44532",
+        "#394568",
+        "#ae5b38"
+      ],
+      "source": "Tpose/CH03-front.png",
+      "group": "CH03",
+      "modelInputs": {
+        "image": "Tpose/CH03-front.png"
+      },
+      "mode": "T Pose 单图"
+    },
+    {
+      "id": "CH04",
+      "name": "大胡子",
+      "role": "工匠",
+      "body": 1,
+      "hat": 1.05,
+      "batch": "B",
+      "shape": "银灰短卷发、三团浅麦色胡须，橙陶色长袖短衫、巧克力色皮围裙、灰褐裤。",
+      "back": "侧看胡须略翘，胡尖离胸。后背为两条平贴背带，围裙止于胯前，腰后不挂槌。",
+      "props": "WK07a、WK07d、WK09、BD01",
+      "action": "蹲下摸支点，立桩挥槌，张手比门宽。举灯时让亮芯移到胡子外侧，救人前先放槌。",
+      "rig": "保留胡子下方领口。检查抬肘、低头和胡子穿插，举灯、握槌、伸木条分开。",
+      "colors": [
+        "#ded0bb",
+        "#cf743d",
+        "#74452e"
+      ],
+      "source": "Tpose/CH04-front.png",
+      "group": "CH04",
+      "modelInputs": {
+        "image": "Tpose/CH04-front.png"
+      },
+      "mode": "T Pose 单图"
+    },
+    {
+      "id": "CH05",
+      "name": "双辫子",
+      "role": "邻居",
+      "body": 1,
+      "hat": 1.02,
+      "batch": "A",
+      "shape": "栗色中分发，双辫三节向外翘、杏色发绳。灰湖蓝罩衫、奶白袖边与短围裙。",
+      "back": "两条辫子从耳后起，辫尾高于肩。后腰一条窄围带，背面不加蝴蝶结。",
+      "props": "WK03、WK02a、WK07d、WK06",
+      "action": "两手外翻空篮露掌纹。蹲到瓶盖边，舀水后稳碗起身，朝苗根倾倒，再翻出空底。",
+      "rig": "辫尾与袖子分开。检验同一个人从翻篮到捧碗再到握车把，工具均在手外。",
+      "colors": [
+        "#859fa7",
+        "#ead6ac",
+        "#64402b"
+      ],
+      "source": "Tpose/CH05-front.png",
+      "group": "CH05",
+      "modelInputs": {
+        "image": "Tpose/CH05-front.png"
+      },
+      "mode": "T Pose 单图"
+    },
+    {
+      "id": "CH06",
+      "name": "高发髻",
+      "role": "邻居",
+      "body": 1,
+      "hat": 1.16,
+      "batch": "B",
+      "shape": "高圆发髻和灰蓝细发带。低饱和梅紫短交领、米边、暗梅腰封，深棕裤。",
+      "back": "头发向后平顺收起，发髻在头顶。背面交领止于颈后，腰封平贴不打结。",
+      "props": "WK09、WK06、WK05、FE04a",
+      "action": "侧身给孩子让位，从同伴手中接提环，跨岸立灯。可背粮跟车、换司机、转身端菜。",
+      "rig": "高发髻不压住后领，搬料转身时检查木板扫过区域。交接时手掌依次退出。",
+      "colors": [
+        "#aa6373",
+        "#6f3845",
+        "#584540"
+      ],
+      "source": "Tpose/CH06-front.png",
+      "group": "CH06",
+      "modelInputs": {
+        "image": "Tpose/CH06-front.png"
+      },
+      "mode": "T Pose 单图"
+    }
+  ],
+  "objects": [
+    {
+      "id": "PR01",
+      "name": "条纹水杯",
+      "w": 4.6,
+      "d": 3.4,
+      "h": 3.8,
+      "batch": "B",
+      "shape": "蓝白釉陶，圆把在正面图右侧。厚口内径 3.04，杯底稳放。",
+      "action": "杯身连把，水与水珠另做。标出低沿和杯底中心。",
+      "group": "PR01",
+      "images": {
+        "front": "Views/PR01-front.png",
+        "right": "Views/PR01-right.png",
+        "top": "Views/PR01-top.png",
+        "back": "Views/PR01-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/PR01-front.png",
+        "right": "Views/PR01-right.png",
+        "back": "Views/PR01-back.png"
+      }
+    },
+    {
+      "id": "PR02",
+      "name": "台灯",
+      "w": 4.4,
+      "d": 3.6,
+      "h": 7.2,
+      "batch": "B",
+      "shape": "暖铜短圆罩，折臂高过盒口，绳末圆珠落在罩外。",
+      "action": "灯座、灯臂、灯头、拉绳分离。罩喉转轴，绳下挂 FE01。",
+      "group": "PR02",
+      "images": {
+        "front": "Views/PR02-front.png",
+        "right": "Views/PR02-right.png",
+        "top": "Views/PR02-top.png",
+        "back": "Views/PR02-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/PR02-front.png",
+        "right": "Views/PR02-right.png"
+      }
+    },
+    {
+      "id": "PR03",
+      "name": "黄铅笔",
+      "w": 8,
+      "d": 1.1,
+      "h": 0.3,
+      "batch": "A",
+      "shape": "蜂蜜黄扁六棱，左端木尖 1，右端金属圈和粉头共 0.5。",
+      "action": "整支刚体。直段 6.50，平顶净宽 0.90，笔芯与尾圈不作支点。",
+      "group": "PR03",
+      "images": {
+        "front": "Views/PR03-front.png",
+        "right": "Views/PR03-right.png",
+        "top": "Views/PR03-top.png",
+        "back": "Views/PR03-back.png"
+      },
+      "mode": "宽面单图",
+      "modelInputs": {
+        "image": "Views/PR03-top.png"
+      }
+    },
+    {
+      "id": "PR04",
+      "name": "开口饼干盒",
+      "w": 3.4,
+      "d": 2.6,
+      "h": 1.25,
+      "batch": "B",
+      "shape": "湖绿卷口薄铁盒，正面低口便于取货，内部不封死。",
+      "action": "以取货口为正面，盒身固定，PR04a 另放在口沿。转车区直径 2.40。",
+      "group": "PR04",
+      "images": {
+        "front": "Views/PR04-front.png",
+        "right": "Views/PR04-right.png",
+        "top": "Views/PR04-top.png",
+        "back": "Views/PR04-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/PR04-front.png",
+        "right": "Views/PR04-right.png"
+      }
+    },
+    {
+      "id": "PR04a",
+      "name": "厚饼干",
+      "w": 1.2,
+      "d": 1,
+      "h": 0.22,
+      "batch": "B",
+      "shape": "圆角花边黄油饼，中央孔眼和一条能掰开的微弯裂口。",
+      "action": "沿裂纹分块，保留缺口。货袋、盘中和碎屑缩放复用，数量按食物账。",
+      "group": "PR04",
+      "images": {
+        "front": "Views/PR04a-front.png",
+        "right": "Views/PR04a-right.png",
+        "top": "Views/PR04a-top.png",
+        "back": "Views/PR04a-back.png"
+      },
+      "mode": "宽面单图",
+      "modelInputs": {
+        "image": "Views/PR04a-top.png"
+      }
+    },
+    {
+      "id": "PR05",
+      "name": "齿边瓶盖",
+      "w": 1.46,
+      "d": 1.46,
+      "h": 0.28,
+      "batch": "B",
+      "shape": "陶红外圈短齿、浅色净底。内口 1.24，手持时露出矮沿。",
+      "action": "开口向上。独立水面，内底与最低溢流点分开。试装 2.5 碗。",
+      "group": "PR05",
+      "images": {
+        "front": "Views/PR05-front.png",
+        "right": "Views/PR05-right.png",
+        "top": "Views/PR05-top.png",
+        "back": "Views/PR05-back.png"
+      },
+      "mode": "宽面单图",
+      "modelInputs": {
+        "image": "Views/PR05-top.png"
+      }
+    },
+    {
+      "id": "PR06",
+      "name": "折叠纸巾",
+      "w": 2.05,
+      "d": 1.6,
+      "h": 0.065,
+      "batch": "B",
+      "shape": "象牙白两层纸，近右角斜折，细压线沿边。",
+      "action": "一件，湿区跟纸。碎片 BD05 另裁外形。",
+      "group": "PR06",
+      "images": {
+        "front": "Views/PR06-front.png",
+        "right": "Views/PR06-right.png",
+        "top": "Views/PR06-top.png",
+        "back": "Views/PR06-back.png"
+      },
+      "mode": "宽面单图",
+      "modelInputs": {
+        "image": "Views/PR06-top.png"
+      }
+    },
+    {
+      "id": "PR07",
+      "name": "短木尺",
+      "w": 4,
+      "d": 1.25,
+      "h": 0.05,
+      "batch": "B",
+      "shape": "淡榉木，两端齐平，一长边短刻度，无字。",
+      "action": "整件。平面净宽 1.15，尺头厚度小于车轮可过的 0.06。",
+      "group": "PR07",
+      "images": {
+        "front": "Views/PR07-front.png",
+        "right": "Views/PR07-right.png",
+        "top": "Views/PR07-top.png",
+        "back": "Views/PR07-back.png"
+      },
+      "mode": "宽面单图",
+      "modelInputs": {
+        "image": "Views/PR07-top.png"
+      }
+    },
+    {
+      "id": "PR08",
+      "name": "扁橡皮",
+      "w": 1.6,
+      "d": 1.4,
+      "h": 0.2,
+      "batch": "B",
+      "shape": "灰薄荷绿，浅圆角裸橡皮，底面平整。",
+      "action": "整件。平顶 1.40 × 1.20 以上，无套纸，不加凸字。",
+      "group": "PR08",
+      "images": {
+        "front": "Views/PR08-front.png",
+        "right": "Views/PR08-right.png",
+        "top": "Views/PR08-top.png",
+        "back": "Views/PR08-back.png"
+      },
+      "mode": "宽面单图",
+      "modelInputs": {
+        "image": "Views/PR08-top.png"
+      }
+    },
+    {
+      "id": "EN01",
+      "name": "书桌桌板",
+      "w": 38,
+      "d": 26,
+      "h": 0.72,
+      "batch": "L",
+      "shape": "蜜色木板，前沿厚圆角，横向木纹，村口朝前。",
+      "action": "桌心为局部原点。依据《08》9.3 排地形，边沿和台面分别可见。",
+      "group": "EN01",
+      "images": {
+        "front": "Views/EN01-front.png",
+        "right": "Views/EN01-right.png",
+        "top": "Views/EN01-top.png",
+        "back": "Views/EN01-back.png"
+      },
+      "mode": "复用或布局",
+      "modelInputs": null
+    },
+    {
+      "id": "EN02a",
+      "name": "田畦与出水口",
+      "w": 3.2,
+      "d": 2.2,
+      "h": 0.22,
+      "batch": "L",
+      "shape": "深褐畦土，双侧田埂，右缘开口朝浅槽。",
+      "action": "底土、埂边、作物分层，重复两处。缺水变色，入口不铺装饰。",
+      "group": "EN02",
+      "images": {
+        "front": "Views/EN02a-front.png",
+        "right": "Views/EN02a-right.png",
+        "top": "Views/EN02a-top.png",
+        "back": "Views/EN02a-back.png"
+      },
+      "mode": "复用或布局",
+      "modelInputs": null
+    },
+    {
+      "id": "EN02b",
+      "name": "岸坡与浅槽",
+      "w": 2.4,
+      "d": 1.6,
+      "h": 0.5,
+      "batch": "L",
+      "shape": "褐色圆钝土岸，一条浅槽穿过中央，保留平缓落脚面。",
+      "action": "沿实际路径拼岸、浅滩与高低台阶。岸间距按 5 和 3 两档，水另绘。",
+      "group": "EN02",
+      "images": {
+        "front": "Views/EN02b-front.png",
+        "right": "Views/EN02b-right.png",
+        "top": "Views/EN02b-top.png",
+        "back": "Views/EN02b-back.png"
+      },
+      "mode": "复用或布局",
+      "modelInputs": null
+    },
+    {
+      "id": "EN03",
+      "name": "精装书",
+      "w": 4.8,
+      "d": 3.3,
+      "h": 0.56,
+      "batch": "C",
+      "shape": "蓝灰厚封皮、奶油纸芯，书脊朝前。",
+      "action": "固定书体，两个角各自露出纸巾和尺，翻页不拆。",
+      "group": "EN03",
+      "images": {
+        "front": "Views/EN03-front.png",
+        "right": "Views/EN03-right.png",
+        "top": "Views/EN03-top.png",
+        "back": "Views/EN03-back.png"
+      },
+      "mode": "宽面单图",
+      "modelInputs": {
+        "image": "Views/EN03-top.png"
+      }
+    },
+    {
+      "id": "EN04",
+      "name": "红瓦小屋",
+      "w": 3.05,
+      "d": 2.55,
+      "h": 2.65,
+      "batch": "C",
+      "shape": "短烟囱，厚瓦山墙，奶油墙和低石基，拱门朝前。",
+      "action": "瓦顶、墙身、窗扇、门、烟囱和基座分开。门净宽先试 0.92。共用三次。",
+      "group": "EN04",
+      "images": {
+        "front": "Views/EN04-front.png",
+        "right": "Views/EN04-right.png",
+        "top": "Views/EN04-top.png",
+        "back": "Views/EN04-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/EN04-front.png",
+        "right": "Views/EN04-right.png",
+        "back": "Views/EN04-back.png"
+      }
+    },
+    {
+      "id": "EN06a",
+      "name": "宽叶",
+      "w": 0.48,
+      "d": 0.72,
+      "h": 0.09,
+      "batch": "C",
+      "shape": "叶尖朝远端，短柄、中央压痕和一对叶脉。",
+      "action": "叶柄为握点，簇植时从根部转向，孩子可单拿。",
+      "group": "EN06",
+      "images": {
+        "front": "Views/EN06a-front.png",
+        "right": "Views/EN06a-right.png",
+        "top": "Views/EN06a-top.png",
+        "back": "Views/EN06a-back.png"
+      },
+      "mode": "宽面单图",
+      "modelInputs": {
+        "image": "Views/EN06a-top.png"
+      }
+    },
+    {
+      "id": "EN06b",
+      "name": "溪石",
+      "w": 0.52,
+      "d": 0.42,
+      "h": 0.28,
+      "batch": "C",
+      "shape": "暖灰压扁卵石，顶部偏一侧，底边略平。",
+      "action": "一块，变大小与角度复用，避开通路。",
+      "group": "EN06",
+      "images": {
+        "front": "Views/EN06b-front.png",
+        "right": "Views/EN06b-right.png",
+        "top": "Views/EN06b-top.png",
+        "back": "Views/EN06b-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/EN06b-front.png",
+        "right": "Views/EN06b-right.png"
+      }
+    },
+    {
+      "id": "EN06c",
+      "name": "白花",
+      "w": 0.29,
+      "d": 0.29,
+      "h": 0.36,
+      "batch": "C",
+      "shape": "奶白圆瓣、蜂黄花芯、短绿茎。",
+      "action": "根部入地，整株复用。",
+      "group": "EN06",
+      "images": {
+        "front": "Views/EN06c-front.png",
+        "right": "Views/EN06c-right.png",
+        "top": "Views/EN06c-top.png",
+        "back": "Views/EN06c-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/EN06c-front.png",
+        "right": "Views/EN06c-right.png"
+      }
+    },
+    {
+      "id": "EN06d",
+      "name": "短篱",
+      "w": 1.16,
+      "d": 0.13,
+      "h": 0.52,
+      "batch": "C",
+      "shape": "粗木双横杆，左右矮桩，头部圆钝。",
+      "action": "单段沿屋脚摆，保留过人缺口。",
+      "group": "EN06",
+      "images": {
+        "front": "Views/EN06d-front.png",
+        "right": "Views/EN06d-right.png",
+        "top": "Views/EN06d-top.png",
+        "back": "Views/EN06d-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/EN06d-front.png",
+        "right": "Views/EN06d-right.png"
+      }
+    },
+    {
+      "id": "EN07a",
+      "name": "窗台陶罐",
+      "w": 0.26,
+      "d": 0.26,
+      "h": 0.3,
+      "batch": "E",
+      "shape": "赤陶鼓腹，收颈外翻短口。",
+      "action": "单件，窗扇开启时不能穿过罐口。",
+      "group": "EN07",
+      "images": {
+        "front": "Views/EN07a-front.png",
+        "right": "Views/EN07a-right.png",
+        "top": "Views/EN07a-top.png",
+        "back": "Views/EN07a-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/EN07a-front.png",
+        "right": "Views/EN07a-right.png"
+      }
+    },
+    {
+      "id": "EN07b",
+      "name": "小木凳",
+      "w": 0.39,
+      "d": 0.32,
+      "h": 0.28,
+      "batch": "E",
+      "shape": "矮方座，四条短圆腿。",
+      "action": "门旁装饰。席凳可沿用，留空位。",
+      "group": "EN07",
+      "images": {
+        "front": "Views/EN07b-front.png",
+        "right": "Views/EN07b-right.png",
+        "top": "Views/EN07b-top.png",
+        "back": "Views/EN07b-back.png"
+      },
+      "mode": "宽面单图",
+      "modelInputs": {
+        "image": "Views/EN07b-top.png"
+      }
+    },
+    {
+      "id": "EN07c",
+      "name": "弧面瓦",
+      "w": 0.46,
+      "d": 0.56,
+      "h": 0.1,
+      "batch": "R",
+      "shape": "番茄红厚瓦，下缘圆，一端微翘。",
+      "action": "从 EN04 屋顶复用，错位表现受损和屋户差异。",
+      "group": "EN07",
+      "images": {
+        "front": "Views/EN07c-front.png",
+        "right": "Views/EN07c-right.png",
+        "top": "Views/EN07c-top.png",
+        "back": "Views/EN07c-back.png"
+      },
+      "mode": "复用或布局",
+      "modelInputs": null,
+      "reuseFrom": [
+        "EN04"
+      ]
+    },
+    {
+      "id": "WK01a",
+      "name": "种粒",
+      "w": 0.13,
+      "d": 0.09,
+      "h": 0.075,
+      "batch": "C",
+      "shape": "金褐椭圆，偏头有一道胚芽线。",
+      "action": "播种、祭品和熟谷物共形，熟粒缩小成簇。",
+      "group": "WK01",
+      "images": {
+        "front": "Views/WK01a-front.png",
+        "right": "Views/WK01a-right.png",
+        "top": "Views/WK01a-top.png",
+        "back": "Views/WK01a-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/WK01a-front.png",
+        "right": "Views/WK01a-right.png"
+      }
+    },
+    {
+      "id": "WK01b",
+      "name": "幼苗",
+      "w": 0.4,
+      "d": 0.36,
+      "h": 0.43,
+      "batch": "C",
+      "shape": "一粗两细三片肉叶，中央芽稍高。",
+      "action": "绕根点抬头、垂下，短茬保留根部。",
+      "group": "WK01",
+      "images": {
+        "front": "Views/WK01b-front.png",
+        "right": "Views/WK01b-right.png",
+        "top": "Views/WK01b-top.png",
+        "back": "Views/WK01b-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/WK01b-front.png",
+        "right": "Views/WK01b-right.png"
+      }
+    },
+    {
+      "id": "WK01c",
+      "name": "谷穗",
+      "w": 0.32,
+      "d": 0.24,
+      "h": 0.89,
+      "batch": "C",
+      "shape": "弧形秆上成对叠出饱满麦粒，顶端一粒。",
+      "action": "秆、穗分开，青穗至成熟换色，仓顶复用穗形。",
+      "group": "WK01",
+      "images": {
+        "front": "Views/WK01c-front.png",
+        "right": "Views/WK01c-right.png",
+        "top": "Views/WK01c-top.png",
+        "back": "Views/WK01c-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/WK01c-front.png",
+        "right": "Views/WK01c-right.png"
+      }
+    },
+    {
+      "id": "WK02a",
+      "name": "取水碗",
+      "w": 0.48,
+      "d": 0.48,
+      "h": 0.23,
+      "batch": "B",
+      "shape": "素陶深腹白内壁，沿外留两侧握位。",
+      "action": "两掌从下方抬，内底和碗沿之间显示水线。最多 1 碗。",
+      "group": "WK02",
+      "images": {
+        "front": "Views/WK02a-front.png",
+        "right": "Views/WK02a-right.png",
+        "top": "Views/WK02a-top.png",
+        "back": "Views/WK02a-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/WK02a-front.png",
+        "right": "Views/WK02a-right.png"
+      }
+    },
+    {
+      "id": "WK02b",
+      "name": "镰刀",
+      "w": 0.4,
+      "d": 0.09,
+      "h": 0.66,
+      "batch": "C",
+      "shape": "圆木柄、钝圆弯弧刃，刀尖向内。",
+      "action": "柄下段握持，刃和掌心错开，收割接触穗秆下部。",
+      "group": "WK02",
+      "images": {
+        "front": "Views/WK02b-front.png",
+        "right": "Views/WK02b-right.png",
+        "top": "Views/WK02b-top.png",
+        "back": "Views/WK02b-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/WK02b-front.png",
+        "right": "Views/WK02b-right.png"
+      }
+    },
+    {
+      "id": "WK03",
+      "name": "手掌纹救济篮",
+      "w": 0.72,
+      "d": 0.72,
+      "h": 0.38,
+      "batch": "B",
+      "shape": "矮圆篮，侧面和外底各压一次掌纹，粗编带围圈。",
+      "action": "掌纹随篮翻转。开场空，食物独立，翻篮不另做模型。",
+      "group": "WK03",
+      "images": {
+        "front": "Views/WK03-front.png",
+        "right": "Views/WK03-right.png",
+        "top": "Views/WK03-top.png",
+        "back": "Views/WK03-back.png",
+        "bottom": "Views/WK03-bottom.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/WK03-front.png",
+        "right": "Views/WK03-right.png",
+        "back": "Views/WK03-back.png"
+      }
+    },
+    {
+      "id": "WK04",
+      "name": "公共粮篮",
+      "w": 0.94,
+      "d": 0.65,
+      "h": 0.54,
+      "batch": "B",
+      "shape": "长方口粗编篮，两端短提耳，边沿厚。",
+      "action": "篮身连提耳，左右各一握点。设施完工后搬入原篮。",
+      "group": "WK04",
+      "images": {
+        "front": "Views/WK04-front.png",
+        "right": "Views/WK04-right.png",
+        "top": "Views/WK04-top.png",
+        "back": "Views/WK04-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/WK04-front.png",
+        "right": "Views/WK04-right.png"
+      }
+    },
+    {
+      "id": "WK05",
+      "name": "收口粮袋",
+      "w": 0.21,
+      "d": 0.23,
+      "h": 0.29,
+      "batch": "B",
+      "shape": "亚麻色鼓底，上口松收，领口可露出食物。",
+      "action": "谷粒或饼干另放。车斗内横排两袋、纵排三袋，袋底贴车床。",
+      "group": "WK05",
+      "images": {
+        "front": "Views/WK05-front.png",
+        "right": "Views/WK05-right.png",
+        "top": "Views/WK05-top.png",
+        "back": "Views/WK05-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/WK05-front.png",
+        "right": "Views/WK05-right.png"
+      }
+    },
+    {
+      "id": "WK06",
+      "name": "双轮推车",
+      "w": 0.7,
+      "d": 1.34,
+      "h": 0.62,
+      "batch": "B",
+      "shape": "前挡板低，两条平行手把朝后，外轮距 0.70。",
+      "action": "车斗、轴、双轮分开。轮径 0.34，内斗 0.46 × 0.76，连车夫试占长 1.80。",
+      "group": "WK06",
+      "images": {
+        "front": "Views/WK06-front.png",
+        "right": "Views/WK06-right.png",
+        "top": "Views/WK06-top.png",
+        "back": "Views/WK06-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/WK06-front.png",
+        "right": "Views/WK06-right.png",
+        "back": "Views/WK06-back.png"
+      }
+    },
+    {
+      "id": "WK07a",
+      "name": "木槌",
+      "w": 0.37,
+      "d": 0.19,
+      "h": 0.54,
+      "batch": "C",
+      "shape": "深木握柄和浅木横槌头，大倒角。",
+      "action": "一件，握点在柄下三分之一，槌头端面接触木材。",
+      "group": "WK07",
+      "images": {
+        "front": "Views/WK07a-front.png",
+        "right": "Views/WK07a-right.png",
+        "top": "Views/WK07a-top.png",
+        "back": "Views/WK07a-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/WK07a-front.png",
+        "right": "Views/WK07a-right.png"
+      }
+    },
+    {
+      "id": "WK07b",
+      "name": "细枝",
+      "w": 1.15,
+      "d": 0.09,
+      "h": 0.1,
+      "batch": "C",
+      "shape": "略弯的褐色光杆，近一端留一枚小节。",
+      "action": "重复作支棍、枝桥，端点对齐岸边。",
+      "group": "WK07",
+      "images": {
+        "front": "Views/WK07b-front.png",
+        "right": "Views/WK07b-right.png",
+        "top": "Views/WK07b-top.png",
+        "back": "Views/WK07b-back.png"
+      },
+      "mode": "宽面单图",
+      "modelInputs": {
+        "image": "Views/WK07b-top.png"
+      }
+    },
+    {
+      "id": "WK07c",
+      "name": "短桩",
+      "w": 0.17,
+      "d": 0.17,
+      "h": 0.55,
+      "batch": "C",
+      "shape": "上部木纹端面，底部钝尖。",
+      "action": "地基标记、试门框与桥脚复用，可依地形加高。",
+      "group": "WK07",
+      "images": {
+        "front": "Views/WK07c-front.png",
+        "right": "Views/WK07c-right.png",
+        "top": "Views/WK07c-top.png",
+        "back": "Views/WK07c-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/WK07c-front.png",
+        "right": "Views/WK07c-right.png"
+      }
+    },
+    {
+      "id": "WK07d",
+      "name": "横木与长木条",
+      "w": 1.52,
+      "d": 0.13,
+      "h": 0.13,
+      "batch": "C",
+      "shape": "方圆过渡的长条，两个截面偏浅。",
+      "action": "留两端和中间握点，横抬检查扫过范围。救援伸出端可抓。",
+      "group": "WK07",
+      "images": {
+        "front": "Views/WK07d-front.png",
+        "right": "Views/WK07d-right.png",
+        "top": "Views/WK07d-top.png",
+        "back": "Views/WK07d-back.png"
+      },
+      "mode": "宽面单图",
+      "modelInputs": {
+        "image": "Views/WK07d-top.png"
+      }
+    },
+    {
+      "id": "WK07e",
+      "name": "木板与浮木",
+      "w": 0.93,
+      "d": 0.31,
+      "h": 0.095,
+      "batch": "C",
+      "shape": "宽扁木片，两条长木纹，一端略歪。",
+      "action": "用作施工板、补板和浮木，漂移时可攀边。",
+      "group": "WK07",
+      "images": {
+        "front": "Views/WK07e-front.png",
+        "right": "Views/WK07e-right.png",
+        "top": "Views/WK07e-top.png",
+        "back": "Views/WK07e-back.png"
+      },
+      "mode": "宽面单图",
+      "modelInputs": {
+        "image": "Views/WK07e-top.png"
+      }
+    },
+    {
+      "id": "WK07f",
+      "name": "成捆材料",
+      "w": 1.06,
+      "d": 0.44,
+      "h": 0.36,
+      "batch": "R",
+      "shape": "三层板条，双道粗麻绳捆住。",
+      "action": "WK07d、WK07e 重排。搬到位置后散开，底座、柱、墙和顶各一捆。",
+      "group": "WK07",
+      "images": {
+        "front": "Views/WK07f-front.png",
+        "right": "Views/WK07f-right.png",
+        "top": "Views/WK07f-top.png",
+        "back": "Views/WK07f-back.png"
+      },
+      "mode": "复用或布局",
+      "modelInputs": null,
+      "reuseFrom": [
+        "WK07d",
+        "WK07e"
+      ]
+    },
+    {
+      "id": "WK09",
+      "name": "村民提灯",
+      "w": 0.32,
+      "d": 0.32,
+      "h": 0.53,
+      "batch": "B",
+      "shape": "琥珀色灯芯，焦糖色矮罩和拱形提环。",
+      "action": "环、灯座、灯芯分开，持环、立灯和熄灯同件。桌灯改低座。",
+      "group": "WK09",
+      "images": {
+        "front": "Views/WK09-front.png",
+        "right": "Views/WK09-right.png",
+        "top": "Views/WK09-top.png",
+        "back": "Views/WK09-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/WK09-front.png",
+        "right": "Views/WK09-right.png"
+      }
+    },
+    {
+      "id": "BD01",
+      "name": "试门框",
+      "w": 1.48,
+      "d": 0.18,
+      "h": 1.53,
+      "batch": "R",
+      "shape": "两侧定位木桩与可拆横木，门心保持空。",
+      "action": "沿用 WK07c、WK07d，随工地试宽度，试走时标桩能挪动。",
+      "group": "BD01",
+      "images": {
+        "front": "Views/BD01-front.png",
+        "right": "Views/BD01-right.png",
+        "top": "Views/BD01-top.png",
+        "back": "Views/BD01-back.png"
+      },
+      "mode": "复用或布局",
+      "modelInputs": null,
+      "reuseFrom": [
+        "WK07c",
+        "WK07d"
+      ]
+    },
+    {
+      "id": "BD02",
+      "name": "粮仓",
+      "w": 3.25,
+      "d": 2.86,
+      "h": 2.93,
+      "batch": "C",
+      "shape": "抬高木底、矮厚墙和金穗脊，正面大门带缓坡。",
+      "action": "底座、立柱、墙板和屋顶分层。门净宽 1.28，背粮可入。",
+      "group": "BD02",
+      "images": {
+        "front": "Views/BD02-front.png",
+        "right": "Views/BD02-right.png",
+        "top": "Views/BD02-top.png",
+        "back": "Views/BD02-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/BD02-front.png",
+        "right": "Views/BD02-right.png",
+        "back": "Views/BD02-back.png"
+      }
+    },
+    {
+      "id": "BD03",
+      "name": "驿站",
+      "w": 3.9,
+      "d": 3.12,
+      "h": 2.83,
+      "batch": "C",
+      "shape": "长挑檐、深色木柱、后门贯通，两边低侧栏。",
+      "action": "屋顶单独，入口净宽 2.10，门前回转直径 2.40。墙板不封死车道。",
+      "group": "BD03",
+      "images": {
+        "front": "Views/BD03-front.png",
+        "right": "Views/BD03-right.png",
+        "top": "Views/BD03-top.png",
+        "back": "Views/BD03-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/BD03-front.png",
+        "right": "Views/BD03-right.png",
+        "back": "Views/BD03-back.png"
+      }
+    },
+    {
+      "id": "BD04",
+      "name": "绑扎小桥",
+      "w": 2,
+      "d": 1.08,
+      "h": 0.34,
+      "batch": "R",
+      "shape": "细枝并排，两个支点旁各有一道捆绳。",
+      "action": "沿用 WK07b–e，模块按缺口伸展。净宽试 0.90，加高 0.20 时两端各接长 1.20 的坡。",
+      "group": "BD04",
+      "images": {
+        "front": "Views/BD04-front.png",
+        "right": "Views/BD04-right.png",
+        "top": "Views/BD04-top.png",
+        "back": "Views/BD04-back.png"
+      },
+      "mode": "复用或布局",
+      "modelInputs": null,
+      "reuseFrom": [
+        "WK07b",
+        "WK07c",
+        "WK07d",
+        "WK07e"
+      ]
+    },
+    {
+      "id": "BD05",
+      "name": "吸水纸屑",
+      "w": 0.42,
+      "d": 0.34,
+      "h": 0.028,
+      "batch": "R",
+      "shape": "不规则三角纸片，一角露出两层纸边。",
+      "action": "从 PR06 派生，握干角，吸水时独立显湿。",
+      "group": "BD05",
+      "images": {
+        "front": "Views/BD05-front.png",
+        "right": "Views/BD05-right.png",
+        "top": "Views/BD05-top.png",
+        "back": "Views/BD05-back.png"
+      },
+      "mode": "复用或布局",
+      "modelInputs": null,
+      "reuseFrom": [
+        "PR06"
+      ]
+    },
+    {
+      "id": "RT01",
+      "name": "蓝线小碟",
+      "w": 0.85,
+      "d": 0.85,
+      "h": 0.095,
+      "batch": "B",
+      "shape": "奶白陶，浅底小圈足，内沿钴蓝一圈宽 0.07，局部稍歪。",
+      "action": "碟与食物分开。两拇指初距 0.40，接礼时碟底可托。",
+      "group": "RT01",
+      "images": {
+        "front": "Views/RT01-front.png",
+        "right": "Views/RT01-right.png",
+        "top": "Views/RT01-top.png",
+        "back": "Views/RT01-back.png"
+      },
+      "mode": "宽面单图",
+      "modelInputs": {
+        "image": "Views/RT01-top.png"
+      }
+    },
+    {
+      "id": "RT02",
+      "name": "低祭坛",
+      "w": 2.35,
+      "d": 1.05,
+      "h": 0.46,
+      "batch": "C",
+      "shape": "奶灰石台，正面光洁，顶面中部有浅圆祭面。",
+      "action": "顶面、壁画留白、侧面太阳纹分区。RT01 可偏放，中央仍能点。",
+      "group": "RT02",
+      "images": {
+        "front": "Views/RT02-front.png",
+        "right": "Views/RT02-right.png",
+        "top": "Views/RT02-top.png",
+        "back": "Views/RT02-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/RT02-front.png",
+        "right": "Views/RT02-right.png"
+      }
+    },
+    {
+      "id": "RT03a",
+      "name": "祭品小轮",
+      "w": 0.24,
+      "d": 0.065,
+      "h": 0.24,
+      "batch": "R",
+      "shape": "圆木轮毂与四根木辐，中心有孔。",
+      "action": "缩用 WK06 轮，独立祭品，沿外缘滚动。",
+      "group": "RT03",
+      "images": {
+        "front": "Views/RT03a-front.png",
+        "right": "Views/RT03a-right.png",
+        "top": "Views/RT03a-top.png",
+        "back": "Views/RT03a-back.png"
+      },
+      "mode": "复用或布局",
+      "modelInputs": null,
+      "reuseFrom": [
+        "WK06"
+      ]
+    },
+    {
+      "id": "RT03b",
+      "name": "裂泥块",
+      "w": 0.27,
+      "d": 0.21,
+      "h": 0.16,
+      "batch": "C",
+      "shape": "干灰褐泥，顶面一道分叉裂痕。",
+      "action": "两瓣沿裂线分开，捻碎以小粒替代，水滴纹另画。",
+      "group": "RT03",
+      "images": {
+        "front": "Views/RT03b-front.png",
+        "right": "Views/RT03b-right.png",
+        "top": "Views/RT03b-top.png",
+        "back": "Views/RT03b-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/RT03b-front.png",
+        "right": "Views/RT03b-right.png"
+      }
+    },
+    {
+      "id": "RT05",
+      "name": "太阳纹",
+      "w": 0.35,
+      "d": 0.08,
+      "h": 0.35,
+      "batch": "C",
+      "shape": "八片金色谷壳围出一颗透亮陶珠。",
+      "action": "作为出现后附加件，贴祭坛立面。中央陶珠独立亮暗。",
+      "group": "RT05",
+      "images": {
+        "front": "Views/RT05-front.png",
+        "right": "Views/RT05-right.png",
+        "top": "Views/RT05-top.png",
+        "back": "Views/RT05-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/RT05-front.png",
+        "right": "Views/RT05-right.png"
+      }
+    },
+    {
+      "id": "RT06",
+      "name": "神明之手",
+      "w": 1.55,
+      "d": 0.46,
+      "h": 2.05,
+      "batch": "B",
+      "shape": "掌面朝前，拇指在画面左侧。暖蜡圆指，无指甲，短腕渐隐。",
+      "action": "独立五指与掌腕，指尖提人、落光、摊掌、托碟。近景显示大小随镜头调节。",
+      "group": "RT06",
+      "images": {
+        "front": "Views/RT06-front.png",
+        "right": "Views/RT06-right.png",
+        "top": "Views/RT06-top.png",
+        "back": "Views/RT06-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/RT06-front.png",
+        "right": "Views/RT06-right.png",
+        "back": "Views/RT06-back.png"
+      }
+    },
+    {
+      "id": "FE01",
+      "name": "月牙邀请函",
+      "w": 0.54,
+      "d": 0.035,
+      "h": 0.7,
+      "batch": "B",
+      "shape": "象牙厚纸，顶端穿孔，中央月牙镂空，非印刷图案。",
+      "action": "孔心挂绳，背面月牙反向。开关仍归台灯。",
+      "group": "FE01",
+      "images": {
+        "front": "Views/FE01-front.png",
+        "right": "Views/FE01-right.png",
+        "top": "Views/FE01-top.png",
+        "back": "Views/FE01-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/FE01-front.png",
+        "right": "Views/FE01-right.png",
+        "back": "Views/FE01-back.png"
+      }
+    },
+    {
+      "id": "FE02",
+      "name": "夜宴长桌",
+      "w": 3.85,
+      "d": 1.65,
+      "h": 0.46,
+      "batch": "C",
+      "shape": "厚木圆角桌板，四根内收桌腿，靠近玩家一侧留大间隔。",
+      "action": "桌面和桌腿可一起搬运，座位由摆放决定，桌面无预制盘子。",
+      "group": "FE02",
+      "images": {
+        "front": "Views/FE02-front.png",
+        "right": "Views/FE02-right.png",
+        "top": "Views/FE02-top.png",
+        "back": "Views/FE02-back.png"
+      },
+      "mode": "宽面单图",
+      "modelInputs": {
+        "image": "Views/FE02-top.png"
+      }
+    },
+    {
+      "id": "FE03",
+      "name": "月亮纹浅盘",
+      "w": 0.55,
+      "d": 0.55,
+      "h": 0.068,
+      "batch": "B",
+      "shape": "奶白浅盘，底部麦金色月牙印记，外缘无蓝线。",
+      "action": "一款复用六只，食物遮住月牙，不能作为回礼碟。",
+      "group": "FE03",
+      "images": {
+        "front": "Views/FE03-front.png",
+        "right": "Views/FE03-right.png",
+        "top": "Views/FE03-top.png",
+        "back": "Views/FE03-back.png"
+      },
+      "mode": "宽面单图",
+      "modelInputs": {
+        "image": "Views/FE03-top.png"
+      }
+    },
+    {
+      "id": "FE04a",
+      "name": "端菜钵",
+      "w": 0.49,
+      "d": 0.49,
+      "h": 0.17,
+      "batch": "R",
+      "shape": "赤陶矮钵，窄奶白口沿，底足略宽。",
+      "action": "从 WK02a 改深度。试三人同时端菜，各自握钵，食物另算。",
+      "group": "FE04",
+      "images": {
+        "front": "Views/FE04a-front.png",
+        "right": "Views/FE04a-right.png",
+        "top": "Views/FE04a-top.png",
+        "back": "Views/FE04a-back.png"
+      },
+      "mode": "复用或布局",
+      "modelInputs": null,
+      "reuseFrom": [
+        "WK02a"
+      ]
+    },
+    {
+      "id": "FE04b",
+      "name": "举杯小盏",
+      "w": 0.21,
+      "d": 0.21,
+      "h": 0.23,
+      "batch": "C",
+      "shape": "琥珀色矮盏，半圆鼓腹，小圈足。",
+      "action": "单手握杯身，放桌和举杯同一件。",
+      "group": "FE04",
+      "images": {
+        "front": "Views/FE04b-front.png",
+        "right": "Views/FE04b-right.png",
+        "top": "Views/FE04b-top.png",
+        "back": "Views/FE04b-back.png"
+      },
+      "mode": "正侧多图",
+      "modelInputs": {
+        "front": "Views/FE04b-front.png",
+        "right": "Views/FE04b-right.png"
+      }
+    }
+  ],
+  "otherRequirements": {
+    "EN05": "车辙、裂土和湿痕贴合现场，碎屑复用 PR04a，水滴沿用 FX01。",
+    "WK08": "救援木条和浮木分别复用 WK07d 与 WK07e，另定可攀位置。",
+    "BD06": "错位瓦片、松木板、支撑桩从 EN04、EN07c 和 WK07c–e 组合，按损坏状态复位。",
+    "RT04": "壁画按贡献组合浮雕图案，不把图案预刻在祭坛上。",
+    "FE05": "席灯复用 WK09，减低灯座，缩小照明范围。",
+    "AN01": "基础、劳动、交接与聚餐动作按 11.2 分配。",
+    "AN02": "表情、习惯、辫尾和帽尖跟随动作，按 11.2 检查。",
+    "FX01": "真实水线、纸巾湿痕与退水边界分别跟随容器、纸面和地面。",
+    "FX02": "灯光、触地阴影、掌心日光和回礼高光按状态触发。",
+    "UI01": "指针、短弧、物件与遇险提示等二维反馈。",
+    "UI02": "暂停便签、操作图示、物品找回和重开确认。"
+  }
+}

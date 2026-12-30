@@ -1,0 +1,86 @@
+/* The little set in the dish is a real loading state. Its six marks
+   follow arrivals and a completed frame, never a timer or a guessed %. */
+#boot:has(.daybreak),#boot:not([data-phase]):has(.daybreak){
+  overflow:auto;
+  background:radial-gradient(ellipse at 50% 36%,#477d74,#275f60 34%,#12383f 76%,#0a2b34);
+  color:#ffedbe;
+}
+#boot #dawnHills{display:block;position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:max(100%,126vh);height:40vh;z-index:-1;pointer-events:none}
+#boot #dawnHills path{animation:none}
+#boot:has(.daybreak){overflow-x:hidden}
+@media(max-aspect-ratio:1/1){#boot #dawnHills{width:112%;height:26vw}}
+#boot .daybreak{position:relative;margin:auto}
+#boot .miniature{filter:drop-shadow(0 8px 9px #09292c42)}
+#boot .miniature:before,#boot .miniature:after{
+  content:"";position:absolute;pointer-events:none;display:block;
+  left:50%;top:29%;width:3px;height:3px;border-radius:50%;z-index:-1;
+  color:#ffe3a2a8;box-shadow:-33vw -12vh 0,-29vw 19vh 0 -1px,-38vw 27vh 0,-20vw 31vh 0 -1px,
+    41vw 11vh 0,28vw -13vh 0,33vw 19vh 0 -1px,36vw 24vh 0,43vw -5vh 0 -1px;
+}
+#boot .miniature:after{transform:scaleX(-1) translateY(8vh);opacity:.53}
+#boot .ribbon{width:78%;gap:clamp(9px,1.9vh,16px);margin-top:6%}
+#boot .daybreak .ribbon:before,#boot .daybreak .ribbon:after{
+  background:linear-gradient(90deg,transparent,#e6b970)
+}
+#boot .daybreak .ribbon i:nth-child(n){
+  box-shadow:none;border:1px solid #f5d79591;
+  background:#123b436b;position:relative;
+  width:8px;height:8px
+}
+#boot .daybreak .ribbon i.lit:nth-child(n){
+  border-color:#ffe4a5;background:#ffdc93;box-shadow:0 0 9px #ffbd6590
+}
+#boot .daybreak .ribbon i.lit:before,#boot .daybreak .ribbon i.lit:after{
+  content:"";position:absolute;inset:-3px 2px;background:#fff2b8;border-radius:100%
+}
+#boot .daybreak .ribbon i.lit:after{transform:rotate(90deg)}
+#boot .daybreak #worklight{margin-top:4%;line-height:1.55}
+#boot #bellWait{
+  position:absolute;top:calc(100% + min(3vh,22px));left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;
+  width:min(92vw,440px);color:#e1eee2;
+  font:500 clamp(13px,1.82vh,16px)/1.65 var(--round);letter-spacing:.055em;
+  padding-bottom:12px
+}
+#boot #bellWait button,#boot.bellError button{
+  font:650 15px/1.4 var(--round);padding:8px 23px;border-radius:24px;
+  color:#173d41;background:#ffe3a4;border:1px solid #ffedbd;
+  margin:10px 0 0;box-shadow:0 3px #bf814b,0 5px 8px #071a2533
+}
+#boot:has(.daybreak) button:hover{filter:brightness(1.07)}
+#boot:has(.daybreak) button:focus-visible{outline:2px solid #fff;outline-offset:6px}
+#boot.bellError section{width:min(88vw,462px)}
+#boot.bellError .miniature{width:min(54vw,38vh,266px)}
+#boot.bellError .daybreak h1{font-size:clamp(21px,4.3vh,34px);letter-spacing:.075em;line-height:1.3}
+#boot.bellError .daybreak p{
+  max-width:29em;font:500 clamp(14px,2.16vh,17px)/1.65 var(--round);
+  letter-spacing:.04em;margin:12px 0;color:#ffeecf;text-wrap:balance
+}
+#boot.bellError .ribbon{display:none}
+@media(max-height:475px){
+  #boot:has(#bellWait:not([hidden])) .daybreak{margin-top:6vh;width:min(78vw,51vh)}
+  #boot .daybreak #bellWait{top:calc(100% + 12px);flex-direction:row;justify-content:center;gap:16px;width:min(94vw,500px)}
+  #boot .daybreak #bellWait span{flex:0 1 auto}
+  #boot .daybreak #bellWait button{margin:0;flex:none;padding:6px 14px}
+  #boot.bellError .miniature{width:27vh}
+  #boot.bellError .daybreak h1{margin-top:4px}
+  #boot.bellError .daybreak p{margin:7px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+  #boot .miniature .sprout{transform-origin:220px 136px;animation:stir 3.2s ease-in-out infinite}
+  #boot .daybreak .miniature:before{animation:glimmer 3.8s ease-in-out alternate infinite}
+  #boot .daybreak .ribbon i.lit{animation:sparkUp .42s cubic-bezier(.25,.04,.24,1) both}
+  @keyframes stir{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+  @keyframes glimmer{from{opacity:.22}to{opacity:.98;transform:translateY(-9px)}}
+  @keyframes sparkUp{0%{transform:rotate(45deg) scale(.86)}52%{transform:rotate(45deg) scale(1.55)}100%{transform:rotate(45deg)}}
+}
+#boot.bellError #retry{min-width:142px;width:auto}
+#boot.bellError .daybreak p{padding:0;max-width:23em;text-wrap:balance}
+#boot .daybreak:has(#bellWait:not([hidden])){transform:translateY(-4vh)}
+#boot .daybreak:has(#bellWait:not([hidden])) #worklight{color:#ffe7ad}
+#boot .daybreak #bellWait button{width:auto}
+#boot .daybreak #bellWait span{font-size:14px}
+@media(max-height:475px){
+ #boot .daybreak:has(#bellWait:not([hidden])){transform:none}
+ #boot .daybreak #bellWait span{font-size:12px}
+}

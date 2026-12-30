@@ -1,0 +1,41 @@
+<details id="seamGuide">
+<summary>折页上的金线　·　看懂八景足迹</summary>
+<div class="hemLine">
+  <span id="hemDetail" aria-hidden="true"></span>
+  <div>
+  <strong>画家的脚印、小站长、盛星星的勺子</strong>
+  <p id="hemText" aria-live="polite">折页下沿亮了三针。从左往右数，正好是第 2、5、6 处。</p>
+  </div>
+  <button id="hemButton" type="button" aria-controls="hemFrame hemText">展开寻景图</button>
+</div>
+<figure>
+  <a id="hemZoom" target="_blank" rel="noopener" href="stamps/__ID__/1280x720-night-fold.jpg"><img id="hemFrame" width="1280" height="720" alt="全览右上角的折页下有三针金线，点击查看原图" src="stamps/__ID__/1280x720-night-fold.jpg"></a>
+  <figcaption>实机画面　·　游戏中按 V 俯瞰，按 M 展开或收起。途中按 Esc 取消，等镜头停稳才会留星。</figcaption>
+</figure>
+</details>
+<style>
+#seamGuide{margin-bottom:20px}
+#seamGuide summary{cursor:pointer;color:#ffdb92}
+#seamGuide summary:focus-visible{outline:2px solid #ffdb92;outline-offset:4px}
+#seamGuide .hemLine{display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.hemLine div{flex:1 1 310px}
+.hemLine strong{color:#ffedc4;letter-spacing:.04em}
+#hemText{margin:4px 0 0}
+#hemFrame{border-radius:12px}
+#hemDetail{display:block;flex:none;width:180px;height:96px;border-radius:16px;background:#43322a url("stamps/__ID__/1280x720-night-fold.jpg") -2090px -24px/2560px 1440px no-repeat}
+#seamGuide.turned #hemDetail{background-image:url("stamps/__ID__/1280x720-night-three.jpg")}
+@media(max-width:620px){#seamGuide .hemLine{justify-content:center;text-align:center}}
+</style>
+<script>
+;(()=>{
+  const box=document.getElementById('seamGuide'),btn=document.getElementById('hemButton')
+  const frame=document.getElementById('hemFrame'),zoom=document.getElementById('hemZoom')
+  btn.addEventListener('click',()=>{
+    const show=box.classList.toggle('turned')
+    zoom.href=frame.src='stamps/__ID__/1280x720-night-'+(show?'three':'fold')+'.jpg'
+    btn.textContent=show?'收起寻景图':'展开寻景图'
+    document.getElementById('hemText').textContent=show?'找找三枚朱红色的号码。对照折页上的针脚，你还能去哪一处？':'折页下沿亮了三针。从左往右数，正好是第 2、5、6 处。'
+    frame.alt=show?'第 2、5、6 处已留下金星，点击查看原图':'全览右上角的折页下有三针金线，点击查看原图'
+  })
+})()
+</script>

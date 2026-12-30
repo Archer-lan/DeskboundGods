@@ -1,0 +1,9 @@
+<g class="sprout">
+  <ellipse fill="#e7be89" cx="220" cy="136" rx="30" ry="4"/>
+  <path class="pip" d="M205 134Q205 121 221 119Q234 118 238 135Q219 140 205 134Z"/>
+  <path d="M214 130Q216 124 222 124" stroke="#fff7cf" stroke-width="4" stroke-linecap="round"/>
+  <path d="M221 120Q216 97 231 84" stroke="#aac75e" stroke-width="6" stroke-linecap="round"/>
+  <path d="M220 103Q184 105 178 73Q217 71 220 103" fill="#99bf68"/>
+  <path d="M221 98Q220 57 266 52Q260 96 221 98" fill="#cfdd79"/>
+  <path d="M222 102L247 73M217 102L196 86" stroke="#619361" stroke-width="3.5" stroke-linecap="round"/>
+</g>
